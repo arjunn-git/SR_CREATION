@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -16,9 +16,12 @@ import {
 } from "lucide-react";
 import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
+const subscribeToHydration = () => () => {};
+
 export default function AdminPortalLoginPage() {
   const searchParams = useSearchParams();
   const errorParam = searchParams.get("error");
+  const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -171,7 +174,8 @@ export default function AdminPortalLoginPage() {
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-controls="admin-password"
-                  className="absolute inset-y-0.5 right-0.5 inline-flex min-w-20 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#7C1D32] hover:bg-[#F4E9E5] hover:text-[#5E1425] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#7C1D32] transition-colors"
+                  disabled={!interactive}
+                  className="absolute inset-y-0.5 right-0.5 inline-flex min-w-20 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#7C1D32] enabled:hover:bg-[#F4E9E5] enabled:hover:text-[#5E1425] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#7C1D32] disabled:opacity-50 transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   {showPassword ? "Hide" : "Show"}
@@ -181,7 +185,7 @@ export default function AdminPortalLoginPage() {
 
             <button
               type="submit"
-              disabled={loading || (lockedTimer !== null && lockedTimer > 0)}
+              disabled={!interactive || loading || (lockedTimer !== null && lockedTimer > 0)}
               className="w-full py-3.5 px-4 bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {loading ? (
