@@ -32,7 +32,8 @@ import { SiriOrb, type OrbState } from "./SiriOrb";
 import { useMarket } from "@/lib/context/MarketContext";
 import { getOrCreateAnonymousSessionId } from "@/lib/services/session";
 import { AIProductCard } from "./AIProductCard";
-import type { AIChatMessage, AIChatResponse } from "@/lib/types/ai";
+import { readTextLines } from "@/lib/services/text-stream";
+import type { AIChatMessage, AIChatResponse, AIChatStreamEvent } from "@/lib/types/ai";
 
 const STORAGE_KEY = "one_store_ai_chat_history";
 
@@ -43,6 +44,7 @@ export function AIAssistantWidget() {
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [streamingReply, setStreamingReply] = useState("");
   const [messages, setMessages] = useState<AIChatMessage[]>([]);
   const [sessionId, setSessionId] = useState<string>("");
   const [isVoiceEnabled, setIsVoiceEnabled] = useState(false);
@@ -89,12 +91,12 @@ export function AIAssistantWidget() {
             }** are up-to-date. How can I assist your shopping?`,
             timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             quickPrompts: [
-              "🔍 Find a product",
-              "⇄ Compare items",
+              "Show school uniforms",
+              "Find festive wear",
               "📦 Track my order",
               market === "IN" ? "⚡ Under ₹10,000" : "⚡ Under £100",
             ],
-            provider: "one-store-siri-engine",
+            provider: "catalog",
           },
         ]);
         return;
@@ -103,9 +105,15 @@ export function AIAssistantWidget() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setMessages(parsed);
-          return;
+        if (Array.isArray(parsed)) {
+          const history = parsed.filter((message): message is AIChatMessage =>
+            !!message && typeof message.content === "string" && ["user", "assistant"].includes(message.role)
+            && !(message.role === "assistant" && /one[ -]store|nocturne|msg_welcome/i.test(`${message.id} ${message.content}`))
+          );
+          if (history.length) {
+            setMessages(history);
+            return;
+          }
         }
       }
     } catch {
@@ -117,17 +125,15 @@ export function AIAssistantWidget() {
       {
         id: "msg_welcome",
         role: "assistant",
-        content: `Hi! 👋 How can I help you today?\n\nI am your **Shri Radha Creation Concierge** — intelligent shopping assistant for **${
-          market === "IN" ? "India (₹ INR)" : "the UK (£ GBP)"
-        }**. Ask me to find products, compare specifications, track orders, or curate recommendations within your budget.`,
+        content: "Hi! I’m the **Shri Radha Creation shopping assistant**. Ask me about festive outfits, school or college uniforms, prices, or your order.",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         quickPrompts: [
-          "🔍 Find a product",
-          "⇄ Compare items",
+          "Show school uniforms",
+          "Find festive wear",
           "📦 Track my order",
           market === "IN" ? "⚡ Under ₹10,000" : "⚡ Under £100",
         ],
-        provider: "one-store-siri-engine",
+        provider: "catalog",
       },
     ]);
   }, [market]);
@@ -158,7 +164,7 @@ export function AIAssistantWidget() {
     if (isOpen && !isMinimized) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, isLoading, isOpen, isMinimized]);
+  }, [messages, streamingReply, isLoading, isOpen, isMinimized]);
 
   // Focus input on open
   useEffect(() => {
@@ -401,7 +407,7 @@ export function AIAssistantWidget() {
           market === "IN" ? "India (₹ INR)" : "the UK (£ GBP)"
         }**...`,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        provider: "one-store-siri-engine",
+        provider: "catalog",
       };
       setMessages((prev) => [...prev, userMessage, assistantMessage]);
       if (!customText) setInput("");
@@ -421,16 +427,17 @@ export function AIAssistantWidget() {
     setMessages((prev) => [...prev, userMessage]);
     if (!customText) setInput("");
     setIsLoading(true);
+    setStreamingReply("");
 
     try {
-      const historyPayload = messages.slice(-4).map((m) => ({
-        role: m.role as "user" | "assistant",
-        content: m.content,
+      const historyPayload = messages.filter((message) => message.role === "user").slice(-4).map((message) => ({
+        role: "user",
+        content: message.content.slice(0, 1000),
       }));
 
       const res = await fetch("/api/ai/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
         body: JSON.stringify({
           message: textToSend,
           history: historyPayload,
@@ -439,11 +446,23 @@ export function AIAssistantWidget() {
         }),
       });
 
-      const data: AIChatResponse = await res.json();
-
-      if (!res.ok || data.error) {
-        throw new Error(data.error || "Assistant temporarily busy");
+      if (!res.ok) {
+        const error = await res.json().catch(() => ({}));
+        throw new Error(error.error || "Assistant temporarily busy");
       }
+      let data: AIChatResponse | undefined;
+      if (res.headers.get("content-type")?.includes("application/x-ndjson") && res.body) {
+        for await (const line of readTextLines(res.body)) {
+          if (!line) continue;
+          const event: AIChatStreamEvent = JSON.parse(line);
+          if (event.type === "delta") setStreamingReply((text) => text + event.text);
+          if (event.type === "result") data = event.response;
+          if (event.type === "error") throw new Error(event.message);
+        }
+      } else {
+        data = await res.json();
+      }
+      if (!data?.reply) throw new Error("The reply was interrupted. Please try again.");
 
       const assistantMessage: AIChatMessage = {
         id: `asst_${Date.now()}`,
@@ -477,13 +496,14 @@ export function AIAssistantWidget() {
             href: "/search",
           },
           quickPrompts: [
-            "🔍 Explore flagship products",
+            "Browse clothing",
             "What is your return policy?",
             "How does express delivery work?",
           ],
         },
       ]);
     } finally {
+      setStreamingReply("");
       setIsLoading(false);
     }
   };
@@ -513,12 +533,12 @@ export function AIAssistantWidget() {
         }** today?`,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         quickPrompts: [
-          "🔍 Find a product",
-          "⇄ Compare items",
+          "Show school uniforms",
+          "Find festive wear",
           "📦 Track my order",
           market === "IN" ? "⚡ Under ₹10,000" : "⚡ Under £100",
         ],
-        provider: "one-store-siri-engine",
+        provider: "catalog",
       },
     ]);
   };
@@ -1022,8 +1042,13 @@ export function AIAssistantWidget() {
                 ))}
 
                 {/* Animated Thinking State with Siri Orb */}
-                {isLoading && (
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0C131C] border border-[#E8E0D5] max-w-[200px] shadow-lg">
+                {isLoading && streamingReply && (
+                  <div className="max-w-[90%] space-y-2 rounded-2xl border border-[#e2d4c6] bg-white p-3.5">
+                    {renderFormattedContent(streamingReply)}
+                  </div>
+                )}
+                {isLoading && !streamingReply && (
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#e2d4c6] bg-white p-3.5" role="status">
                     <SiriOrb size="xs" state="thinking" />
                     <span className="text-xs sm:text-xs text-[#7C1D32] font-medium animate-pulse">
                       Thinking...

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { RefreshCw, AlertCircle, CheckCircle2 } from "lucide-react";
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export function WelcomeScreen() {
   const pathname = usePathname();
@@ -135,7 +135,7 @@ export function WelcomeScreen() {
 
       <div className="max-w-3xl lg:max-w-4xl w-full flex flex-col items-center text-center space-y-8 sm:space-y-10 relative z-10">
         {/* 1. SHRI RADHA CREATION Dynamic Logo */}
-        <OneStoreLogo
+        <ShriRadhaLogo
           variant={progress >= 100 ? "state" : errorMessage ? "state" : "loading"}
           state={progress >= 100 ? "success" : errorMessage ? "error" : "default"}
           size="lg"

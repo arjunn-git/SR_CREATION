@@ -1,115 +1,71 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import {
-  processAiAssistantChat,
-  checkAiRateLimit,
-  recordAiConversation,
-} from "@/lib/services/ai-assistant";
-import { recordActivity } from "@/lib/services/activity";
-import type { AIChatRequest } from "@/lib/types/ai";
+import { after, NextResponse } from "next/server";
+import { z } from "zod";
+import { processAiAssistantChat, checkAiRateLimit, recordAiConversation } from "@/lib/services/ai-assistant";
+import type { AIChatStreamEvent } from "@/lib/types/ai";
+
+const chatSchema = z.object({
+  message: z.string().trim().min(1).max(1000),
+  history: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(2000) })).max(6).optional(),
+  market: z.enum(["IN", "GB"]).optional(),
+  sessionId: z.string().max(120).optional(),
+});
 
 export async function POST(request: Request) {
-  try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      request.headers.get("x-real-ip") ||
-      "127.0.0.1";
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!checkAiRateLimit(ip)) {
+    return NextResponse.json({ error: "Please wait a moment before sending another message." }, { status: 429 });
+  }
+  const input = chatSchema.safeParse(await request.json().catch(() => null));
+  if (!input.success) {
+    return NextResponse.json({ error: "Enter a message of up to 1,000 characters." }, { status: 400 });
+  }
 
-    const body: AIChatRequest = await request.json();
-
-    if (!body || !body.message || typeof body.message !== "string") {
-      return NextResponse.json(
-        { error: "A message string is required." },
-        { status: 400 }
-      );
-    }
-
-    if (body.message.length > 1000) {
-      return NextResponse.json(
-        { error: "Message exceeds maximum allowed length of 1,000 characters." },
-        { status: 400 }
-      );
-    }
-
-    // Rate Limiting Guard (30 requests/minute per client)
-    const rateLimitKey = `${ip}_${body.sessionId || "guest"}`;
-    if (!checkAiRateLimit(rateLimitKey, 30, 60000)) {
-      return NextResponse.json(
-        {
-          error:
-            "Too many requests to the AI Assistant. Please pause for a moment before sending another query.",
-        },
-        { status: 429 }
-      );
-    }
-
-    // Resolve user authentication from cookies (if present)
-    const cookieStore = await cookies();
-    const authEmail = cookieStore.get("one_store_user_email")?.value;
-    const authUserId = cookieStore.get("one_store_user_id")?.value;
-
-    const userAuth =
-      authEmail || authUserId
-        ? {
-            userId: authUserId,
-            email: authEmail,
-          }
-        : undefined;
-
-    // Execute chat processing
-    const result = await processAiAssistantChat(body, userAuth);
-
-    // 1. Record detailed conversation for Admin Intelligence Inspector
-    try {
+  const run = async (onDelta?: (text: string) => void) => {
+    const result = await processAiAssistantChat(input.data, onDelta, request.signal);
+    after(() => {
       recordAiConversation({
-        id: `conv_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-        sessionId: body.sessionId || "guest",
-        actor: authEmail || "Storefront Shopper",
-        authUserId,
-        ip,
-        market: body.market === "GB" ? "GB" : "IN",
-        query: body.message,
-        reply: result.reply,
-        productsRecommended: result.products?.map((p) => ({
-          id: p.id,
-          name: p.name,
-          price: p.formattedPrice,
-        })),
+        id: crypto.randomUUID(),
+        sessionId: input.data.sessionId || "guest",
+        actor: "Storefront shopper",
+        ip: "",
+        market: input.data.market === "GB" ? "GB" : "IN",
+        query: input.data.message,
+        reply: result.orderInfo ? "Customer checked an order." : result.reply,
+        productsRecommended: result.products?.map((product) => ({ id: product.id, name: product.name, price: product.formattedPrice })),
         provider: result.provider,
         timestamp: new Date().toISOString(),
       });
-    } catch {
-      // Non-blocking
-    }
+    });
+    return result;
+  };
 
-    // 2. Record privacy-safe telemetry event into genuine operational activity stream
+  if (!request.headers.get("accept")?.includes("application/x-ndjson")) {
     try {
-      const cleanPrompt = body.message.length > 55 ? `${body.message.slice(0, 55)}...` : body.message;
-      await recordActivity({
-        type: "AI_ASSISTANT_QUERY",
-        action: `AI Prompt: "${cleanPrompt}"`,
-        actor: authEmail ? `Customer (${authEmail.split("@")[0]})` : "Storefront Shopper",
-        authUserId,
-        anonymousSessionId: body.sessionId,
-        market: body.market === "GB" ? "GB" : "IN",
-        currency: body.market === "GB" ? "GBP" : "INR",
-        resourceType: "ai_assistant",
-        details: {
-          userPrompt: body.message,
-          aiReply: result.reply,
-          provider: result.provider,
-          recommendedProducts: result.products?.map((p) => p.name).join(", ") || "None",
-          hasRecommendations: (result.products?.length || 0) > 0,
-        },
-        ipAddress: ip,
-      });
+      return NextResponse.json(await run());
     } catch {
-      // Non-blocking telemetry
+      return NextResponse.json({ error: "I couldn't retrieve that information. Please try again." }, { status: 503 });
     }
-
-    return NextResponse.json(result);
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to process chat query";
-    return NextResponse.json({ error: message }, { status: 500 });
   }
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const emit = (event: AIChatStreamEvent) => {
+        if (!request.signal.aborted) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      };
+      try {
+        const response = await run((text) => emit({ type: "delta", text }));
+        emit({ type: "result", response });
+      } catch {
+        emit({ type: "error", message: "I couldn't retrieve that information. Please try again." });
+      } finally {
+        if (!request.signal.aborted) controller.close();
+      }
+    },
+  });
+  return new Response(stream, { headers: {
+    "Content-Type": "application/x-ndjson; charset=utf-8",
+    "Cache-Control": "no-cache, no-transform",
+    "X-Accel-Buffering": "no",
+  } });
 }

@@ -155,7 +155,7 @@ export function ClientAiConversationInspector() {
             <MessageSquare className="h-7 w-7 text-[#6B5B5E]/40 mx-auto" />
             <div className="font-semibold text-[#1F1215]">No Customer Conversations Yet</div>
             <p className="max-w-md mx-auto text-xs text-[#6B5B5E]">
-              Every customer message typed into the Nocturne AI assistant will record here immediately with full user prompt, AI reply, products recommended, and IP address.
+              Recent shopping assistant conversations appear here when this server instance has processed a chat.
             </p>
           </div>
         ) : (
@@ -198,7 +198,7 @@ export function ClientAiConversationInspector() {
 
                 {/* AI Snippet */}
                 <div className="text-[11px] text-[#6B5B5E] truncate max-w-2xl">
-                  <span className="text-[#A855F7] font-semibold">Nocturne: </span>
+                  <span className="text-[#A855F7] font-semibold">Assistant: </span>
                   {item.reply.replace(/\*\*/g, "").slice(0, 120)}...
                 </div>
               </div>
@@ -289,7 +289,7 @@ export function ClientAiConversationInspector() {
             <div className="space-y-1.5">
               <div className="text-xs font-bold text-[#A855F7] flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-[#A855F7]" />
-                <span>Nocturne AI Response:</span>
+                <span>Assistant response:</span>
               </div>
               <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#E2E8F0] whitespace-pre-wrap leading-relaxed font-sans">
                 {activeModalItem.reply}

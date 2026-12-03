@@ -83,13 +83,6 @@ export default function CheckoutPage() {
   >(market === "IN" ? "upi" : "card");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [pendingTestOrder, setPendingTestOrder] = useState<{
-    orderNumber: string;
-    accessToken?: string;
-    message?: string;
-    totalAmount: number;
-  } | null>(null);
-
   // Promo code state
   const [promoCode, setPromoCode] = useState<string | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
@@ -224,71 +217,6 @@ export default function CheckoutPage() {
     }
   }, [market]);
 
-  const handleCompleteSandboxPayment = async () => {
-    if (!pendingTestOrder) return;
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/payments/sandbox-complete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orderNumber: pendingTestOrder.orderNumber,
-          accessToken: pendingTestOrder.accessToken,
-        }),
-      });
-      const data = await res.json();
-      setIsLoading(false);
-      if (data.success) {
-        const cleanOrderNumber = String(pendingTestOrder.orderNumber).replace(/\s+/g, "").toUpperCase();
-        const backupOrder = {
-          order_number: cleanOrderNumber,
-          orderNumber: cleanOrderNumber,
-          subtotal,
-          discount_amount: discountAmount,
-          shipping_fee: shippingFee,
-          total_amount: checkoutGrandTotal,
-          currency: market === "IN" ? "INR" : "GBP",
-          payment_status: "succeeded",
-          status: "processing",
-          created_at: new Date().toISOString(),
-          items: items.map((i) => ({
-            product_name: i.productName,
-            variant_name: i.variantName,
-            quantity: i.quantity,
-            unit_price: market === "IN" ? i.priceInr : i.priceGbp,
-            total_price: (market === "IN" ? i.priceInr : i.priceGbp) * i.quantity,
-            image_url: getCartItemImage(i),
-          })),
-          shipping_address: {
-            recipientName: formData.recipientName,
-            phone: formData.phone,
-            line1: formData.line1,
-            city: formData.city,
-            stateOrProvince: formData.stateOrProvince,
-            postalCode: formData.postalCode,
-            countryCode: market,
-          },
-        };
-        try {
-          localStorage.setItem(`one_store_order_${cleanOrderNumber}`, JSON.stringify(backupOrder));
-          localStorage.setItem("one_store_last_order", JSON.stringify(backupOrder));
-        } catch {
-          // Ignore
-        }
-
-        clearCart();
-        const safeOrderNum = encodeURIComponent(cleanOrderNumber);
-        const safeToken = encodeURIComponent(pendingTestOrder.accessToken || "");
-        router.push(`/checkout/success?orderNumber=${safeOrderNum}&token=${safeToken}`);
-      } else {
-        setErrorMessage(data.error || "Sandbox completion failed.");
-      }
-    } catch {
-      setIsLoading(false);
-      setErrorMessage("Network error during sandbox completion.");
-    }
-  };
-
   const formatCurrency = (amount: number) => {
     if (market === "IN") {
       return new Intl.NumberFormat("en-IN", {
@@ -413,7 +341,6 @@ export default function CheckoutPage() {
 
       // 1. If Stripe checkout session URL is provided, redirect to Stripe
       if (data.stripeCheckoutUrl) {
-        clearCart();
         window.location.href = data.stripeCheckoutUrl;
         return;
       }
@@ -520,7 +447,7 @@ export default function CheckoutPage() {
                 router.push(`/checkout/success?orderNumber=${safeOrderNum}&token=${safeToken}`);
               } else {
                 setErrorMessage(
-                  verifyData.error || "Payment verification failed. Invalid cryptographic signature."
+                  verifyData.error || "Payment confirmation is pending. Check your order status before trying again."
                 );
               }
             } catch {
@@ -529,23 +456,8 @@ export default function CheckoutPage() {
             }
           },
           modal: {
-            ondismiss: async function () {
-              try {
-                await fetch("/api/payments/fail", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    orderNumber: data.orderNumber,
-                    accessToken: data.accessToken,
-                    reason: "Customer dismissed checkout modal",
-                  }),
-                });
-              } catch {
-                // Ignore
-              }
-              setErrorMessage(
-                "Payment was not completed. Your order has been preserved in pending payment state."
-              );
+            ondismiss: function () {
+              setErrorMessage("Payment was not completed. Your order is awaiting payment.");
             },
           },
         };
@@ -553,17 +465,6 @@ export default function CheckoutPage() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const rzp = new (window as any).Razorpay(options);
         rzp.open();
-        return;
-      }
-
-      // 3. Sandbox Gateway Mode
-      if (data.requiresCredentials) {
-        setPendingTestOrder({
-          orderNumber: data.orderNumber,
-          accessToken: data.accessToken,
-          message: data.message,
-          totalAmount: Number.isFinite(data.totalAmount) ? data.totalAmount : checkoutGrandTotal,
-        });
         return;
       }
 
@@ -697,137 +598,6 @@ export default function CheckoutPage() {
                       <span className="text-amber-300 font-semibold">
                         {profileCompletion.missingFields.join(", ")}
                       </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Dynamic Regional Payment Modal (Razorpay for India vs Stripe for UK) */}
-                {pendingTestOrder && (
-                  <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-                    <div className="max-w-md w-full rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] max-h-[90dvh] overflow-y-auto shadow-2xl space-y-0">
-                      {/* Regional Gateway Brand Header */}
-                      <div className="bg-[#FFFFFF] p-5 border-b border-[#E8E0D5] flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center text-[#7C1D32] font-black text-lg">
-                            {market === "IN" ? "₹" : "£"}
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold text-[#1F1215]">
-                              {market === "IN" ? "Razorpay India Checkout" : "Stripe UK & Global Checkout"}
-                            </div>
-                            <div className="text-[11px] font-mono text-[#7C1D32]">
-                              Order {pendingTestOrder.orderNumber}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-[10px] text-[#6B5B5E] uppercase tracking-wider">Amount Due</div>
-                          <div className="text-base font-extrabold text-[#1F1215] font-mono">
-                            {formatCurrency(pendingTestOrder.totalAmount)}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Modal Body */}
-                      <div className="p-6 space-y-5">
-                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
-                          <ShieldCheck className="h-4 w-4 text-[#7C1D32] shrink-0" />
-                          <span>
-                            {market === "IN"
-                              ? "Razorpay Sandbox Gateway: RBI 2FA Verified Test Mode"
-                              : "Stripe Sandbox Gateway: UK FCA & 3DS2 Verified Test Mode"}
-                          </span>
-                        </div>
-
-                        {/* Selected Method Details */}
-                        <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs space-y-3">
-                          {market === "IN" ? (
-                            <>
-                              {selectedPaymentTab === "upi" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">Unified Payments Interface (UPI)</div>
-                                  <div className="text-[11px] font-mono text-emerald-400">
-                                    onestore.auth@okhdfcbank
-                                  </div>
-                                  <div className="text-[10px] text-[#6B5B5E]">
-                                    Instant UPI intent or dynamic QR settlement
-                                  </div>
-                                </div>
-                              )}
-                              {selectedPaymentTab === "card" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">Indian Debit / Credit Card (RuPay, Visa, MC)</div>
-                                  <div className="text-[11px] font-mono text-[#7C1D32]">4111 •••• •••• 4242 (Expires 12/28 • CVV 123)</div>
-                                  <div className="text-[10px] text-[#6B5B5E]">RBI 2FA OTP verification simulation</div>
-                                </div>
-                              )}
-                              {selectedPaymentTab === "netbanking" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">NetBanking (HDFC, ICICI, SBI, Axis)</div>
-                                  <div className="text-[11px] text-[#6B5B5E]">Instant direct Indian bank settlement</div>
-                                </div>
-                              )}
-                            </>
-                          ) : (
-                            <>
-                              {selectedPaymentTab === "card" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">UK &amp; Global Card (Visa, Mastercard, Amex)</div>
-                                  <div className="text-[11px] font-mono text-[#7C1D32]">4242 •••• •••• 4242 (Expires 12/28 • CVC 888)</div>
-                                  <div className="text-[10px] text-[#6B5B5E]">UK FCA &amp; 3D-Secure 2 authentication verified</div>
-                                </div>
-                              )}
-                              {selectedPaymentTab === "applepay" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">Apple Pay / Google Pay (1-Touch Express)</div>
-                                  <div className="text-[11px] text-[#7C1D32]">Biometric TouchID / FaceID Authorization</div>
-                                  <div className="text-[10px] text-[#6B5B5E]">Direct GBP debit linked to UK bank account</div>
-                                </div>
-                              )}
-                              {selectedPaymentTab === "klarna" && (
-                                <div className="space-y-1">
-                                  <div className="font-semibold text-[#1F1215]">Klarna — Pay in 3 (0% Interest)</div>
-                                  <div className="text-[11px] font-mono text-[#7C1D32]">
-                                    3 monthly instalments of £{(pendingTestOrder.totalAmount / 3).toFixed(2)}
-                                  </div>
-                                  <div className="text-[10px] text-[#6B5B5E]">
-                                    £{(pendingTestOrder.totalAmount / 3).toFixed(2)} charged today, rest in 30 and 60 days
-                                  </div>
-                                </div>
-                              )}
-                            </>
-                          )}
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="space-y-2.5 pt-2">
-                          <button
-                            type="button"
-                            onClick={handleCompleteSandboxPayment}
-                            disabled={isLoading}
-                            className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20 disabled:opacity-50"
-                          >
-                            {isLoading ? (
-                              <RefreshCw className="h-4 w-4 animate-spin" />
-                            ) : (
-                              <>
-                                <CheckCircle2 className="h-4 w-4" />
-                                <span>
-                                  Simulate Successful {market === "IN" ? "Razorpay" : "Stripe"} Payment: Pay {formatCurrency(pendingTestOrder.totalAmount)}
-                                </span>
-                              </>
-                            )}
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => setPendingTestOrder(null)}
-                            className="w-full h-10 rounded-xl bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] text-xs font-semibold transition-all"
-                          >
-                            Cancel Payment
-                          </button>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 )}

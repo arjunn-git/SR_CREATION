@@ -38,7 +38,7 @@ CREATE POLICY "Admins can view all activity events"
     EXISTS (
       SELECT 1 FROM public.customer_profiles
       WHERE customer_profiles.auth_user_id = auth.uid()
-      AND customer_profiles.role IN ('admin', 'owner', 'superadmin')
+      AND customer_profiles.role IN ('admin', 'owner')
     )
   );
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ClientLiveActivityMonitor as LiveActivityMonitor } from "@/components/admin/ClientLiveActivityMonitor";
 import {
   ShoppingBag,
@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Activity,
 } from "lucide-react";
+import { fulfillmentOptions } from "@/lib/config/fulfillment";
 import type { OrderStatus, PaymentStatus } from "@/lib/types/database";
 
 interface OrderItem {
@@ -65,6 +66,8 @@ export default function AdminPortalOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
+  const orderRequest = useRef<AbortController | null>(null);
   const [statusFilter, setStatusFilter] = useState("all");
 
   // Inspect Modal
@@ -77,58 +80,69 @@ export default function AdminPortalOrdersPage() {
 
   const [isLiveSync, setIsLiveSync] = useState(true);
 
-  const fetchOrders = async (silent = false) => {
+  const fetchOrders = useCallback(async (silent = false) => {
+    if (silent && orderRequest.current) return;
+    orderRequest.current?.abort();
+    const controller = new AbortController();
+    orderRequest.current = controller;
+
     if (!silent) setLoading(true);
-    setError(null);
     try {
       const params = new URLSearchParams();
       if (statusFilter !== "all") params.set("status", statusFilter);
-      if (search.trim()) params.set("q", search.trim());
-
-      const res = await fetch(`/api/admin/orders?${params.toString()}`);
+      if (submittedSearch) params.set("q", submittedSearch);
+      const res = await fetch(`/api/admin/orders?${params.toString()}`, {
+        cache: "no-store", signal: controller.signal,
+      });
       const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to load orders");
+      if (!res.ok) throw new Error(data.error || "Failed to load orders");
+      if (!controller.signal.aborted) {
+        setOrders(data.orders || []);
+        setError(null);
       }
-
-      setOrders(data.orders || []);
     } catch (err: unknown) {
-      if (!silent) setError(err instanceof Error ? err.message : "Error fetching orders");
+      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Error fetching orders");
     } finally {
-      if (!silent) setLoading(false);
+      if (orderRequest.current === controller) {
+        orderRequest.current = null;
+        setLoading(false);
+      }
     }
-  };
+  }, [statusFilter, submittedSearch]);
 
   useEffect(() => {
-    fetchOrders();
-  }, [statusFilter]);
+    void fetchOrders();
+    return () => orderRequest.current?.abort();
+  }, [fetchOrders]);
 
-  // Live auto-polling every 4 seconds to sync newly placed customer orders
   useEffect(() => {
-    if (!isLiveSync) return;
+    if (!isLiveSync || selectedOrder) return;
     const interval = setInterval(() => {
-      fetchOrders(true);
+      if (document.visibilityState === "visible") void fetchOrders(true);
     }, 4000);
     return () => clearInterval(interval);
-  }, [isLiveSync, statusFilter, search]);
+  }, [isLiveSync, selectedOrder, fetchOrders]);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    fetchOrders();
+  const handleSearchSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const value = search.trim();
+    if (value === submittedSearch) void fetchOrders();
+    else setSubmittedSearch(value);
   };
 
   const openOrderModal = (order: AdminOrder) => {
     setSelectedOrder(order);
     setNextStatus(order.status);
     setTrackingNumber(order.shipping_address?.tracking_number || "");
-    setCarrierName(order.shipping_address?.carrier_name || "Blue Dart Express");
+    setCarrierName(order.shipping_address?.carrier_name || "");
     setUpdateSuccess(null);
   };
 
   const handleUpdateFulfillment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedOrder) return;
+    if (selectedOrder.status !== "cancelled" && nextStatus === "cancelled"
+      && !window.confirm("Cancel this unpaid order and return its reserved stock?")) return;
 
     setUpdating(true);
     setError(null);
@@ -154,17 +168,7 @@ export default function AdminPortalOrdersPage() {
 
       setOrders((prev) =>
         prev.map((o) =>
-          o.id === selectedOrder.id
-            ? {
-                ...o,
-                status: nextStatus as OrderStatus,
-                shipping_address: {
-                  ...o.shipping_address,
-                  tracking_number: trackingNumber,
-                  carrier_name: carrierName,
-                },
-              }
-            : o
+          o.id === selectedOrder.id ? { ...o, ...data.order } : o
         )
       );
 
@@ -531,11 +535,9 @@ export default function AdminPortalOrdersPage() {
                     onChange={(e) => setNextStatus(e.target.value)}
                     className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   >
-                    <option value="pending_payment">Pending Payment</option>
-                    <option value="processing">Processing</option>
-                    <option value="shipped">Shipped / Dispatched</option>
-                    <option value="delivered">Delivered</option>
-                    <option value="cancelled">Cancelled</option>
+                    {fulfillmentOptions(selectedOrder.status, selectedOrder.payment_status).map((status) => (
+                      <option key={status} value={status}>{status.replaceAll("_", " ")}</option>
+                    ))}
                   </select>
                 </div>
 

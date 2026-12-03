@@ -1,3 +1,4 @@
+import { verifyAdminRequest } from "@/lib/services/admin-auth";
 import { NextResponse } from "next/server";
 import { dispatchSupportInquiry, getSupportTickets } from "@/lib/services/support";
 
@@ -19,6 +20,8 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
+    const auth = await verifyAdminRequest();
+    if (!auth.authorized) return NextResponse.json({ error: auth.error }, { status: auth.status });
     const tickets = getSupportTickets();
     return NextResponse.json({
       success: true,

@@ -1,4 +1,4 @@
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export default function Loading() {
   return (
@@ -12,7 +12,7 @@ export default function Loading() {
 
       <div className="max-w-xl w-full flex flex-col items-center text-center space-y-8 relative z-10">
         {/* SHRI RADHA CREATION Dynamic Loading Logo */}
-        <OneStoreLogo variant="loading" size="lg" asCard />
+        <ShriRadhaLogo variant="loading" size="lg" asCard />
 
         {/* Big Headline & Supporting Text */}
         <div className="space-y-3">

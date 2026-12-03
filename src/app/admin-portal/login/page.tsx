@@ -15,7 +15,7 @@ import {
   Loader2,
   Store,
 } from "lucide-react";
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export default function AdminPortalLoginPage() {
   const router = useRouter();
@@ -90,7 +90,7 @@ export default function AdminPortalLoginPage() {
         <div className="bg-[#FFFFFF]/50 border border-[#E8E0D5] rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl space-y-6">
           {/* Header */}
           <div className="text-center space-y-3 flex flex-col items-center">
-            <OneStoreLogo
+            <ShriRadhaLogo
               variant="state"
               state="security"
               size="lg"
@@ -174,7 +174,7 @@ export default function AdminPortalLoginPage() {
             <button
               type="submit"
               disabled={loading || (lockedTimer !== null && lockedTimer > 0)}
-              className="w-full py-3.5 px-4 bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full py-3.5 px-4 bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {loading ? (
                 <>

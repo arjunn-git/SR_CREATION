@@ -50,7 +50,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
       setSubmitted(true);
     } catch {
       setIsSubmitting(false);
-      setErrorMessage("Network error while submitting. Please verify your connection or email onestore.auth@gmail.com directly.");
+      setErrorMessage("Network error while submitting. Please verify your connection or use the email link.");
     }
   };
 
@@ -81,7 +81,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                 className="font-mono font-bold text-[#7C1D32] hover:underline flex items-center gap-1.5"
               >
                 <Mail className="h-3.5 w-3.5" />
-                <span>onestore.auth@gmail.com</span>
+                <span>Email Shri Radha Creation</span>
               </a>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
               <div className="flex items-center justify-between border-b border-[#E8E0D5]/60 pb-3">
                 <h2 className="text-lg font-bold text-[#1F1215]">Send an Inquiry</h2>
                 <span className="text-[10px] font-mono text-[#7C1D32] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E8E0D5]">
-                  Active Inbox: onestore.auth@gmail.com
+                  Shri Radha Creation support
                 </span>
               </div>
 
@@ -112,10 +112,6 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
 
                   <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#6B5B5E] space-y-2 text-left">
                     <div className="flex justify-between">
-                      <span>Recipient Inbox:</span>
-                      <strong className="font-mono text-[#7C1D32]">{ticketInfo?.deliveredTo}</strong>
-                    </div>
-                    <div className="flex justify-between">
                       <span>Sender:</span>
                       <span className="text-[#1F1215]">{form.name} ({form.email})</span>
                     </div>
@@ -132,9 +128,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   </div>
 
                   <p className="text-xs text-[#6B5B5E] leading-relaxed">
-                    Thank you, <strong className="text-[#1F1215]">{form.name}</strong>. Your inquiry has been routed directly to{" "}
-                    <strong className="font-mono text-[#7C1D32]">{ticketInfo?.deliveredTo}</strong>. A support specialist will review your details and respond to{" "}
-                    <strong className="text-[#1F1215]">{form.email}</strong> within 12 business hours.
+                    Thank you, <strong className="text-[#1F1215]">{form.name}</strong>. Our support team will reply to <strong className="text-[#1F1215]">{form.email}</strong>.
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
@@ -245,7 +239,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                     {isSubmitting ? (
                       <>
                         <RefreshCw className="h-4 w-4 animate-spin" />
-                        <span>Dispatching to onestore.auth@gmail.com...</span>
+                        <span>Sending your enquiry…</span>
                       </>
                     ) : (
                       <>
@@ -279,7 +273,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   },
                   {
                     q: "Where does my support inquiry go?",
-                    a: "Every customer support message is delivered directly to our active support mailbox at onestore.auth@gmail.com and logged in our real-time concierge dashboard.",
+                    a: "Your message goes to the Shri Radha Creation support team.",
                   },
                   {
                     q: "Can I visit in person?",
@@ -306,7 +300,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   href="mailto:onestore.auth@gmail.com?subject=Customer%20Support%20Urgent%20Inquiry"
                   className="inline-block px-4 py-2 rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#7C1D32]/40 text-xs font-mono font-bold hover:bg-[#7C1D32] hover:text-[#FAF7F2] transition-all"
                 >
-                  onestore.auth@gmail.com
+                  Email Shri Radha Creation
                 </a>
               </div>
             </div>

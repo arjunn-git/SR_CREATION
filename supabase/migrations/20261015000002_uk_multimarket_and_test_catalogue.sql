@@ -1,5 +1,5 @@
 -- ==============================================================================
--- ONE STORE: Multi-Market UK Test Catalogue & Migration
+-- SHRI RADHA CREATION: Multi-Market UK Test Catalogue & Migration
 -- Migration: 20261015000002_uk_multimarket_and_test_catalogue.sql
 -- ==============================================================================
 
@@ -78,7 +78,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000001',
+  'a5000000-0000-0000-0000-000000000001',
   'wireless-bluetooth-headphones-uk-test',
   'Wireless Bluetooth Headphones',
   '[DEVELOPMENT TEST RECORD] Over-ear acoustic wireless Bluetooth headphones with passive noise isolation, 40mm drivers, and 30-hour playback.',
@@ -102,8 +102,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000001',
-  'p5000000-0000-0000-0000-000000000001',
+  'b5000000-0000-0000-0000-000000000001',
+  'a5000000-0000-0000-0000-000000000001',
   'Matte Black',
   'UK-TEST-AUD-001',
   0, 0, 20, 5, '{"Color": "Matte Black"}'::jsonb
@@ -119,7 +119,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000002',
+  'a5000000-0000-0000-0000-000000000002',
   'adjustable-led-desk-lamp-uk-test',
   'Adjustable LED Desk Lamp',
   '[DEVELOPMENT TEST RECORD] Architectural articulated desk lamp with 5 colour temperature presets, touch stepless dimming, and integrated USB-A charging port.',
@@ -143,8 +143,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000002',
-  'p5000000-0000-0000-0000-000000000002',
+  'b5000000-0000-0000-0000-000000000002',
+  'a5000000-0000-0000-0000-000000000002',
   'Anodized Silver',
   'UK-TEST-HOME-002',
   0, 0, 15, 4, '{"Finish": "Anodized Silver"}'::jsonb
@@ -160,7 +160,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000003',
+  'a5000000-0000-0000-0000-000000000003',
   'reusable-insulated-water-bottle-uk-test',
   'Reusable Insulated Water Bottle',
   '[DEVELOPMENT TEST RECORD] Double-wall vacuum insulated 18/8 food-grade stainless steel bottle keeping liquids cold for 24h and hot for 12h. Leakproof seal.',
@@ -184,8 +184,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000003',
-  'p5000000-0000-0000-0000-000000000003',
+  'b5000000-0000-0000-0000-000000000003',
+  'a5000000-0000-0000-0000-000000000003',
   'Slate Grey 750ml',
   'UK-TEST-LIFE-003',
   0, 0, 30, 5, '{"Capacity": "750ml"}'::jsonb
@@ -201,7 +201,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000004',
+  'a5000000-0000-0000-0000-000000000004',
   'pet-hair-remover-brush-uk-test',
   'Pet Hair Remover Brush',
   '[DEVELOPMENT TEST RECORD] Reusable multi-surface electrostatic pet hair and lint cleaning roller. Self-cleaning receptacle with quick-release disposal.',
@@ -225,8 +225,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000004',
-  'p5000000-0000-0000-0000-000000000004',
+  'b5000000-0000-0000-0000-000000000004',
+  'a5000000-0000-0000-0000-000000000004',
   'Standard Pro',
   'UK-TEST-PET-004',
   0, 0, 25, 5, '{"Model": "Standard Pro"}'::jsonb
@@ -242,7 +242,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000005',
+  'a5000000-0000-0000-0000-000000000005',
   'motion-sensor-night-light-uk-test',
   'Motion Sensor Night Light',
   '[DEVELOPMENT TEST RECORD] Magnetic base rechargeable warm ambient night light with 120-degree PIR motion sensor, auto-off timer, and detachable portable wand.',
@@ -266,8 +266,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000005',
-  'p5000000-0000-0000-0000-000000000005',
+  'b5000000-0000-0000-0000-000000000005',
+  'a5000000-0000-0000-0000-000000000005',
   'Warm Amber 2700K',
   'UK-TEST-HOME-005',
   0, 0, 20, 4, '{"Kelvin": "2700K"}'::jsonb
@@ -283,7 +283,7 @@ INSERT INTO public.products (
   supplier_name, shipping_info, seo_title, seo_description
 )
 VALUES (
-  'p5000000-0000-0000-0000-000000000006',
+  'a5000000-0000-0000-0000-000000000006',
   'car-cleaning-gel-kit-uk-test',
   'Car Cleaning Gel Kit',
   '[DEVELOPMENT TEST RECORD] Reusable universal cleaning compound gel for dashboard vents, console seams, and gear selector recesses. Non-sticky residue-free formula.',
@@ -307,8 +307,8 @@ INSERT INTO public.product_variants (
   id, product_id, name, sku, price_inr_adjustment, price_gbp_adjustment, inventory_count, low_stock_threshold, options
 )
 VALUES (
-  'v5000000-0000-0000-0000-000000000006',
-  'p5000000-0000-0000-0000-000000000006',
+  'b5000000-0000-0000-0000-000000000006',
+  'a5000000-0000-0000-0000-000000000006',
   'Neon Blue 160g',
   'UK-TEST-CAR-006',
   0, 0, 40, 8, '{"Size": "160g"}'::jsonb

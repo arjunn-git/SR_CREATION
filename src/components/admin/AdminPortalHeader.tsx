@@ -14,8 +14,9 @@ import {
   ShieldCheck,
   Radio,
   Users,
+  Settings,
 } from "lucide-react";
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export function AdminPortalHeader() {
   const pathname = usePathname();
@@ -44,6 +45,8 @@ export function AdminPortalHeader() {
     { href: "/admin-portal/dashboard", label: "Operations Command", icon: Activity, exact: true },
     { href: "/admin-portal/orders", label: "Orders Console", icon: ShoppingBag, exact: false },
     { href: "/admin-portal/products", label: "Product Catalog", icon: Package, exact: true },
+    { href: "/admin-portal/categories", label: "Collections", icon: Layers, exact: true },
+    { href: "/admin-portal/settings", label: "Storefront settings", icon: Settings, exact: true },
     { href: "/admin-portal/products/new", label: "Add Product", icon: PlusCircle, exact: true },
     { href: "/admin-portal/inventory", label: "Inventory Levels", icon: Layers, exact: false },
     { href: "/admin-portal/customers", label: "Customers & Users", icon: Users, exact: false },
@@ -66,7 +69,7 @@ export function AdminPortalHeader() {
       <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-2.5 border-b border-[#E8E0D5]/60 text-xs">
         <div className="flex items-center gap-3">
           <Link href="/admin-portal/dashboard" className="group" title="Admin Operations Command">
-            <OneStoreLogo
+            <ShriRadhaLogo
               variant="state"
               state="security"
               size="sm"
@@ -80,7 +83,7 @@ export function AdminPortalHeader() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
             </span>
             <span className="text-[11px] font-medium text-[#6B5B5E]">
-              Systems Operational • Dual Market Telemetry (INR &amp; GBP)
+              Shri Radha Creation administration
             </span>
           </div>
         </div>
@@ -88,7 +91,7 @@ export function AdminPortalHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5]/80 text-xs text-[#6B5B5E]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#7C1D32]" />
-            <span className="font-medium text-[#1F1215]/90">onestore.auth@gmail.com</span>
+            <span className="font-medium text-[#1F1215]/90">Shop owner</span>
           </div>
 
           <Link

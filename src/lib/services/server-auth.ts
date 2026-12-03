@@ -121,7 +121,8 @@ export async function resolveServerSession(): Promise<ServerSessionUser | null> 
     }
   }
 
-  // 2. Fallback to Verified Session Cookie (OTP signin)
+  // Local mock sessions are for development only.
+  if (process.env.NODE_ENV !== "development") return null;
   try {
     const cookieStore = await cookies();
     const cookieEmail = cookieStore.get("one_store_user_email")?.value?.trim().toLowerCase();

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- ONE STORE: Fix Customer Profiles INSERT RLS & Service Role Access
+-- SHRI RADHA CREATION: Fix Customer Profiles INSERT RLS & Service Role Access
 -- Migration: 20261016000004_fix_customer_profiles_insert_rls.sql
 -- ==============================================================================
 

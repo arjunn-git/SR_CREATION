@@ -48,7 +48,7 @@ const FILTER_LABELS: Record<string, string> = {
   MARKET: "Market Switches",
   AUTH: "Logins / Signups",
   BROWSING: "Browsing & Searches",
-  AI: "Nocturne AI Assistant",
+  AI: "Shri Radha Creation shopping assistant",
 };
 
 export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivityMonitorProps) {
@@ -467,7 +467,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                         body: JSON.stringify({
                           type: "MARKET_SWITCH",
                           action: "Market Switched to United Kingdom (£ GBP)",
-                          actor: "Admin Operator (onestore.auth@gmail.com)",
+                          actor: "Shri Radha Creation administrator",
                           market: "GB",
                           currency: "GBP",
                           resourceType: "storefront",

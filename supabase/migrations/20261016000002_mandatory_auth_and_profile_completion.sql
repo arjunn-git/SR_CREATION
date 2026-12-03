@@ -1,5 +1,5 @@
 -- ==============================================================================
--- ONE STORE: Mandatory Authentication, 100% Profile Completion & Address Book
+-- SHRI RADHA CREATION: Mandatory Authentication, 100% Profile Completion & Address Book
 -- Migration: 20261016000002_mandatory_auth_and_profile_completion.sql
 -- ==============================================================================
 

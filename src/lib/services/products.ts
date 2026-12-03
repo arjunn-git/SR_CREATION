@@ -293,7 +293,7 @@ export async function getProducts(options?: {
     }
 
     const { data, error } = await query;
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return filterFallbackProducts(effectiveOptions);
     }
 
@@ -329,46 +329,26 @@ export async function getProductBySlug(slug: string) {
       .select("*, category:categories(*), variants:product_variants(*)")
       .eq("slug", slug)
       .eq("status", "active")
-      .single();
+      .maybeSingle();
 
-    if (error || !data) {
-      return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
-    }
+    if (error) return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
     return data;
   } catch {
     return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
   }
 }
 
-export async function getCategories(market?: "IN" | "GB") {
-  let categories: Category[] = FALLBACK_CATEGORIES;
-
+export async function getCategories(_market?: "IN" | "GB"): Promise<Category[]> {
   if (isLiveSupabaseConfigured()) {
     try {
-      const supabase = createPublicClient();
-      const { data, error } = await supabase
-        .from("categories")
-        .select("*")
-        .eq("is_active", true);
-
-      if (!error && data && data.length > 0) {
-        categories = data;
-      }
+      const { data, error } = await createPublicClient().from("categories").select("*")
+        .eq("is_active", true).order("name");
+      if (!error && data) return data;
     } catch {
-      // Fallback
+      // The read-only catalog remains available before the database is configured.
     }
   }
-
-  // If market is specified, filter categories that have active products in that market
-  if (market) {
-    const marketProducts = FALLBACK_PRODUCTS.filter((p) =>
-      market === "IN" ? p.available_in_in !== false : p.available_in_gb !== false
-    );
-    const categoryIds = new Set(marketProducts.map((p) => p.category_id));
-    return categories.filter((c) => categoryIds.has(c.id));
-  }
-
-  return categories;
+  return FALLBACK_CATEGORIES;
 }
 
 export async function getCategoryBySlug(slug: string) {

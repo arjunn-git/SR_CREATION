@@ -7,7 +7,7 @@ export const OFFICIAL_ADMIN_EMAIL = (
 export const ADMIN_SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  "one-store-admin-isolated-session-secret-2026";
+  "";
 
 /**
  * Edge-compatible admin token verification using standard Web Crypto API (crypto.subtle).
@@ -16,7 +16,7 @@ export const ADMIN_SESSION_SECRET =
 export async function verifyAdminTokenEdge(
   token?: string | null
 ): Promise<{ valid: boolean; email?: string }> {
-  if (!token) return { valid: false };
+  if (!token || ADMIN_SESSION_SECRET.length < 32) return { valid: false };
   try {
     const parts = token.split(".");
     if (parts.length !== 2) return { valid: false };
@@ -57,7 +57,7 @@ export async function verifyAdminTokenEdge(
     if (parsed.role !== "admin") return { valid: false };
 
     // Max session age: 7 days
-    if (Date.now() - parsed.issuedAt > 7 * 24 * 60 * 60 * 1000) {
+    if (!Number.isFinite(parsed.issuedAt) || parsed.issuedAt > Date.now() || Date.now() - parsed.issuedAt > 7 * 24 * 60 * 60 * 1000) {
       return { valid: false };
     }
 

@@ -1,47 +1,31 @@
 import { NextResponse } from "next/server";
-import { createAndSendOtp } from "@/lib/services/customer-auth";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { isLiveSupabaseConfigured } from "@/lib/services/auth";
+
+const form = z.object({
+  email: z.email().trim().toLowerCase().max(254),
+  mode: z.enum(["login", "signup"]),
+  fullName: z.string().trim().max(150).optional(),
+  marketingConsent: z.boolean().optional(),
+});
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { email, mode, fullName, marketingConsent } = body;
-
-    if (!email || typeof email !== "string" || !email.includes("@")) {
-      return NextResponse.json(
-        { success: false, error: "Please enter a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    if (mode !== "login" && mode !== "signup") {
-      return NextResponse.json(
-        { success: false, error: "Invalid authentication mode specified." },
-        { status: 400 }
-      );
-    }
-
-    const result = await createAndSendOtp(email, mode, {
-      fullName: typeof fullName === "string" ? fullName.trim() : undefined,
-      marketingConsent: !!marketingConsent,
-    });
-
-    if (!result.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: result.error,
-          rateLimited: result.rateLimited,
-          retryAfter: result.retryAfter,
-          notFound: result.notFound,
-          exists: result.exists,
-        },
-        { status: result.rateLimited ? 429 : result.notFound ? 404 : result.exists ? 409 : 400 }
-      );
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+  const input = form.safeParse(await request.json().catch(() => null));
+  if (!input.success) return NextResponse.json({ success: false, error: "Enter a valid email address." }, { status: 400 });
+  if (!isLiveSupabaseConfigured()) {
+    return NextResponse.json({ success: false, error: "Email sign-in is temporarily unavailable." }, { status: 503 });
   }
+
+  const { email, mode, fullName, marketingConsent } = input.data;
+  const db = await createClient();
+  const { error } = await db.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: mode === "signup", data: mode === "signup" ? { full_name: fullName, marketing_consent: marketingConsent ?? false } : undefined },
+  }).catch(() => ({ error: { status: 503, code: "unavailable" } }));
+  if (error?.status === 429) return NextResponse.json({ success: false, rateLimited: true, retryAfter: 60 }, { status: 429 });
+  if (error && error.code !== "user_not_found") {
+    return NextResponse.json({ success: false, error: "Could not send your sign-in code. Try again shortly." }, { status: 503 });
+  }
+  return NextResponse.json({ success: true });
 }

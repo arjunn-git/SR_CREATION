@@ -12,7 +12,7 @@ export type LogoState = "security" | "success" | "error" | "default";
 export type LogoSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type LogoLayout = "horizontal" | "stacked" | "card";
 
-export interface OneStoreLogoProps {
+export interface ShriRadhaLogoProps {
   variant?: LogoVariant;
   state?: LogoState;
   size?: LogoSize;
@@ -23,7 +23,7 @@ export interface OneStoreLogoProps {
   showText?: boolean;
 }
 
-export function OneStoreLogo({
+export function ShriRadhaLogo({
   variant = "primary",
   state = "default",
   size = "md",
@@ -32,7 +32,7 @@ export function OneStoreLogo({
   badge,
   className = "",
   showText = true,
-}: OneStoreLogoProps) {
+}: ShriRadhaLogoProps) {
   // Dimensions per size
   const sizeStyles = {
     xs: {

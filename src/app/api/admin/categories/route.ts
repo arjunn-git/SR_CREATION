@@ -1,74 +1,44 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { isLiveSupabaseConfigured } from "@/lib/services/auth";
-import { verifyAdminRequest } from "@/lib/services/admin-auth";
-import { FALLBACK_CATEGORIES } from "@/lib/services/products";
+import { z } from "zod";
+import { adminDataError, openAdminData } from "@/lib/services/admin-data";
+import { slugify } from "@/lib/services/admin-catalog";
+
+const categoryFields = z.object({
+  name: z.string().trim().min(1).max(100),
+  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(140).optional(),
+  description: z.string().trim().max(1000).optional(),
+  is_active: z.boolean().optional(),
+});
 
 export async function GET() {
-  try {
-    if (!isLiveSupabaseConfigured()) {
-      return NextResponse.json({ success: true, categories: FALLBACK_CATEGORIES });
-    }
-
-    const supabase = await createClient();
-    const { data: categories, error } = await supabase
-      .from("categories")
-      .select("*")
-      .order("name", { ascending: true });
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
-    return NextResponse.json({ success: true, categories: categories || [] });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Error fetching categories";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
+  const access = await openAdminData();
+  if (access.response) return access.response;
+  const { data, error } = await access.db.from("categories").select("*").order("name");
+  if (error) return adminDataError(error);
+  return NextResponse.json({ success: true, categories: data });
 }
 
 export async function POST(request: Request) {
-  try {
-    const authResult = await verifyAdminRequest(request);
-    if (!authResult.authorized) {
-      return NextResponse.json({ error: authResult.error }, { status: authResult.status });
-    }
+  return saveCategory(request);
+}
 
-    const supabase = await createClient();
+export async function PUT(request: Request) {
+  const id = new URL(request.url).searchParams.get("id");
+  if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Collection not found." }, { status: 404 });
+  return saveCategory(request, id!);
+}
 
-    const body = await request.json();
-    const { name, slug, description, image_url } = body;
-
-    if (!name) {
-      return NextResponse.json({ error: "Category name is required" }, { status: 400 });
-    }
-
-    const cleanSlug =
-      slug?.trim() ||
-      name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-
-    const { data, error } = await supabase
-      .from("categories")
-      .insert({
-        name: name.trim(),
-        slug: cleanSlug,
-        description: description?.trim() || null,
-        image_url: image_url || null,
-        is_active: true,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
-    return NextResponse.json({ success: true, category: data });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Error creating category";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
+async function saveCategory(request: Request, id?: string) {
+  const access = await openAdminData();
+  if (access.response) return access.response;
+  const input = categoryFields.safeParse(await request.json().catch(() => null));
+  if (!input.success) return NextResponse.json({ error: "Enter a collection name and a valid URL slug." }, { status: 400 });
+  const slug = input.data.slug || slugify(input.data.name);
+  if (!slug) return NextResponse.json({ error: "Enter a URL slug with letters or numbers." }, { status: 400 });
+  const values = { ...input.data, slug };
+  const table = access.db.from("categories");
+  const { data, error } = await (id ? table.update(values).eq("id", id) : table.insert(values)).select().maybeSingle();
+  if (error) return adminDataError(error);
+  if (!data) return NextResponse.json({ error: "Collection not found." }, { status: 404 });
+  return NextResponse.json({ success: true, category: data }, { status: id ? 200 : 201 });
 }

@@ -1,11 +1,7 @@
+import { randomBytes } from "node:crypto";
 import { getDiscountAmount } from "@/lib/config/promotions";
-import crypto from "crypto";
-import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { isLiveSupabaseConfigured } from "./auth";
-import { FALLBACK_PRODUCTS } from "./products";
-import { saveOrderRecord } from "./payments";
-import type { OrderStatus, PaymentStatus, Product, ProductVariant } from "@/lib/types/database";
+import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
+import type { Product, ProductVariant } from "@/lib/types/database";
 
 export interface CheckoutPayload {
   items: {
@@ -45,452 +41,122 @@ export interface OrderResult {
   error?: string;
 }
 
-import { validatePostalCode, validatePhoneNumber } from "./profile-validation";
-
 export async function processCheckout(
   payload: CheckoutPayload,
-  authUser?: any,
-  userProfile?: any
+  customer: { id: string; email: string },
 ): Promise<OrderResult> {
+  if (!hasStoreDatabase()) return { success: false, error: "Online orders are temporarily unavailable. Contact the store for help." };
+
+  const market = payload.market === "GB" ? "GB" : "IN";
+  const currency = market === "IN" ? "INR" : "GBP";
+  const provider = market === "IN" ? "razorpay" : "stripe";
+  const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+  const razorpaySecret = process.env.RAZORPAY_KEY_SECRET;
+  const stripeSecret = process.env.STRIPE_SECRET_KEY;
+  const configured = (value?: string) => !!value && !/placeholder|^your-/.test(value);
+  if (provider === "razorpay" ? !configured(razorpayKeyId) || !configured(razorpaySecret) : !configured(stripeSecret) || !configured(process.env.STRIPE_WEBHOOK_SECRET)) {
+    return { success: false, error: "Online payments are temporarily unavailable. Contact the store to place an order." };
+  }
+
+  if (!Array.isArray(payload.items) || payload.items.length === 0 || payload.items.length > 50
+    || payload.items.some((item) => !item || typeof item.productId !== "string"
+      || !Number.isSafeInteger(item.quantity) || item.quantity < 1 || item.quantity > 1000)) {
+    return { success: false, error: "Review the items and quantities in your cart." };
+  }
+
+  const db = createAdminClient();
+  const productIds = [...new Set(payload.items.map((item) => item.productId))];
+  if (productIds.some((id) => !/^[a-f0-9-]{36}$/i.test(id))) {
+    return { success: false, error: "Some products in your cart are no longer available for online checkout." };
+  }
+  const { data, error } = await db.from("products").select("*, variants:product_variants(*)").in("id", productIds)
+    .eq("status", "active").eq(market === "IN" ? "available_in_in" : "available_in_gb", true);
+  if (error) return { success: false, error: "Could not verify the live catalog. Try again shortly." };
+  const products = data as (Product & { variants: ProductVariant[] })[];
+  const items = [];
+  for (const line of payload.items) {
+    const product = products.find(({ id }) => id === line.productId);
+    const variant = product?.variants.find(({ id }) => id === line.variantId)
+      ?? (!line.variantId && product?.variants.length === 1 ? product.variants[0] : undefined);
+    if (!product || !variant || variant.inventory_count < line.quantity) {
+      return { success: false, error: "An item or option in your cart is unavailable. Review your cart and try again." };
+    }
+    const unitPrice = Number(market === "IN" ? product.price_inr : product.price_gbp)
+      + Number((market === "IN" ? variant.price_inr_adjustment : variant.price_gbp_adjustment) || 0);
+    if (!Number.isFinite(unitPrice) || unitPrice < 0) return { success: false, error: "A product price is unavailable." };
+    items.push({
+      product_id: product.id, variant_id: variant.id, product_name: product.name, variant_name: variant.name,
+      sku: variant.sku, unit_price: unitPrice, quantity: line.quantity, total_price: Math.round(unitPrice * line.quantity * 100) / 100,
+    });
+  }
+
+  const subtotal = Math.round(items.reduce((sum, item) => sum + item.total_price, 0) * 100) / 100;
+  const shipping = subtotal >= (market === "IN" ? 5000 : 50) ? 0 : market === "IN" ? 250 : 5;
+  const discount = getDiscountAmount(subtotal, payload.promoCode);
+  const total = Math.round((subtotal - discount + shipping) * 100) / 100;
+  if (total <= 0) return { success: false, error: "This cart could not be priced for online payment." };
+  const orderNumber = `OS-${new Date().getUTCFullYear()}-${market}-${randomBytes(6).toString("hex").toUpperCase()}`;
+  const accessToken = randomBytes(24).toString("hex");
+  const order = {
+    order_number: orderNumber, customer_id: customer.id, currency, subtotal,
+    discount_amount: discount, shipping_fee: shipping, total_amount: total, payment_provider: provider,
+    shipping_address: {
+      recipientName: payload.recipientName, phone: payload.phone, line1: payload.line1, line2: payload.line2 || "",
+      city: payload.city, stateOrProvince: payload.stateOrProvince, postalCode: payload.postalCode, countryCode: market,
+    },
+    notes: JSON.stringify({ access_token: accessToken }),
+  };
+
+  const { data: id, error: saveError } = await db.rpc("create_store_order", { p_order: order, p_items: items });
+  if (saveError) {
+    return { success: false, error: saveError.code === "P0001" ? saveError.message : "Unable to save your order. No payment was started." };
+  }
+
   try {
-    if (!payload.items || payload.items.length === 0) {
-      return { success: false, error: "Cannot process an empty cart." };
-    }
-
-    // Validate phone and postal code for target country
-    const validatedMarket: "IN" | "GB" = payload.market === "GB" ? "GB" : "IN";
-    if (payload.postalCode && !validatePostalCode(payload.postalCode, validatedMarket)) {
-      return {
-        success: false,
-        error:
-          validatedMarket === "IN"
-            ? "Invalid 6-digit Indian PIN code."
-            : "Invalid UK postcode format (e.g. SW1A 1AA).",
-      };
-    }
-
-    if (payload.phone && !validatePhoneNumber(payload.phone, validatedMarket)) {
-      return {
-        success: false,
-        error:
-          validatedMarket === "IN"
-            ? "Invalid 10-digit Indian mobile number."
-            : "Invalid UK mobile number (e.g. +44 7911 123456).",
-      };
-    }
-    const validatedCurrency: "INR" | "GBP" = validatedMarket === "GB" ? "GBP" : "INR";
-    const validatedProvider: "razorpay" | "stripe" = validatedMarket === "GB" ? "stripe" : "razorpay";
-
-    // 1. Fetch available products from live database (or fallback)
-    let dbProducts: (Product & { variants: ProductVariant[] })[] = [];
-    let supabase = null;
-
-    if (isLiveSupabaseConfigured()) {
-      try {
-        supabase = await createClient();
-        const { data } = await supabase
-          .from("products")
-          .select("*, variants:product_variants(*)")
-          .eq("status", "active");
-        if (data && data.length > 0) {
-          dbProducts = data;
-        }
-      } catch {
-        // Fallback to local catalog
-      }
-    }
-
-    if (dbProducts.length === 0) {
-      dbProducts = FALLBACK_PRODUCTS;
-    }
-
-    // 2. Server-side price recalculation & stock verification
-    let computedSubtotal = 0;
-    const validatedItems: {
-      productId: string;
-      variantId: string | null;
-      productName: string;
-      variantName: string | null;
-      sku: string;
-      unitPrice: number;
-      quantity: number;
-      totalPrice: number;
-      availableStock: number;
-    }[] = [];
-
-    for (const item of payload.items) {
-      const catalogItem = dbProducts.find((p) => p.id === item.productId);
-      if (!catalogItem) {
-        return {
-          success: false,
-          error: `Item with ID ${item.productId} was not found in active inventory.`,
-        };
-      }
-
-      const variant = item.variantId
-        ? catalogItem.variants?.find((v) => v.id === item.variantId)
-        : catalogItem.variants?.[0] || null;
-
-      // Stock verification
-      const currentStock = variant?.inventory_count ?? 10;
-      if (currentStock < item.quantity) {
-        return {
-          success: false,
-          error: `Insufficient stock for "${catalogItem.name}${variant ? ` (${variant.name})` : ""}". Available: ${currentStock}, Requested: ${item.quantity}.`,
-        };
-      }
-
-      const basePrice = validatedCurrency === "INR" ? catalogItem.price_inr : catalogItem.price_gbp;
-      const adj = variant
-        ? validatedCurrency === "INR"
-          ? variant.price_inr_adjustment || 0
-          : variant.price_gbp_adjustment || 0
-        : 0;
-
-      const unitPrice = Math.max(0, basePrice + adj);
-      const itemTotal = unitPrice * item.quantity;
-      computedSubtotal += itemTotal;
-
-      validatedItems.push({
-        productId: catalogItem.id,
-        variantId: variant?.id || null,
-        productName: catalogItem.name,
-        variantName: variant?.name || null,
-        sku: variant?.sku || catalogItem.sku,
-        unitPrice,
-        quantity: item.quantity,
-        totalPrice: itemTotal,
-        availableStock: currentStock,
-      });
-    }
-
-    // 3. Shipping calculation
-    const freeShippingThreshold = validatedCurrency === "INR" ? 5000 : 50;
-    const standardShipping = validatedCurrency === "INR" ? 250 : 5;
-    const shippingFee = computedSubtotal >= freeShippingThreshold ? 0 : standardShipping;
-
-    // 4. Discount verification
-    const discountAmount = getDiscountAmount(computedSubtotal, payload.promoCode);
-
-    const finalTotal = Math.max(0, computedSubtotal - discountAmount + shippingFee);
-
-    // 5. Generate human-readable order number & access token
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const orderNumber = `OS-2026-${validatedMarket}-${randomSuffix}`;
-    const accessToken = crypto.randomBytes(24).toString("hex");
-
-    let createdOrderId = `ord_${Date.now()}`;
-    let isTestMode = false;
-    let requiresCredentials = false;
-    let message: string | undefined;
-
-    // Immediately register order in active memory store
-    const fullOrderRecord = {
-      id: createdOrderId,
-      order_number: orderNumber,
-      customer_id: null as string | null,
-      customer_email: payload.customerEmail,
-      status: "pending_payment" as OrderStatus,
-      payment_status: "pending" as PaymentStatus,
-      currency: validatedCurrency,
-      subtotal: computedSubtotal,
-      discount_amount: discountAmount,
-      shipping_fee: shippingFee,
-      tax_amount: 0,
-      total_amount: finalTotal,
-      shipping_address: {
-        recipientName: payload.recipientName,
-        phone: payload.phone,
-        line1: payload.line1,
-        line2: payload.line2 || "",
-        city: payload.city,
-        stateOrProvince: payload.stateOrProvince,
-        postalCode: payload.postalCode,
-        countryCode: validatedMarket,
-      },
-      payment_provider: validatedProvider,
-      notes: JSON.stringify({
-        access_token: accessToken,
-        created_at: new Date().toISOString(),
-      }),
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-      items: validatedItems.map((item, idx) => ({
-        id: `item_${idx}_${Date.now()}`,
-        order_id: createdOrderId,
-        product_id: item.productId,
-        variant_id: item.variantId,
-        product_name: item.productName,
-        variant_name: item.variantName,
-        sku: item.sku,
-        unit_price: item.unitPrice,
-        quantity: item.quantity,
-        total_price: item.totalPrice,
-      })),
-    };
-    saveOrderRecord(orderNumber, fullOrderRecord);
-
-    // 6. Database persistence with correct foreign keys & atomic stock decrement
-    if (supabase) {
-      try {
-        const adminSupabase = createAdminClient();
-        const user = authUser || (await supabase.auth.getUser()).data.user;
-
-        let customerProfileId = userProfile?.id || null;
-
-        // Correctly lookup or create customer_profile referencing auth_user_id
-        if (user && !customerProfileId) {
-          const { data: profile } = await adminSupabase
-            .from("customer_profiles")
-            .select("id")
-            .eq("auth_user_id", user.id)
-            .maybeSingle();
-
-          if (profile) {
-            customerProfileId = profile.id;
-          } else {
-            const { data: newProfile } = await adminSupabase
-              .from("customer_profiles")
-              .insert({
-                auth_user_id: user.id,
-                email: payload.customerEmail || user.email,
-                full_name: payload.recipientName,
-                is_email_verified: true,
-              })
-              .select("id")
-              .single();
-
-            if (newProfile) {
-              customerProfileId = newProfile.id;
-            }
-          }
-        }
-
-        fullOrderRecord.customer_id = customerProfileId;
-        saveOrderRecord(orderNumber, fullOrderRecord);
-
-        // Insert Order using privileged client (bypasses RLS)
-        const { data: insertedOrder } = await adminSupabase
-          .from("orders")
-          .insert({
-            order_number: orderNumber,
-            customer_id: customerProfileId,
-            status: "pending_payment" as OrderStatus,
-            payment_status: "pending" as PaymentStatus,
-            currency: validatedCurrency,
-            subtotal: computedSubtotal,
-            discount_amount: discountAmount,
-            shipping_fee: shippingFee,
-            total_amount: finalTotal,
-            shipping_address: {
-              recipientName: payload.recipientName,
-              phone: payload.phone,
-              line1: payload.line1,
-              line2: payload.line2 || "",
-              city: payload.city,
-              stateOrProvince: payload.stateOrProvince,
-              postalCode: payload.postalCode,
-              countryCode: validatedMarket,
-            },
-            payment_provider: validatedProvider,
-            notes: JSON.stringify({
-              access_token: accessToken,
-              created_at: new Date().toISOString(),
-            }),
-          })
-          .select("id")
-          .single();
-
-        if (insertedOrder) {
-          createdOrderId = insertedOrder.id;
-
-          // Insert Order Items
-          const orderItemsToInsert = validatedItems.map((item) => ({
-            order_id: insertedOrder.id,
-            product_id: item.productId,
-            variant_id: item.variantId,
-            product_name: item.productName,
-            variant_name: item.variantName,
-            sku: item.sku,
-            unit_price: item.unitPrice,
-            quantity: item.quantity,
-            total_price: item.totalPrice,
-          }));
-
-          await supabase.from("order_items").insert(orderItemsToInsert);
-
-          // Atomically decrement stock
-          for (const item of validatedItems) {
-            if (item.variantId) {
-              try {
-                // Call atomic decrement function if present
-                await supabase.rpc("decrement_variant_inventory", {
-                  p_variant_id: item.variantId,
-                  p_quantity: item.quantity,
-                  p_order_number: orderNumber,
-                });
-              } catch {
-                // Fallback direct count decrement
-                await supabase
-                  .from("product_variants")
-                  .update({
-                    inventory_count: Math.max(0, item.availableStock - item.quantity),
-                  })
-                  .eq("id", item.variantId);
-              }
-            }
-          }
-        }
-      } catch (dbErr) {
-        console.error("Database order insertion error:", dbErr);
-      }
-    }
-
-    // 7. Payment Provider Order / Session Creation
-    let razorpayOrderId: string | undefined;
-    const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-    const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET;
-
-    const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+    let gatewayId: string;
     let stripeCheckoutUrl: string | undefined;
 
-    // Process India / Razorpay
-    if (validatedProvider === "razorpay") {
-      if (
-        razorpayKeyId &&
-        razorpayKeySecret &&
-        !razorpayKeyId.includes("placeholder") &&
-        !razorpayKeySecret.includes("placeholder")
-      ) {
-        try {
-          const authHeader = Buffer.from(`${razorpayKeyId}:${razorpayKeySecret}`).toString("base64");
-          const rzpResponse = await fetch("https://api.razorpay.com/v1/orders", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Basic ${authHeader}`,
-            },
-            body: JSON.stringify({
-              amount: Math.round(finalTotal * 100), // In paise
-              currency: "INR",
-              receipt: orderNumber,
-              notes: {
-                order_number: orderNumber,
-                customer_email: payload.customerEmail,
-              },
-            }),
-          });
-
-          if (rzpResponse.ok) {
-            const rzpData = await rzpResponse.json();
-            razorpayOrderId = rzpData.id;
-          } else {
-            const errBody = await rzpResponse.text();
-            console.error("Razorpay order API error:", errBody);
-            isTestMode = true;
-            requiresCredentials = true;
-            message = "Unable to create Razorpay order with current credentials. Please verify your Key ID & Secret.";
-          }
-        } catch {
-          isTestMode = true;
-          requiresCredentials = true;
-          message = "Razorpay API connection failed. Please check network and credentials.";
-        }
-      } else {
-        isTestMode = true;
-        requiresCredentials = true;
-        message =
-          "Razorpay test credentials (NEXT_PUBLIC_RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET) are not configured in environment variables.";
-      }
+    if (provider === "razorpay") {
+      const authorization = Buffer.from(`${razorpayKeyId}:${razorpaySecret}`).toString("base64");
+      const response = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST", signal: AbortSignal.timeout(12000),
+        headers: { "Content-Type": "application/json", Authorization: `Basic ${authorization}` },
+        body: JSON.stringify({ amount: Math.round(total * 100), currency, receipt: orderNumber, notes: { order_number: orderNumber } }),
+      });
+      if (!response.ok) throw new Error("Razorpay did not create an order.");
+      gatewayId = (await response.json()).id;
+    } else {
+      const site = process.env.NEXT_PUBLIC_SITE_URL || "https://one-store-gray.vercel.app";
+      const form = new URLSearchParams({
+        mode: "payment", "payment_method_types[]": "card", customer_email: customer.email, client_reference_id: orderNumber,
+        success_url: `${site}/checkout/success?orderNumber=${orderNumber}&token=${accessToken}`, cancel_url: `${site}/cart`,
+        "line_items[0][price_data][currency]": "gbp", "line_items[0][price_data][product_data][name]": `Shri Radha Creation order ${orderNumber}`,
+        "line_items[0][price_data][unit_amount]": String(Math.round(total * 100)), "line_items[0][quantity]": "1",
+      });
+      const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+        method: "POST", signal: AbortSignal.timeout(12000),
+        headers: { "Content-Type": "application/x-www-form-urlencoded", Authorization: `Bearer ${stripeSecret}` }, body: form,
+      });
+      if (!response.ok) throw new Error("Stripe did not create a session.");
+      const stripe = await response.json();
+      gatewayId = stripe.id;
+      stripeCheckoutUrl = stripe.url;
+      if (!stripeCheckoutUrl) throw new Error("Stripe did not return a checkout URL.");
     }
-
-    // Process UK / Stripe
-    if (validatedProvider === "stripe") {
-      if (stripeSecretKey && !stripeSecretKey.includes("placeholder")) {
-        try {
-          const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-          const stripeParams = new URLSearchParams();
-          stripeParams.append("payment_method_types[]", "card");
-          stripeParams.append("mode", "payment");
-          stripeParams.append("customer_email", payload.customerEmail);
-          stripeParams.append("client_reference_id", orderNumber);
-          stripeParams.append(
-            "success_url",
-            `${siteUrl}/checkout/success?orderNumber=${orderNumber}&token=${accessToken}`
-          );
-          stripeParams.append("cancel_url", `${siteUrl}/checkout?cancelled=true`);
-
-          validatedItems.forEach((item, index) => {
-            stripeParams.append(`line_items[${index}][price_data][currency]`, "gbp");
-            stripeParams.append(
-              `line_items[${index}][price_data][unit_amount]`,
-              Math.round(item.unitPrice * 100).toString()
-            );
-            stripeParams.append(
-              `line_items[${index}][price_data][product_data][name]`,
-              item.productName + (item.variantName ? ` - ${item.variantName}` : "")
-            );
-            stripeParams.append(`line_items[${index}][quantity]`, item.quantity.toString());
-          });
-
-          if (shippingFee > 0) {
-            const idx = validatedItems.length;
-            stripeParams.append(`line_items[${idx}][price_data][currency]`, "gbp");
-            stripeParams.append(
-              `line_items[${idx}][price_data][unit_amount]`,
-              Math.round(shippingFee * 100).toString()
-            );
-            stripeParams.append(
-              `line_items[${idx}][price_data][product_data][name]`,
-              "Standard UK Courier Shipping"
-            );
-            stripeParams.append(`line_items[${idx}][quantity]`, "1");
-          }
-
-          const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-              Authorization: `Bearer ${stripeSecretKey}`,
-            },
-            body: stripeParams.toString(),
-          });
-
-          if (stripeRes.ok) {
-            const stripeData = await stripeRes.json();
-            stripeCheckoutUrl = stripeData.url;
-          } else {
-            console.error("Stripe session API error:", await stripeRes.text());
-            isTestMode = true;
-            requiresCredentials = true;
-          }
-        } catch {
-          isTestMode = true;
-          requiresCredentials = true;
-        }
-      } else {
-        isTestMode = true;
-        requiresCredentials = true;
-      }
-    }
+    if (!gatewayId) throw new Error("Missing payment provider reference.");
+    const { error: saveGatewayError } = await db.from("orders")
+      .update({ notes: JSON.stringify({ access_token: accessToken, gateway_id: gatewayId }) }).eq("id", id);
+    if (saveGatewayError) throw saveGatewayError;
 
     return {
-      success: true,
-      orderNumber,
-      orderId: createdOrderId,
-      accessToken,
-      totalAmount: finalTotal,
-      currency: validatedCurrency,
-      paymentProvider: validatedProvider,
-      razorpayOrderId,
-      razorpayKeyId,
-      stripeCheckoutUrl,
-      isTestMode,
-      requiresCredentials,
-      message,
+      success: true, orderId: id, orderNumber, accessToken, totalAmount: total, currency, paymentProvider: provider,
+      razorpayOrderId: provider === "razorpay" ? gatewayId : undefined, razorpayKeyId, stripeCheckoutUrl,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Checkout computation error.";
-    return { success: false, error: msg };
+  } catch {
+    const { error: cleanupError } = await db.rpc("update_store_fulfillment", {
+      p_id: id, p_status: "cancelled", p_tracking: null, p_carrier: null, p_actor: "Checkout",
+    });
+    if (cleanupError) console.error("Could not release inventory for order", orderNumber, cleanupError.code);
+    return { success: false, error: "The payment service could not start checkout. No payment was collected." };
   }
 }

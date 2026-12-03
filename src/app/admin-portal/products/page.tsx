@@ -99,15 +99,15 @@ export default function AdminPortalProductsPage() {
   };
 
   const handleDeleteProduct = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to permanently delete "${name}"? This action cannot be undone.`)) {
+    if (!window.confirm(`Archive "${name}" and hide it from the storefront?`)) {
       return;
     }
     try {
-      const res = await fetch(`/api/admin/products/${id}?hard=true`, {
+      const res = await fetch(`/api/admin/products/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
-        setProducts((prev) => prev.filter((p) => p.id !== id));
+        await fetchProducts();
       } else {
         const data = await res.json().catch(() => ({}));
         alert(data.error || "Failed to delete product.");

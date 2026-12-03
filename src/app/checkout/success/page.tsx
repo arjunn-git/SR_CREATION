@@ -15,8 +15,7 @@ import {
   Lock,
 } from "lucide-react";
 import { getSecureOrderDetails } from "@/lib/services/payments";
-import { OrderSuccessFallback } from "@/components/storefront/OrderSuccessFallback";
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export const dynamic = "force-dynamic";
 
@@ -120,7 +119,13 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
 
   // Order Not Found in Server Store — Check Client Storage & Show Fallback
   if (!result.order) {
-    return <OrderSuccessFallback orderNumber={orderNumber} />;
+    return (
+      <div className="mx-auto max-w-xl space-y-4 rounded-xl border border-[#e2d4c6] bg-white p-6">
+        <h1 className="atelier-display text-3xl">Order unavailable</h1>
+        <p>{result.error || "We could not find this order."}</p>
+        <Link href="/orders" className="atelier-text-link">Open your orders</Link>
+      </div>
+    );
   }
 
   const order = result.order;
@@ -134,7 +139,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
     return (
       <div className="max-w-xl mx-auto p-8 rounded-2xl bg-[#FFFFFF]/40 border border-red-800/80 text-center space-y-6 shadow-2xl">
         <div className="flex justify-center">
-          <OneStoreLogo variant="state" state="error" size="lg" asCard />
+          <ShriRadhaLogo variant="state" state="error" size="lg" asCard />
         </div>
 
         <div className="space-y-2">
@@ -190,7 +195,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
     return (
       <div className="max-w-xl mx-auto p-8 rounded-2xl bg-[#FFFFFF]/40 border border-amber-600/60 text-center space-y-6 shadow-2xl">
         <div className="flex justify-center">
-          <OneStoreLogo variant="loading" size="lg" asCard />
+          <ShriRadhaLogo variant="loading" size="lg" asCard />
         </div>
 
         <div className="space-y-2">
@@ -248,7 +253,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
   return (
     <div className="max-w-xl mx-auto p-8 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] text-center space-y-6 shadow-2xl">
       <div className="flex justify-center">
-        <OneStoreLogo variant="state" state="success" size="lg" asCard />
+        <ShriRadhaLogo variant="state" state="success" size="lg" asCard />
       </div>
 
       <div className="space-y-2">

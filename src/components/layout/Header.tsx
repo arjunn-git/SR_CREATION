@@ -27,9 +27,9 @@ import { useCart } from "@/lib/context/CartContext";
 import { useWishlist } from "@/lib/context/WishlistContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { signOutUser, isAdminEmail } from "@/lib/services/auth";
-import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
+import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
-export function Header() {
+export function Header({ announcement = "School & college uniform enquiries" }: { announcement?: string } = {}) {
   const pathname = usePathname();
   const { market } = useMarket();
   const { itemCount, setIsOpen } = useCart();
@@ -190,9 +190,11 @@ export function Header() {
 
   return (
     <header className="atelier-header sticky top-0 z-50 w-full border-b border-[#e2d4c6] bg-[#faf7f1]/95 backdrop-blur-md">
-      <Link href="/#uniforms" className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
-        <span aria-hidden="true">✦</span> School &amp; college uniform enquiries
-      </Link>
+      {announcement && (
+        <Link href="/#uniforms" className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
+          <span aria-hidden="true">✦</span> {announcement}
+        </Link>
+      )}
 
       <div className="atelier-header-row flex h-16 items-center justify-between gap-2 lg:h-20">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -209,7 +211,7 @@ export function Header() {
 
           {/* Brand logo */}
           <Link href="/" className="group flex items-center shrink-0" title="Shri Radha Creation Home">
-            <OneStoreLogo variant="primary" size="md" layout="stacked" />
+            <ShriRadhaLogo variant="primary" size="md" layout="stacked" />
           </Link>
         </div>
 

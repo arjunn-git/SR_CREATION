@@ -1,5 +1,5 @@
 -- ==============================================================================
--- ONE STORE: Product & Inventory Management Migration
+-- SHRI RADHA CREATION: Product & Inventory Management Migration
 -- Migration: 20261015000001_product_and_inventory_management.sql
 -- ==============================================================================
 

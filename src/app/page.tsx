@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { AtelierMotion } from "@/components/storefront/AtelierMotion";
+import { getStorefrontSettings } from "@/lib/services/storefront-settings";
 import { getCategories, getProducts } from "@/lib/services/products";
 
 export const metadata: Metadata = {
@@ -22,33 +23,29 @@ const collections = [
   { title: "School & college uniforms", detail: "Uniforms & tailored sets", image: "uniforms", slug: "college-uniforms", href: "#uniforms" },
 ];
 
-const outlets = [
-  { name: "Sanjay Place", address: "Sanjay Place, Agra, Uttar Pradesh", query: "S R Creation Sanjay Place Agra" },
-  { name: "Raja Ki Mandi", address: "TRUPRINT, 29/08, Raja Ki Mandi, Agra", query: "TRUPRINT 29/08 Raja Ki Mandi Agra" },
-];
-
 export default async function Home() {
   const cookieStore = await cookies();
   const market = cookieStore.get("one_store_market")?.value === "GB" ? "GB" : "IN";
-  const [categories, featuredProducts] = await Promise.all([
+  const [categories, featuredProducts, settings] = await Promise.all([
     getCategories(),
     getProducts({ featuredOnly: true, market }),
+    getStorefrontSettings(),
   ]);
   const categorySlugs = new Set(categories.map(({ slug }) => slug));
 
   return (
     <>
-      <Header />
+      <Header announcement={settings.announcement} />
       <AtelierMotion>
         <section className="atelier-hero" aria-labelledby="atelier-title">
           <div className="atelier-hero-copy">
             <p className="atelier-label atelier-hero-enter">Fashion &amp; tailoring in Agra</p>
             <h1 id="atelier-title" className="atelier-display atelier-hero-enter">
-              Made to wear.<br />
-              <em>Made to celebrate.</em>
+              {settings.heroTitle}<br />
+              <em>{settings.heroAccent}</em>
             </h1>
             <p className="atelier-hero-description atelier-hero-enter">
-              Festive lehengas, everyday styles and custom uniforms from Shri Radha Creation.
+              {settings.introduction}
             </p>
             <div className="atelier-actions atelier-hero-enter">
               <Link href="#collections" className="atelier-button">Explore collections</Link>
@@ -169,12 +166,12 @@ export default async function Home() {
               <p className="atelier-label">Visit in person</p>
               <h2 id="stores-title" className="atelier-display">Find us <em>in Agra.</em></h2>
               <p className="atelier-store-intro">Browse the collections and talk to us about fittings and custom orders at either of our outlets.</p>
-              <a className="atelier-text-link atelier-instagram" href="https://www.instagram.com/shriradhacreation0907/" target="_blank" rel="noopener noreferrer">
+              <a className="atelier-text-link atelier-instagram" href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">
                 <Camera aria-hidden="true" /> Follow on Instagram
               </a>
             </div>
             <div className="atelier-outlets">
-              {outlets.map(({ name, address, query }) => (
+              {settings.outlets.map(({ name, address, query }) => (
                 <article key={name} data-atelier-reveal>
                   <MapPin aria-hidden="true" />
                   <div>

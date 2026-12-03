@@ -1,182 +1,75 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { isLiveSupabaseConfigured } from "@/lib/services/auth";
-import {
-  OFFICIAL_ADMIN_EMAIL,
-  checkAdminRateLimit,
-  recordFailedAdminAttempt,
-  resetAdminRateLimit,
-  createAdminToken,
-} from "@/lib/services/admin-auth";
 import { cookies } from "next/headers";
-import crypto from "crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
+import {
+  OFFICIAL_ADMIN_EMAIL, ADMIN_SESSION_SECRET, checkAdminRateLimit,
+  recordFailedAdminAttempt, resetAdminRateLimit, createAdminToken,
+} from "@/lib/services/admin-auth";
+
+const digest = (value: string) => createHash("sha256").update(value).digest();
 
 export async function POST(request: Request) {
+  const configuredPassword = process.env.ADMIN_PASSWORD || process.env.ADMIN_INITIAL_PASSWORD;
+  const configuredHash = process.env.ADMIN_PASSWORD_HASH;
+  if (ADMIN_SESSION_SECRET.length < 32 || (!configuredPassword && !configuredHash && !hasStoreDatabase())) {
+    return NextResponse.json({ error: "Owner sign-in has not been configured. Set up the admin credentials in Vercel." }, { status: 503 });
+  }
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const key = `admin_login_${ip}`;
+  const limit = checkAdminRateLimit(key);
+  if (!limit.allowed) {
+    return NextResponse.json({ error: "Too many attempts. Try again shortly.", retryAfter: limit.retryAfterSeconds }, { status: 429 });
+  }
+
   try {
-    const forwardedFor = request.headers.get("x-forwarded-for") || "";
-    const clientIp = forwardedFor.split(",")[0].trim() || "127.0.0.1";
-    const rateLimitKey = `admin_login_${clientIp}`;
-
-    // 1. Anti-Brute-Force Rate Limit Check
-    const rateCheck = checkAdminRateLimit(rateLimitKey);
-    if (!rateCheck.allowed) {
-      return NextResponse.json(
-        {
-          error: `Too many failed administrative login attempts. For security, access is temporarily locked. Please try again in ${rateCheck.retryAfterSeconds} seconds.`,
-          retryAfter: rateCheck.retryAfterSeconds,
-          locked: true,
-        },
-        { status: 429 }
-      );
+    const { email, password } = await request.json().catch(() => ({}));
+    if (typeof email !== "string" || typeof password !== "string" || !password || password.length > 512) {
+      return NextResponse.json({ error: "Enter your owner email and password." }, { status: 400 });
     }
 
-    const body = await request.json().catch(() => ({}));
-    const { email, password } = body;
+    const reject = () => {
+      const failed = recordFailedAdminAttempt(key);
+      return NextResponse.json({ error: "Invalid administrative credentials.", retryAfter: failed.retryAfterSeconds }, { status: failed.locked ? 429 : 401 });
+    };
+    if (email.trim().toLowerCase() !== OFFICIAL_ADMIN_EMAIL) return reject();
 
-    if (!email || !password) {
-      return NextResponse.json(
-        { error: "Email address and administrative password are required." },
-        { status: 400 }
-      );
-    }
-
-    const normalizedEmail = String(email).toLowerCase().trim();
-
-    // 2. Strict Admin Identity Enforcement
-    if (normalizedEmail !== OFFICIAL_ADMIN_EMAIL) {
-      const failStatus = recordFailedAdminAttempt(rateLimitKey);
-      return NextResponse.json(
-        {
-          error: "Invalid administrative credentials.",
-          remainingAttempts: failStatus.remainingAttempts,
-        },
-        { status: 401 }
-      );
-    }
-
-    let authenticationSuccess = false;
+    let valid = Boolean(
+      (configuredPassword && timingSafeEqual(digest(password), digest(configuredPassword))) ||
+      (configuredHash && /^[a-f0-9]{64}$/i.test(configuredHash) && timingSafeEqual(digest(password), Buffer.from(configuredHash, "hex")))
+    );
     let authUserId: string | null = null;
-
-    // 3. Official Master Admin Secret Verification (Secure Hash & Env Secret)
-    const inputTrimmed = String(password).trim();
-    const inputHash = crypto.createHash("sha256").update(inputTrimmed).digest("hex");
-    const configuredHash =
-      process.env.ADMIN_PASSWORD_HASH ||
-      "91cef96ae88472a975c8149ea9e2cb049c5efb357cb2634286ac20fc1235ae27";
-
-    const configuredAdminPassword =
-      process.env.ADMIN_PASSWORD ||
-      process.env.ADMIN_INITIAL_PASSWORD;
-
-    // Match against secure hash or configured environment variable
-    if (
-      inputHash === configuredHash ||
-      (configuredAdminPassword && inputTrimmed === configuredAdminPassword.trim())
-    ) {
-      authenticationSuccess = true;
-      authUserId = "admin_verified";
+    if (!valid && hasStoreDatabase()) {
+      const db = await createClient();
+      const { data, error } = await db.auth.signInWithPassword({ email: OFFICIAL_ADMIN_EMAIL, password });
+      valid = !error && !!data.user?.email_confirmed_at && data.user.email?.toLowerCase() === OFFICIAL_ADMIN_EMAIL;
+      authUserId = data.user?.id || null;
     }
+    if (!valid) return reject();
 
-    // Also attempt Supabase Auth authentication if configured
-    if (isLiveSupabaseConfigured()) {
-      try {
-        const supabase = await createClient();
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: normalizedEmail,
-          password: String(password),
-        });
-
-        if (!error && data?.user) {
-          authenticationSuccess = true;
-          authUserId = data.user.id;
-        } else if (authenticationSuccess) {
-          // If master password matched, attempt background password synchronization in Supabase
-          try {
-            const adminDb = createAdminClient();
-            const { data: existingUsers } = await adminDb.auth.admin.listUsers();
-            const existingAdmin = existingUsers?.users?.find(
-              (u) => u.email?.toLowerCase() === OFFICIAL_ADMIN_EMAIL
-            );
-
-            if (existingAdmin) {
-              await adminDb.auth.admin.updateUserById(existingAdmin.id, {
-                password: String(password),
-                email_confirm: true,
-              });
-              authUserId = existingAdmin.id;
-            } else {
-              const { data: newUser } = await adminDb.auth.admin.createUser({
-                email: OFFICIAL_ADMIN_EMAIL,
-                password: String(password),
-                email_confirm: true,
-              });
-              if (newUser?.user) {
-                authUserId = newUser.user.id;
-              }
-            }
-          } catch {
-            // Non-blocking sync
-          }
-        }
-      } catch (authErr) {
-        console.warn("Supabase auth error during admin login:", authErr);
-      }
-    }
-
-    // 4. Handle Failure
-    if (!authenticationSuccess) {
-      const failStatus = recordFailedAdminAttempt(rateLimitKey);
-      return NextResponse.json(
-        {
-          error: "Invalid administrative credentials.",
-          remainingAttempts: failStatus.remainingAttempts,
-          locked: failStatus.locked,
-          retryAfter: failStatus.retryAfterSeconds,
-        },
-        { status: 401 }
+    if (hasStoreDatabase()) {
+      const db = createAdminClient();
+      const { error } = await db.from("admin_users").upsert(
+        { email: OFFICIAL_ADMIN_EMAIL, auth_user_id: authUserId, role: "owner", is_active: true },
+        { onConflict: "email", ignoreDuplicates: true },
       );
-    }
-
-    // 5. Successful Authentication: Reset Rate Limit
-    resetAdminRateLimit(rateLimitKey);
-
-    // 6. Ensure Entry in admin_users Table
-    if (isLiveSupabaseConfigured() && authUserId) {
-      try {
-        const adminDb = createAdminClient();
-        await adminDb.from("admin_users").upsert(
-          {
-            email: OFFICIAL_ADMIN_EMAIL,
-            auth_user_id: authUserId !== "admin_dev_local" ? authUserId : undefined,
-            role: "admin",
-            is_active: true,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "email" }
-        );
-      } catch (syncErr) {
-        console.warn("Could not sync to admin_users table:", syncErr);
+      if (error) return NextResponse.json({ error: "The administrator registry is unavailable. Check the Supabase migrations." }, { status: 503 });
+      const { data, error: lookupError } = await db.from("admin_users").select("is_active")
+        .eq("email", OFFICIAL_ADMIN_EMAIL).maybeSingle();
+      if (lookupError || !data?.is_active) {
+        return NextResponse.json({ error: "The owner account is not active in the administrator registry." }, { status: lookupError ? 503 : 403 });
       }
     }
 
-    // 7. Issue Cryptographically Signed Admin Session Cookie
-    const token = createAdminToken(OFFICIAL_ADMIN_EMAIL);
-    const cookieStore = await cookies();
-    cookieStore.set("one_store_admin_token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 7 * 24 * 60 * 60, // 7 days
+    resetAdminRateLimit(key);
+    const jar = await cookies();
+    jar.set("one_store_admin_token", createAdminToken(OFFICIAL_ADMIN_EMAIL), {
+      httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 604800,
     });
-
-    return NextResponse.json({
-      success: true,
-      redirectTo: "/admin-portal/dashboard",
-    });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return NextResponse.json({ success: true, redirectTo: "/admin-portal/dashboard" });
+  } catch {
+    return NextResponse.json({ error: "Owner sign-in is temporarily unavailable." }, { status: 503 });
   }
 }

@@ -30,6 +30,8 @@ export interface TrackedOrder {
   tracking_number?: string;
   carrier?: string;
   shipping_address?: {
+    tracking_number?: string;
+    carrier_name?: string;
     recipientName?: string;
     phone?: string;
     line1?: string;
@@ -285,11 +287,11 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                   <span>Logistics Courier</span>
                 </div>
                 <div className="text-[#6B5B5E]">
-                  {searchedOrder.carrier || (searchedOrder.currency === "INR" ? "Blue Dart Air Express" : "Royal Mail Tracked 24")}
+                  {searchedOrder.shipping_address?.carrier_name || searchedOrder.carrier || "Carrier pending"}
                 </div>
-                {searchedOrder.tracking_number && (
+                {(searchedOrder.shipping_address?.tracking_number || searchedOrder.tracking_number) && (
                   <div className="text-[11px] font-mono text-[#7C1D32]">
-                    AWB: {searchedOrder.tracking_number}
+                    Tracking: {searchedOrder.shipping_address?.tracking_number || searchedOrder.tracking_number}
                   </div>
                 )}
               </div>

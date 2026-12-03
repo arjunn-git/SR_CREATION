@@ -2,12 +2,8 @@
 
 import { ProductImage } from "@/components/storefront/ProductImage";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Check, ShoppingBag, ArrowUpRight } from "lucide-react";
-import { useCart } from "@/lib/context/CartContext";
 import type { AIProductRecommendation } from "@/lib/types/ai";
-import type { Product } from "@/lib/types/database";
 
 interface AIProductCardProps {
   product: AIProductRecommendation;
@@ -15,34 +11,6 @@ interface AIProductCardProps {
 }
 
 export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
-  const { addItem, setIsOpen } = useCart();
-  const [added, setAdded] = useState(false);
-
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const productPayload: Product = {
-      id: product.id,
-      name: product.name,
-      slug: product.slug,
-      description: "",
-      category_id: "",
-      images: product.imageUrl ? [product.imageUrl] : [],
-      price_inr: product.priceInr,
-      price_gbp: product.priceGbp,
-      sku: product.sku,
-      status: "active",
-      is_featured: true,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    };
-
-    addItem(productPayload, null, 1);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2200);
-  };
-
   return (
     <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FAF7F2]/80 border border-[#E8E0D5] hover:border-[#7C1D32]/50 transition-all text-xs group">
       {/* Product Image Thumbnail */}
@@ -86,40 +54,13 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="flex flex-col gap-1 shrink-0">
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          disabled={!product.inStock || added}
-          className={`flex items-center justify-center h-7 px-2.5 rounded-lg text-[10px] font-bold transition-all ${
-            added
-              ? "bg-emerald-500 text-[#FAF7F2]"
-              : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] disabled:opacity-40 disabled:cursor-not-allowed"
-          }`}
-          title="Add to Shopping Cart"
-        >
-          {added ? (
-            <span className="flex items-center gap-1">
-              <Check className="h-3 w-3 stroke-[2.5]" /> Added
-            </span>
-          ) : (
-            <span className="flex items-center gap-1">
-              <ShoppingBag className="h-3 w-3" /> Add
-            </span>
-          )}
-        </button>
-
-        <Link
-          href={`/products/${product.slug}`}
-          onClick={onNavigate}
-          className="flex items-center justify-center h-6 px-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/80 text-[#6B5B5E] hover:text-[#1F1215] text-[10px] font-medium border border-[#E8E0D5] transition-all"
-          title="View full specs"
-        >
-          <span>View</span>
-          <ArrowUpRight className="h-3 w-3 ml-0.5" />
-        </Link>
-      </div>
+      <Link
+        href={`/products/${product.slug}`}
+        onClick={onNavigate}
+        className="shrink-0 rounded-md border border-[#e2d4c6] px-2 py-2 font-semibold text-[#711e34] hover:bg-[#f3e9dd]"
+      >
+        View
+      </Link>
     </div>
   );
 }

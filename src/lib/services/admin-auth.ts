@@ -1,10 +1,9 @@
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isLiveSupabaseConfigured } from "./auth";
+import { hasStoreDatabase } from "@/lib/supabase/admin";
 import { cookies } from "next/headers";
 import crypto from "crypto";
 
-import { OFFICIAL_ADMIN_EMAIL, ADMIN_SESSION_SECRET } from "./admin-shared";
+import { OFFICIAL_ADMIN_EMAIL, ADMIN_SESSION_SECRET, verifyAdminTokenEdge } from "./admin-shared";
 
 export { OFFICIAL_ADMIN_EMAIL, ADMIN_SESSION_SECRET };
 
@@ -108,139 +107,26 @@ export function createAdminToken(email: string): string {
   return Buffer.from(payload).toString("base64") + "." + hmac;
 }
 
-export function verifyAdminToken(token?: string | null): { valid: boolean; email?: string } {
-  if (!token) return { valid: false };
-  try {
-    const [payloadB64, signature] = token.split(".");
-    if (!payloadB64 || !signature) return { valid: false };
-
-    const payloadStr = Buffer.from(payloadB64, "base64").toString("utf-8");
-    const expectedSig = crypto.createHmac("sha256", ADMIN_SESSION_SECRET).update(payloadStr).digest("hex");
-
-    if (signature !== expectedSig) return { valid: false };
-
-    const parsed = JSON.parse(payloadStr);
-    if (parsed.email !== OFFICIAL_ADMIN_EMAIL) return { valid: false };
-    if (parsed.role !== "admin") return { valid: false };
-
-    // Max session age: 7 days
-    if (Date.now() - parsed.issuedAt > 7 * 24 * 60 * 60 * 1000) {
-      return { valid: false };
-    }
-
-    return { valid: true, email: parsed.email };
-  } catch {
-    return { valid: false };
-  }
-}
-
-// -----------------------------------------------------------------------------
-// 3. Server-Side Admin Request Verifier
-// -----------------------------------------------------------------------------
-export async function verifyAdminRequest(request?: Request): Promise<{
+export async function verifyAdminRequest(_request?: Request): Promise<{
   authorized: boolean;
-  user?: any;
+  user?: { id: string; email: string };
   email?: string;
   error?: string;
   status: number;
 }> {
   const cookieStore = await cookies();
-  const adminToken = cookieStore.get("one_store_admin_token")?.value;
-
-  // 1. A cryptographically signed admin token is STRICTLY required
-  if (!adminToken) {
-    return {
-      authorized: false,
-      error: "Administrative authentication required. Please sign in at /admin-portal/login",
-      status: 401,
-    };
+  const token = await verifyAdminTokenEdge(cookieStore.get("one_store_admin_token")?.value);
+  if (!token.valid || !token.email) {
+    return { authorized: false, status: 401, error: "Sign in to the Shri Radha Creation admin portal." };
   }
 
-  // 2. Verify token signature, expiration and admin email
-  const tokenResult = verifyAdminToken(adminToken);
-  if (!tokenResult.valid || tokenResult.email !== OFFICIAL_ADMIN_EMAIL) {
-    return {
-      authorized: false,
-      error: "Invalid or expired administrative session. Please sign in at /admin-portal/login",
-      status: 401,
-    };
+  if (hasStoreDatabase()) {
+    const { data, error } = await createAdminClient().from("admin_users")
+      .select("id,email,is_active").eq("email", token.email).maybeSingle();
+    if (error) return { authorized: false, status: 503, error: "Could not verify the administrator registry." };
+    if (!data?.is_active) return { authorized: false, status: 403, error: "This account is not enrolled as an active store administrator." };
+    return { authorized: true, status: 200, email: data.email, user: { id: data.id, email: data.email } };
   }
 
-  const authenticatedEmail = tokenResult.email;
-  let authUser: any = null;
-
-  // 3. Link Supabase user if session is also active
-  if (isLiveSupabaseConfigured()) {
-    try {
-      const supabase = await createClient();
-      const { data, error } = await supabase.auth.getUser();
-
-      if (!error && data?.user?.email?.toLowerCase().trim() === OFFICIAL_ADMIN_EMAIL) {
-        authUser = data.user;
-      }
-    } catch {
-      // Supabase session check failed
-    }
-  }
-
-  // Enforce official admin email match
-  if (authenticatedEmail !== OFFICIAL_ADMIN_EMAIL) {
-    return {
-      authorized: false,
-      error: "Access Denied: Administrative privileges required. Ordinary customer accounts cannot access the administrative portal.",
-      status: 403,
-    };
-  }
-
-  // 3. Database Role Validation against trusted admin_users table
-  if (isLiveSupabaseConfigured()) {
-    try {
-      const adminDb = createAdminClient();
-
-      // Check admin_users table
-      const { data: adminRecord } = await adminDb
-        .from("admin_users")
-        .select("id, role, is_active")
-        .eq("email", OFFICIAL_ADMIN_EMAIL)
-        .eq("is_active", true)
-        .maybeSingle();
-
-      if (!adminRecord) {
-        // Also check customer_profiles table as backup verification
-        const { data: profileRecord } = await adminDb
-          .from("customer_profiles")
-          .select("id, role")
-          .eq("email", OFFICIAL_ADMIN_EMAIL)
-          .maybeSingle();
-
-        if (profileRecord && (profileRecord.role === "admin" || profileRecord.role === "owner")) {
-          // Idempotently sync to admin_users table
-          await adminDb.from("admin_users").upsert(
-            {
-              email: OFFICIAL_ADMIN_EMAIL,
-              auth_user_id: authUser?.id || undefined,
-              role: "admin",
-              is_active: true,
-            },
-            { onConflict: "email" }
-          );
-        } else {
-          return {
-            authorized: false,
-            error: "Access Denied: Account not enrolled in authorized administrator registry.",
-            status: 403,
-          };
-        }
-      }
-    } catch (dbErr) {
-      console.warn("Could not query admin_users database table:", dbErr);
-    }
-  }
-
-  return {
-    authorized: true,
-    user: authUser || { id: "admin_verified", email: OFFICIAL_ADMIN_EMAIL },
-    email: OFFICIAL_ADMIN_EMAIL,
-    status: 200,
-  };
+  return { authorized: true, status: 200, email: token.email, user: { id: "configured-owner", email: token.email } };
 }

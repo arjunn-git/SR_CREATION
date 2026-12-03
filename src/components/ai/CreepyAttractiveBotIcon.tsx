@@ -23,7 +23,7 @@ export function CreepyAttractiveBotIcon({
   return (
     <div
       className={`relative inline-flex items-center justify-center shrink-0 select-none group ${dim} ${className}`}
-      title="Nocturne • Cybernetic Concierge"
+      title="Shri Radha Creation shopping assistant"
     >
       {/* Ambient Sinister / Alluring Aura */}
       <div

@@ -1,0 +1,15 @@
+import type { OrderStatus, PaymentStatus } from "@/lib/types/database";
+
+export const orderStatuses = [
+  "pending_payment", "paid", "processing", "awaiting_fulfillment", "shipped", "delivered",
+  "cancelled", "partially_refunded", "refunded",
+] as const satisfies readonly OrderStatus[];
+
+export function fulfillmentOptions(status: OrderStatus, payment: PaymentStatus): OrderStatus[] {
+  if (status === "pending_payment" && payment !== "succeeded" && payment !== "processing") return [status, "cancelled"];
+  if (payment !== "succeeded") return [status];
+  if (status === "paid" || status === "processing") return [status, "awaiting_fulfillment", "shipped"];
+  if (status === "awaiting_fulfillment") return [status, "shipped"];
+  if (status === "shipped") return [status, "delivered"];
+  return [status];
+}

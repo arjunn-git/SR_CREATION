@@ -52,9 +52,6 @@ export async function updateSession(request: NextRequest) {
     const tokenResult = await verifyAdminTokenEdge(adminToken);
     if (tokenResult.valid && tokenResult.email === OFFICIAL_ADMIN_EMAIL) {
       hasValidAdminToken = true;
-      if (!authenticatedEmail) {
-        authenticatedEmail = OFFICIAL_ADMIN_EMAIL;
-      }
     }
   }
 
@@ -94,13 +91,6 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (pathname === "/admin-portal/login") {
-    // If admin is already authenticated, take them directly to the admin dashboard
-    if (isVerifiedAdmin) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/admin-portal/dashboard";
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
     // Otherwise allow viewing the admin login screen
     return supabaseResponse;
   }
@@ -133,7 +123,7 @@ export async function updateSession(request: NextRequest) {
 
   // 5. Customer account protection
   if (pathname.startsWith("/account")) {
-    if (!authenticatedEmail && !request.cookies.get("one_store_user_email")?.value) {
+    if (!authenticatedEmail) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("next", pathname);
@@ -143,7 +133,7 @@ export async function updateSession(request: NextRequest) {
 
   // 6. Mandatory Authentication for Checkout & Orders
   if (pathname === "/checkout" || pathname === "/checkout/") {
-    if (!authenticatedEmail && !request.cookies.get("one_store_user_email")?.value) {
+    if (!authenticatedEmail) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("next", "/checkout");
@@ -152,7 +142,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (pathname.startsWith("/orders")) {
-    if (!authenticatedEmail && !request.cookies.get("one_store_user_email")?.value) {
+    if (!authenticatedEmail) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("next", pathname);

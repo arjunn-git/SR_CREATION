@@ -1,139 +1,37 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { isLiveSupabaseConfigured } from "@/lib/services/auth";
-import { verifyAdminRequest } from "@/lib/services/admin-auth";
-import { recordActivity } from "@/lib/services/activity";
-import { getOrderRecord, getAllStoredOrders } from "@/lib/services/payments";
-import type { ActivityEventType } from "@/lib/types/database";
+import { z } from "zod";
+import { openAdminData, adminDataError, orderProjection } from "@/lib/services/admin-data";
+import { orderStatuses } from "@/lib/config/fulfillment";
 
-// GET /api/admin/orders/[id] — View single order
-export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
-  try {
-    const authResult = await verifyAdminRequest(request);
-    if (!authResult.authorized) {
-      return NextResponse.json({ error: authResult.error }, { status: authResult.status });
-    }
+type Context = { params: Promise<{ id: string }> };
+const fulfillment = z.object({
+  status: z.enum(orderStatuses), tracking_number: z.string().trim().max(120).optional(),
+  carrier_name: z.string().trim().max(120).optional(),
+});
 
-    const supabase = await createClient();
-
-    const { id } = await context.params;
-
-    const storedOrder = getOrderRecord(id) || getAllStoredOrders().find((o) => o.id === id || o.order_number === id);
-    if (storedOrder) {
-      return NextResponse.json({ success: true, order: storedOrder });
-    }
-
-    if (!isLiveSupabaseConfigured()) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
-    }
-
-    const { data: order, error } = await supabase
-      .from("orders")
-      .select("*, customer:customer_profiles(*), items:order_items(*)")
-      .eq("id", id)
-      .single();
-
-    if (error || !order) {
-      return NextResponse.json({ error: "Order not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ success: true, order });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Error fetching order";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
+export async function GET(_request: Request, context: Context) {
+  const access = await openAdminData();
+  if (access.response) return access.response;
+  const { id } = await context.params;
+  if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  const { data, error } = await access.db.from("orders").select(orderProjection).eq("id", id).maybeSingle();
+  if (error) return adminDataError(error);
+  if (!data) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  return NextResponse.json({ success: true, order: data });
 }
 
-// PUT /api/admin/orders/[id] — Update order status, tracking, or notes
-export async function PUT(request: Request, context: { params: Promise<{ id: string }> }) {
-  try {
-    const authResult = await verifyAdminRequest(request);
-    if (!authResult.authorized) {
-      return NextResponse.json({ error: authResult.error }, { status: authResult.status });
-    }
-
-    const supabase = await createClient();
-
-    const { id } = await context.params;
-    const body = await request.json();
-    const { status, payment_status, tracking_number, carrier_name } = body;
-
-    if (!isLiveSupabaseConfigured()) {
-      return NextResponse.json({ success: true, id, status, note: "Updated in sandbox mode" });
-    }
-
-    const updatePayload: Record<string, unknown> = {
-      updated_at: new Date().toISOString(),
-    };
-
-    if (status) updatePayload.status = status;
-    if (payment_status) updatePayload.payment_status = payment_status;
-
-    // If tracking info provided, update shipping metadata
-    if (tracking_number || carrier_name) {
-      const { data: currentOrder } = await supabase
-        .from("orders")
-        .select("shipping_address")
-        .eq("id", id)
-        .single();
-
-      const existingAddress = (currentOrder?.shipping_address as Record<string, unknown>) || {};
-      updatePayload.shipping_address = {
-        ...existingAddress,
-        tracking_number: tracking_number || existingAddress.tracking_number,
-        carrier_name: carrier_name || existingAddress.carrier_name,
-      };
-    }
-
-    const { data: updatedOrder, error } = await supabase
-      .from("orders")
-      .update(updatePayload)
-      .eq("id", id)
-      .select()
-      .single();
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
-    if (updatedOrder) {
-      let eventType: ActivityEventType = "ORDER_STATUS_CHANGED";
-      let actionText = `Order ${updatedOrder.order_number} status updated to ${status || updatedOrder.status}`;
-
-      if (status === "shipped" || status === "delivered") {
-        eventType = "ORDER_FULFILLED";
-        actionText = `Order ${updatedOrder.order_number} fulfilled (${status})`;
-      } else if (status === "cancelled") {
-        eventType = "ORDER_CANCELLED";
-        actionText = `Order ${updatedOrder.order_number} cancelled`;
-      } else if (payment_status === "refunded") {
-        eventType = "ORDER_REFUNDED";
-        actionText = `Order ${updatedOrder.order_number} refunded`;
-      }
-
-      const isUK = updatedOrder.order_number?.includes("-GB-");
-      await recordActivity({
-        type: eventType,
-        action: actionText,
-        actor: `Admin (${authResult.email || "Portal"})`,
-        market: isUK ? "GB" : "IN",
-        currency: isUK ? "GBP" : "INR",
-        resourceType: "orders",
-        resourceId: updatedOrder.order_number || id,
-        details: {
-          orderId: id,
-          orderNumber: updatedOrder.order_number,
-          newStatus: status || updatedOrder.status,
-          paymentStatus: payment_status || updatedOrder.payment_status,
-          carrier: carrier_name,
-          trackingNumber: tracking_number,
-        },
-      }).catch(() => {});
-    }
-
-    return NextResponse.json({ success: true, order: updatedOrder });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Error updating order";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
+export async function PUT(request: Request, context: Context) {
+  const access = await openAdminData();
+  if (access.response) return access.response;
+  const { id } = await context.params;
+  if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  const input = fulfillment.safeParse(await request.json().catch(() => null));
+  if (!input.success) return NextResponse.json({ error: "Check the order status and tracking details." }, { status: 400 });
+  const { data, error } = await access.db.rpc("update_store_fulfillment", {
+    p_id: id, p_status: input.data.status, p_tracking: input.data.tracking_number ?? null,
+    p_carrier: input.data.carrier_name ?? null, p_actor: access.email,
+  });
+  if (error) return adminDataError(error);
+  const { id: orderId, status, payment_status, shipping_address, updated_at } = data;
+  return NextResponse.json({ success: true, order: { id: orderId, status, payment_status, shipping_address, updated_at } });
 }

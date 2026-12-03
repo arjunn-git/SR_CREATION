@@ -1,109 +1,19 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { isLiveSupabaseConfigured } from "@/lib/services/auth";
-import { verifyAdminRequest } from "@/lib/services/admin-auth";
-import { updateAdminVariantStock } from "@/lib/services/admin-catalog-store";
+import { z } from "zod";
+import { openAdminData, adminDataError } from "@/lib/services/admin-data";
 
-// POST /api/admin/inventory/adjust — Adjust variant stock with audit reason
+const adjustment = z.object({
+  variant_id: z.uuid(), new_count: z.int().min(0).max(1_000_000), reason: z.string().trim().min(1).max(300),
+});
+
 export async function POST(request: Request) {
-  try {
-    const authResult = await verifyAdminRequest(request);
-    if (!authResult.authorized) {
-      return NextResponse.json({ error: authResult.error }, { status: authResult.status });
-    }
-
-    const body = await request.json();
-    const { variant_id, new_count, reason } = body;
-
-    if (!variant_id || new_count === undefined || isNaN(Number(new_count))) {
-      return NextResponse.json(
-        { error: "Variant ID and a valid numerical new count are required." },
-        { status: 400 }
-      );
-    }
-
-    const nextCount = Math.max(0, parseInt(new_count, 10));
-    const adjustmentReason = reason?.trim() || "Manual admin stock adjustment";
-    const performerEmail = authResult.user?.email || "admin@onestore.com";
-
-    if (!isLiveSupabaseConfigured()) {
-      const res = updateAdminVariantStock(variant_id, nextCount, adjustmentReason, performerEmail);
-      return NextResponse.json({
-        success: true,
-        variant_id,
-        previous_count: res?.previousCount ?? 0,
-        new_count: nextCount,
-        change_amount: res?.changeAmount ?? 0,
-        note: "Updated in preview/sandbox mode",
-      });
-    }
-
-    const supabase = await createClient();
-
-    try {
-      // 1. Get current count
-      const { data: currentVariant, error: fetchErr } = await supabase
-        .from("product_variants")
-        .select("inventory_count, sku")
-        .eq("id", variant_id)
-        .single();
-
-      if (fetchErr || !currentVariant) {
-        throw new Error(fetchErr?.message || "Variant not found.");
-      }
-
-      const previousCount = currentVariant.inventory_count ?? 0;
-      const changeAmount = nextCount - previousCount;
-
-      // 2. Update variant count
-      const { error: updateErr } = await supabase
-        .from("product_variants")
-        .update({ inventory_count: nextCount })
-        .eq("id", variant_id);
-
-      if (updateErr) {
-        throw updateErr;
-      }
-
-      // 3. Insert audit log in inventory_movements
-      try {
-        await supabase.from("inventory_movements").insert({
-          variant_id,
-          change_amount: changeAmount,
-          previous_count: previousCount,
-          new_count: nextCount,
-          reason: adjustmentReason,
-          performed_by: performerEmail,
-        });
-      } catch {
-        // Ignore if movements table pending
-      }
-
-      return NextResponse.json({
-        success: true,
-        variant_id,
-        previous_count: previousCount,
-        new_count: nextCount,
-        change_amount: changeAmount,
-      });
-    } catch (dbErr: unknown) {
-      console.warn("Live inventory adjust failed, falling back to local catalog store:", dbErr);
-      const res = updateAdminVariantStock(variant_id, nextCount, adjustmentReason, performerEmail);
-      if (res) {
-        return NextResponse.json({
-          success: true,
-          variant_id,
-          previous_count: res.previousCount,
-          new_count: res.newCount,
-          change_amount: res.changeAmount,
-          isFallback: true,
-        });
-      }
-      const msg = dbErr instanceof Error ? dbErr.message : "Error adjusting inventory";
-      return NextResponse.json({ error: msg }, { status: 400 });
-    }
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Error adjusting inventory";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
+  const access = await openAdminData();
+  if (access.response) return access.response;
+  const input = adjustment.safeParse(await request.json().catch(() => null));
+  if (!input.success) return NextResponse.json({ error: "Enter a whole-number stock count and a reason." }, { status: 400 });
+  const { data, error } = await access.db.rpc("adjust_store_inventory", {
+    p_id: input.data.variant_id, p_count: input.data.new_count, p_reason: input.data.reason, p_actor: access.email,
+  });
+  if (error) return adminDataError(error);
+  return NextResponse.json({ success: true, ...data });
 }

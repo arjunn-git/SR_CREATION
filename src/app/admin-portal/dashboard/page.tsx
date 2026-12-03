@@ -1,10 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { verifyAdminRequest } from "@/lib/services/admin-auth";
-import { isLiveSupabaseConfigured } from "@/lib/services/auth";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { getAllStoredOrders } from "@/lib/services/payments";
-import { FALLBACK_PRODUCTS } from "@/lib/services/products";
+import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import { getAiTelemetrySummary } from "@/lib/services/ai-assistant";
 import { ClientLiveActivityMonitor as LiveActivityMonitor } from "@/components/admin/ClientLiveActivityMonitor";
 import { ClientAiConversationInspector } from "@/components/admin/ClientAiConversationInspector";
@@ -46,7 +43,7 @@ export default async function AdminPortalDashboard() {
   let liveOrders: any[] = [];
   let catalogProducts: any[] = [];
 
-  if (isLiveSupabaseConfigured()) {
+  if (hasStoreDatabase()) {
     try {
       const adminSupabase = createAdminClient();
 
@@ -96,39 +93,18 @@ export default async function AdminPortalDashboard() {
     }
   }
 
-  // Merge in-memory active orders
-  const storedOrders = getAllStoredOrders();
-  const dbOrderNumbers = new Set(liveOrders.map((o) => o.order_number));
-  storedOrders.forEach((so) => {
-    if (!dbOrderNumbers.has(so.order_number)) {
-      liveOrders.unshift(so);
-      if (so.payment_status === "succeeded") {
-        if (so.currency === "INR") {
-          grossVolumeInr += Number(so.total_amount) || 0;
-        } else {
-          grossVolumeGbp += Number(so.total_amount) || 0;
-        }
-      }
-      if (
-        so.status === "processing" ||
-        so.status === "pending_payment" ||
-        (so.payment_status === "succeeded" && so.status !== "delivered" && so.status !== "cancelled")
-      ) {
-        pendingFulfillmentCount++;
-      }
-    }
-  });
-
-  if (catalogProducts.length === 0) {
-    catalogProducts = FALLBACK_PRODUCTS;
-  }
-
   const inrCompletedOrders = liveOrders.filter((o) => o.currency === "INR" && o.payment_status === "succeeded");
   const gbpCompletedOrders = liveOrders.filter((o) => o.currency === "GBP" && o.payment_status === "succeeded");
   const aiSummary = getAiTelemetrySummary();
 
   return (
     <div className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
+      {!hasStoreDatabase() && (
+        <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950">
+          Connect Supabase and apply the store operations migration to manage products, inventory and orders.
+        </p>
+      )}
+
       {/* Page Title & Status Header */}
       <div className="border-b border-[#E8E0D5]/60 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -263,7 +239,7 @@ export default async function AdminPortalDashboard() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-[#1F1215] tracking-tight flex items-center gap-2">
-                <span>Nocturne AI Assistant Telemetry</span>
+                <span>Shopping assistant activity</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#7C1D32]/30 text-[#7C1D32]">
                   {aiSummary.activeProvider.toUpperCase()}
                 </span>
@@ -334,7 +310,7 @@ export default async function AdminPortalDashboard() {
             <Package className="h-9 w-9 mx-auto text-[#7C1D32]/50" />
             <div className="text-sm font-semibold text-[#1F1215]">No Customer Orders Recorded Yet</div>
             <p className="text-xs text-[#6B5B5E] max-w-md mx-auto">
-              Your live database is connected and awaiting customer transactions. Place a test order from the storefront to see live orders appear here.
+              New orders appear here after checkout saves them to the store database.
             </p>
           </div>
         ) : (
@@ -523,7 +499,7 @@ export default async function AdminPortalDashboard() {
               },
               {
                 action: "EMAIL_NOTIFIER_ACTIVE",
-                detail: "Live order and support alerts routing to onestore.auth@gmail.com",
+                detail: "Order and support emails use the store’s configured inbox.",
                 time: "Active",
               },
               {

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const session = await resolveServerSession();
 
     // 1. Mandatory Authentication Check
-    if (!session) {
+    if (!session?.authUserId || session.source !== "supabase") {
       return NextResponse.json(
         {
           error: "Authentication required. Please sign in or register before checking out.",
@@ -108,7 +108,10 @@ export async function POST(request: Request) {
     }
 
     // 6. Execute Order & Payment Session Processing
-    const result = await processCheckout(body, authUser, customerProfile);
+    if (customerProfile.auth_user_id !== session.authUserId) {
+      return NextResponse.json({ error: "We could not verify your customer profile." }, { status: 503 });
+    }
+    const result = await processCheckout(body, { id: customerProfile.id, email: session.email });
 
     if (!result.success) {
       return NextResponse.json({ error: result.error }, { status: 400 });

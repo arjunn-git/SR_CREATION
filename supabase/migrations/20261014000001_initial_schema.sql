@@ -1,5 +1,5 @@
 -- ==============================================================================
--- ONE STORE: Initial PostgreSQL Schema & Row Level Security (RLS)
+-- SHRI RADHA CREATION: Initial PostgreSQL Schema & Row Level Security (RLS)
 -- Migration: 20261014000001_initial_schema.sql
 -- ==============================================================================
 

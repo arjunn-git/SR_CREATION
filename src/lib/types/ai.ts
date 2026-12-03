@@ -77,3 +77,8 @@ export interface AIAnalyticsSummary {
     GB: number;
   };
 }
+
+export type AIChatStreamEvent =
+  | { type: "delta"; text: string }
+  | { type: "result"; response: AIChatResponse }
+  | { type: "error"; message: string };

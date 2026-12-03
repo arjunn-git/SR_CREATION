@@ -131,7 +131,7 @@ export default function AdminPortalEditProductPage() {
               cost_price_inr: v.cost_price_inr || 0,
               cost_price_gbp: v.cost_price_gbp || 0,
               inventory_count: v.inventory_count || 0,
-              low_stock_threshold: v.low_stock_threshold || 5,
+              low_stock_threshold: v.low_stock_threshold ?? 5,
             }))
           );
         } else {
@@ -274,7 +274,7 @@ export default function AdminPortalEditProductPage() {
         throw new Error(data.error || "Failed to update product");
       }
 
-      setSuccessMessage("Product saved successfully.");
+      router.push("/admin-portal/products");
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Error updating product");
     } finally {
@@ -283,11 +283,11 @@ export default function AdminPortalEditProductPage() {
   };
 
   const handleDeleteProduct = async () => {
-    if (!window.confirm(`Are you sure you want to permanently delete "${name}"? This action cannot be undone.`)) {
+    if (!window.confirm(`Archive "${name}" and hide it from the storefront?`)) {
       return;
     }
     try {
-      const res = await fetch(`/api/admin/products/${id}?hard=true`, {
+      const res = await fetch(`/api/admin/products/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
@@ -366,7 +366,7 @@ export default function AdminPortalEditProductPage() {
             className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-950/60 hover:bg-red-900 border border-red-800/80 text-red-300 hover:text-[#1F1215] transition-all flex items-center gap-1.5 shadow-sm"
           >
             <Trash2 className="h-3.5 w-3.5" />
-            <span>Delete</span>
+            <span>Archive</span>
           </button>
         </div>
       </div>
@@ -760,6 +760,8 @@ export default function AdminPortalEditProductPage() {
                     type="number"
                     min={0}
                     value={v.inventory_count}
+                    readOnly={Boolean(v.id)}
+                    title={v.id ? "Adjust existing stock on the Inventory page" : "Initial stock"}
                     onChange={(e) =>
                       handleVariantChange(i, "inventory_count", Number(e.target.value))
                     }

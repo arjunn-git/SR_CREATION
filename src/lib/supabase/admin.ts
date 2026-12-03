@@ -19,3 +19,9 @@ export function createAdminClient() {
     },
   });
 }
+
+export function hasStoreDatabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return Boolean(url && !/placeholder|your-project/.test(url) && key && !/placeholder|^your-/.test(key));
+}

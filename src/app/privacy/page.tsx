@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ShieldCheck, Lock, Eye } from "lucide-react";
@@ -81,7 +82,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-bold text-[#1F1215]">3. Contacting the Data Protection Officer</h2>
             <p>
               For privacy queries, GDPR requests, or data deletion requests, contact our Data
-              Protection team at <span className="text-[#7C1D32]">privacy@onestore.com</span>.
+              Protection team through <Link href="/support" className="text-[#7C1D32] underline">Shri Radha Creation support</Link>.
             </p>
           </div>
         </div>
