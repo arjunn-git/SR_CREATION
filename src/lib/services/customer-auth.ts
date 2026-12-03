@@ -160,11 +160,11 @@ export async function sendOtpEmail(
     : "complete your secure sign-in to Shri Radha Creation";
 
   const emailHtml = `
-    <div style="background-color: #080B10; padding: 36px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF; min-height: 100%;">
-      <div style="max-width: 500px; margin: 0 auto; background-color: #102A43; border: 1px solid #243447; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.6);">
+    <div style="background-color: #14060A; padding: 36px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF; min-height: 100%;">
+      <div style="max-width: 500px; margin: 0 auto; background-color: #2B0B16; border: 1px solid #4A1828; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.6);">
         
         <!-- Header -->
-        <div style="background: linear-gradient(135deg, #102A43 0%, #080B10 100%); padding: 28px 24px; border-bottom: 1px solid #243447; text-align: center;">
+        <div style="background: linear-gradient(135deg, #2B0B16 0%, #14060A 100%); padding: 28px 24px; border-bottom: 1px solid #4A1828; text-align: center;">
           <div style="display: inline-block; padding: 6px 14px; background: rgba(0, 240, 255, 0.12); border: 1px solid #00F0FF; border-radius: 999px; color: #00F0FF; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;">
             SHRI RADHA CREATION AUTHENTICATION
           </div>
@@ -178,18 +178,18 @@ export async function sendOtpEmail(
           <p style="font-size: 15px; color: #FFFFFF; margin: 0 0 16px;">
             ${greeting}
           </p>
-          <p style="font-size: 13px; color: #9CAFC3; line-height: 1.6; margin: 0 0 26px;">
+          <p style="font-size: 13px; color: #D6B8C0; line-height: 1.6; margin: 0 0 26px;">
             Please enter the 6-digit verification code below to ${actionText}. This security code expires in <strong>10 minutes</strong>.
           </p>
 
           <!-- 6-Digit OTP Highlight Box -->
-          <div style="background: #080B10; border: 2px solid #7DD3FC; border-radius: 14px; padding: 18px 28px; display: inline-block; margin-bottom: 24px; box-shadow: 0 0 25px rgba(125,211,252,0.15);">
-            <span style="font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 900; letter-spacing: 10px; color: #7DD3FC; padding-left: 10px;">
+          <div style="background: #14060A; border: 2px solid #F59E0B; border-radius: 14px; padding: 18px 28px; display: inline-block; margin-bottom: 24px; box-shadow: 0 0 25px rgba(125,211,252,0.15);">
+            <span style="font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 900; letter-spacing: 10px; color: #F59E0B; padding-left: 10px;">
               ${otp}
             </span>
           </div>
 
-          <p style="font-size: 12px; color: #9CAFC3; line-height: 1.5; margin: 0 0 8px;">
+          <p style="font-size: 12px; color: #D6B8C0; line-height: 1.5; margin: 0 0 8px;">
             If you did not request this verification code, please ignore this email. Your account remains protected.
           </p>
           <p style="font-size: 11px; color: #64748B; margin: 0;">
@@ -198,7 +198,7 @@ export async function sendOtpEmail(
         </div>
 
         <!-- Footer -->
-        <div style="padding: 16px 24px; background: #080B10; border-top: 1px solid #243447; text-align: center; font-size: 11px; color: #64748B;">
+        <div style="padding: 16px 24px; background: #14060A; border-top: 1px solid #4A1828; text-align: center; font-size: 11px; color: #64748B;">
           Shri Radha Creation Curated Commerce • India (₹ INR) &amp; United Kingdom (£ GBP)
         </div>
       </div>

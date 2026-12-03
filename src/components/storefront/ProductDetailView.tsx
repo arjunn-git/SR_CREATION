@@ -113,7 +113,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         {/* Left: Product Image Stage */}
         <div className="space-y-4">
-          <div className="relative aspect-square w-full rounded-2xl bg-[#080B10] border border-[#243447] flex items-center justify-center p-4 overflow-hidden shadow-2xl">
+          <div className="relative aspect-square w-full rounded-2xl bg-[#14060A] border border-[#4A1828] flex items-center justify-center p-4 overflow-hidden shadow-2xl">
             {product.images && product.images.length > 0 ? (
               <img
                 key={activeImageIndex}
@@ -126,10 +126,10 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               />
             ) : (
               <div className="relative z-10 flex flex-col items-center justify-center text-center">
-                <div className="w-40 h-40 rounded-3xl bg-[#102A43] border border-[#243447] flex items-center justify-center text-[#7DD3FC] shadow-2xl">
+                <div className="w-40 h-40 rounded-3xl bg-[#2B0B16] border border-[#4A1828] flex items-center justify-center text-[#F59E0B] shadow-2xl">
                   <span className="font-mono text-5xl font-black">1</span>
                 </div>
-                <div className="mt-6 font-mono text-xs text-[#9CAFC3] uppercase tracking-widest">
+                <div className="mt-6 font-mono text-xs text-[#D6B8C0] uppercase tracking-widest">
                   SKU: {selectedVariant?.sku || product.sku}
                 </div>
               </div>
@@ -141,7 +141,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 UK TEST DATA RECORD
               </span>
             ) : product.is_featured ? (
-              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#7DD3FC] text-[#080B10] text-xs font-bold uppercase tracking-wider shadow-lg">
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#F59E0B] text-[#14060A] text-xs font-bold uppercase tracking-wider shadow-lg">
                 Featured Flagship
               </span>
             ) : null}
@@ -162,8 +162,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   }}
                   className={`h-16 w-16 shrink-0 rounded-xl border overflow-hidden transition-all ${
                     activeImageIndex === idx
-                      ? "border-[#7DD3FC] ring-2 ring-[#7DD3FC]/40 scale-105"
-                      : "border-[#243447] opacity-60 hover:opacity-100"
+                      ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/40 scale-105"
+                      : "border-[#4A1828] opacity-60 hover:opacity-100"
                   }`}
                 >
                   <img src={img} alt={`${product.name} ${idx + 1}`} className="w-full h-full object-cover" />
@@ -177,7 +177,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         <div className="space-y-6">
           {/* Category */}
           {product.category && (
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#7DD3FC]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
               {product.category.name}
             </span>
           )}
@@ -188,7 +188,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </h1>
 
           {/* Price display with variant adjustments */}
-          <div className="p-4 rounded-xl bg-[#102A43]/30 border border-[#243447]">
+          <div className="p-4 rounded-xl bg-[#2B0B16]/30 border border-[#4A1828]">
             <PriceDisplay
               priceInr={product.price_inr}
               priceGbp={product.price_gbp}
@@ -198,7 +198,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               adjustmentGbp={adjGbp}
               size="xl"
             />
-            <div className="text-[11px] text-[#9CAFC3] mt-1">
+            <div className="text-[11px] text-[#D6B8C0] mt-1">
               Includes applicable taxes &amp; standard domestic dispatch.
             </div>
           </div>
@@ -220,12 +220,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
           {/* Market Mismatch Alert */}
           {!isAvailableInCurrentMarket && (
-            <div className="p-4 rounded-xl bg-[#102A43] border border-[#7DD3FC]/50 text-xs space-y-2.5 shadow-md">
-              <div className="flex items-center gap-2 font-bold text-[#7DD3FC]">
+            <div className="p-4 rounded-xl bg-[#2B0B16] border border-[#F59E0B]/50 text-xs space-y-2.5 shadow-md">
+              <div className="flex items-center gap-2 font-bold text-[#F59E0B]">
                 <Globe className="h-4 w-4 shrink-0" />
                 <span>Regional Market Availability</span>
               </div>
-              <p className="text-[#9CAFC3] text-xs leading-relaxed">
+              <p className="text-[#D6B8C0] text-xs leading-relaxed">
                 {market === "IN"
                   ? "This item is configured for the United Kingdom catalogue and dispatched in GBP (£)."
                   : "This item is configured for the India catalogue and dispatched in INR (₹)."}
@@ -233,7 +233,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <button
                 type="button"
                 onClick={() => setMarket(market === "IN" ? "GB" : "IN")}
-                className="px-4 py-2 rounded-lg bg-[#7DD3FC] text-[#080B10] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2"
               >
                 <span>Switch to {market === "IN" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}</span>
               </button>
@@ -241,7 +241,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           )}
 
           {/* Description */}
-          <p className="text-sm text-[#9CAFC3] leading-relaxed">{product.description}</p>
+          <p className="text-sm text-[#D6B8C0] leading-relaxed">{product.description}</p>
 
           {/* Interactive Variant Picker */}
           {product.variants && product.variants.length > 0 && (
@@ -283,23 +283,23 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 remaining for immediate dispatch.
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[#7DD3FC] font-medium">
+              <span className="inline-flex items-center gap-1.5 text-[#F59E0B] font-medium">
                 <ShieldCheck className="h-4 w-4" /> Ready for dispatch: {currentStock} units in stock.
               </span>
             )}
           </div>
 
           {/* Dual-Market Logistics Banner */}
-          <div className="p-4 rounded-xl bg-[#080B10] border border-[#243447] text-xs space-y-2">
+          <div className="p-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs space-y-2">
             <div className="flex items-center gap-2 font-semibold text-[#FFFFFF]">
-              <Truck className="h-4 w-4 text-[#7DD3FC]" />
+              <Truck className="h-4 w-4 text-[#F59E0B]" />
               <span>
                 {market === "IN"
                   ? "India Express Logistics (INR ₹)"
                   : "UK Royal Mail / DPD Tracked (GBP £)"}
               </span>
             </div>
-            <p className="text-[#9CAFC3] text-[11px] leading-relaxed">
+            <p className="text-[#D6B8C0] text-[11px] leading-relaxed">
               {market === "IN"
                 ? "Air express dispatch from regional domestic hubs. Estimated arrival: 3-5 business days across all Indian PIN codes."
                 : "Next-day dispatch from UK fulfillment centre. Estimated arrival: 2-4 business days across England, Scotland, Wales & NI."}
@@ -309,12 +309,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           {/* Quantity & Add to Cart Controls */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
             {/* Quantity Stepper */}
-            <div className="flex items-center justify-between sm:justify-center rounded-xl border border-[#243447] bg-[#102A43] px-3 py-2 text-xs font-semibold text-[#FFFFFF] min-h-[44px]">
+            <div className="flex items-center justify-between sm:justify-center rounded-xl border border-[#4A1828] bg-[#2B0B16] px-3 py-2 text-xs font-semibold text-[#FFFFFF] min-h-[44px]">
               <button
                 type="button"
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 disabled={quantity <= 1 || isOutOfStock}
-                className="text-[#9CAFC3] hover:text-[#FFFFFF] disabled:opacity-30 disabled:cursor-not-allowed p-2 min-h-[36px] min-w-[36px] flex items-center justify-center transition-colors"
+                className="text-[#D6B8C0] hover:text-[#FFFFFF] disabled:opacity-30 disabled:cursor-not-allowed p-2 min-h-[36px] min-w-[36px] flex items-center justify-center transition-colors"
                 aria-label="Decrease quantity"
               >
                 <Minus className="h-3.5 w-3.5" />
@@ -324,7 +324,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 type="button"
                 onClick={() => setQuantity(Math.min(currentStock, quantity + 1))}
                 disabled={quantity >= currentStock || isOutOfStock}
-                className="text-[#9CAFC3] hover:text-[#FFFFFF] disabled:opacity-30 disabled:cursor-not-allowed p-2 min-h-[36px] min-w-[36px] flex items-center justify-center transition-colors"
+                className="text-[#D6B8C0] hover:text-[#FFFFFF] disabled:opacity-30 disabled:cursor-not-allowed p-2 min-h-[36px] min-w-[36px] flex items-center justify-center transition-colors"
                 aria-label="Increase quantity"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -338,12 +338,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               disabled={isOutOfStock || !isAvailableInCurrentMarket}
               className={`flex-1 w-full sm:w-auto min-h-[48px] px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
                 !isAvailableInCurrentMarket
-                  ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40 cursor-not-allowed opacity-90"
+                  ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40 cursor-not-allowed opacity-90"
                   : isOutOfStock
-                  ? "bg-[#243447] text-[#9CAFC3] cursor-not-allowed"
+                  ? "bg-[#4A1828] text-[#D6B8C0] cursor-not-allowed"
                   : addedToCart
-                  ? "bg-emerald-500 text-[#080B10] shadow-lg shadow-emerald-500/20"
-                  : "bg-[#7DD3FC] text-[#080B10] hover:bg-[#FFFFFF] shadow-lg shadow-[#7DD3FC]/10"
+                  ? "bg-emerald-500 text-[#14060A] shadow-lg shadow-emerald-500/20"
+                  : "bg-[#F59E0B] text-[#14060A] hover:bg-[#FFFFFF] shadow-lg shadow-[#F59E0B]/10"
               }`}
             >
               {addedToCart ? (
@@ -368,7 +368,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="w-full sm:w-auto min-h-[48px] px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 bg-[#FFFFFF] text-[#080B10] hover:bg-[#7DD3FC] shadow-lg shadow-white/5"
+                className="w-full sm:w-auto min-h-[48px] px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 bg-[#FFFFFF] text-[#14060A] hover:bg-[#F59E0B] shadow-lg shadow-white/5"
               >
                 <span>Buy Now</span>
               </button>
@@ -383,7 +383,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               className={`min-h-[48px] px-4 rounded-xl border font-semibold text-xs transition-all flex items-center justify-center gap-2 ${
                 isFav
                   ? "bg-red-950/80 border-red-500 text-red-400 shadow-md shadow-red-500/20"
-                  : "bg-[#102A43] border-[#243447] text-[#9CAFC3] hover:text-[#FFFFFF] hover:border-[#7DD3FC]"
+                  : "bg-[#2B0B16] border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF] hover:border-[#F59E0B]"
               }`}
             >
               <Heart className={`h-4 w-4 ${isFav ? "fill-red-400 text-red-400" : ""}`} />
@@ -392,13 +392,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
 
           {/* Trust Guarantees */}
-          <div className="grid grid-cols-2 gap-4 pt-6 border-t border-[#243447]/60 text-xs text-[#9CAFC3]">
+          <div className="grid grid-cols-2 gap-4 pt-6 border-t border-[#4A1828]/60 text-xs text-[#D6B8C0]">
             <div className="flex items-center gap-2">
-              <RotateCcw className="h-4 w-4 text-[#7DD3FC]" />
+              <RotateCcw className="h-4 w-4 text-[#F59E0B]" />
               <span>14-day hassle-free returns</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#7DD3FC]" />
+              <ShieldCheck className="h-4 w-4 text-[#F59E0B]" />
               <span>1-Year comprehensive warranty</span>
             </div>
           </div>

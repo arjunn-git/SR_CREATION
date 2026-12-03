@@ -55,31 +55,31 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B10]">
+    <div className="min-h-screen flex flex-col bg-[#14060A]">
       <Header />
 
       <main className="flex-1 py-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto space-y-16">
           {/* Header */}
-          <div className="text-center space-y-3 border-b border-[#243447] pb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102A43] border border-[#7DD3FC]/40 text-xs font-semibold text-[#7DD3FC]">
+          <div className="text-center space-y-3 border-b border-[#4A1828] pb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2B0B16] border border-[#F59E0B]/40 text-xs font-semibold text-[#F59E0B]">
               <Headphones className="h-3.5 w-3.5" />
               <span>Direct Concierge Assistance</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold text-[#FFFFFF] tracking-tight">
               Shri Radha Creation Customer Support
             </h1>
-            <p className="text-xs md:text-sm text-[#9CAFC3] max-w-xl mx-auto leading-relaxed">
+            <p className="text-xs md:text-sm text-[#D6B8C0] max-w-xl mx-auto leading-relaxed">
               Our concierge team in India &amp; the United Kingdom is active to assist with
               orders, tracking, delivery status, and warranty requests.
             </p>
 
             {/* Direct Email Channel Banner */}
             <div className="pt-2 flex items-center justify-center gap-2 text-xs">
-              <span className="text-[#9CAFC3]">Dedicated Email Inbox:</span>
+              <span className="text-[#D6B8C0]">Dedicated Email Inbox:</span>
               <a
                 href="mailto:onestore.auth@gmail.com"
-                className="font-mono font-bold text-[#7DD3FC] hover:underline flex items-center gap-1.5"
+                className="font-mono font-bold text-[#F59E0B] hover:underline flex items-center gap-1.5"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>onestore.auth@gmail.com</span>
@@ -89,10 +89,10 @@ export default function SupportPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             {/* Contact Form */}
-            <div className="p-8 rounded-2xl bg-[#102A43]/40 border border-[#243447] space-y-6 shadow-xl">
-              <div className="flex items-center justify-between border-b border-[#243447]/60 pb-3">
+            <div className="p-8 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-6 shadow-xl">
+              <div className="flex items-center justify-between border-b border-[#4A1828]/60 pb-3">
                 <h2 className="text-lg font-bold text-[#FFFFFF]">Send an Inquiry</h2>
-                <span className="text-[10px] font-mono text-[#7DD3FC] bg-[#102A43] px-2 py-0.5 rounded border border-[#243447]">
+                <span className="text-[10px] font-mono text-[#F59E0B] bg-[#2B0B16] px-2 py-0.5 rounded border border-[#4A1828]">
                   Active Inbox: onestore.auth@gmail.com
                 </span>
               </div>
@@ -111,10 +111,10 @@ export default function SupportPage() {
                     </h3>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#080B10] border border-[#243447] text-xs text-[#9CAFC3] space-y-2 text-left">
+                  <div className="p-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#D6B8C0] space-y-2 text-left">
                     <div className="flex justify-between">
                       <span>Recipient Inbox:</span>
-                      <strong className="font-mono text-[#7DD3FC]">{ticketInfo?.deliveredTo}</strong>
+                      <strong className="font-mono text-[#F59E0B]">{ticketInfo?.deliveredTo}</strong>
                     </div>
                     <div className="flex justify-between">
                       <span>Sender:</span>
@@ -123,7 +123,7 @@ export default function SupportPage() {
                     {form.orderNumber && (
                       <div className="flex justify-between">
                         <span>Order Reference:</span>
-                        <span className="font-mono text-[#7DD3FC]">{form.orderNumber}</span>
+                        <span className="font-mono text-[#F59E0B]">{form.orderNumber}</span>
                       </div>
                     )}
                     <div className="flex justify-between">
@@ -132,9 +132,9 @@ export default function SupportPage() {
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#9CAFC3] leading-relaxed">
+                  <p className="text-xs text-[#D6B8C0] leading-relaxed">
                     Thank you, <strong className="text-[#FFFFFF]">{form.name}</strong>. Your inquiry has been routed directly to{" "}
-                    <strong className="font-mono text-[#7DD3FC]">{ticketInfo?.deliveredTo}</strong>. A support specialist will review your details and respond to{" "}
+                    <strong className="font-mono text-[#F59E0B]">{ticketInfo?.deliveredTo}</strong>. A support specialist will review your details and respond to{" "}
                     <strong className="text-[#FFFFFF]">{form.email}</strong> within 12 business hours.
                   </p>
 
@@ -151,13 +151,13 @@ export default function SupportPage() {
                           message: "",
                         });
                       }}
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#102A43] text-[#7DD3FC] border border-[#243447] hover:border-[#7DD3FC] text-xs font-semibold transition-all"
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] hover:border-[#F59E0B] text-xs font-semibold transition-all"
                     >
                       Send Another Inquiry
                     </button>
                     <Link
                       href="/orders"
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#7DD3FC] text-[#080B10] text-xs font-bold hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#F59E0B] text-[#14060A] text-xs font-bold hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-1.5"
                     >
                       <span>Track an Order</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -181,7 +181,7 @@ export default function SupportPage() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="e.g. Alex Sharma"
-                      className="w-full h-11 px-3.5 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] placeholder-[#9CAFC3] focus:outline-none focus:border-[#7DD3FC]"
+                      className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
                     />
                   </div>
 
@@ -193,7 +193,7 @@ export default function SupportPage() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full h-11 px-3.5 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] placeholder-[#9CAFC3] focus:outline-none focus:border-[#7DD3FC]"
+                      className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
                     />
                   </div>
 
@@ -204,7 +204,7 @@ export default function SupportPage() {
                       value={form.orderNumber}
                       onChange={(e) => setForm({ ...form, orderNumber: e.target.value })}
                       placeholder="e.g. OS-2026-IN-XXXX"
-                      className="w-full h-11 px-3.5 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] placeholder-[#9CAFC3] focus:outline-none focus:border-[#7DD3FC]"
+                      className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
                     />
                   </div>
 
@@ -213,7 +213,7 @@ export default function SupportPage() {
                     <select
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      className="w-full h-11 px-3 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                      className="w-full h-11 px-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                     >
                       <option value="Order Tracking">Order Tracking &amp; Delivery</option>
                       <option value="Return / Refund">Return or Refund Request</option>
@@ -232,14 +232,14 @@ export default function SupportPage() {
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Describe your inquiry in detail..."
-                      className="w-full p-3 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] placeholder-[#9CAFC3] focus:outline-none focus:border-[#7DD3FC]"
+                      className="w-full p-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-12 rounded-xl bg-[#7DD3FC] text-[#080B10] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7DD3FC]/10 disabled:opacity-50"
+                    className="w-full h-12 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#F59E0B]/10 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -254,8 +254,8 @@ export default function SupportPage() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#9CAFC3] text-center pt-1">
-                    <Clock className="h-3.5 w-3.5 text-[#7DD3FC]" />
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#D6B8C0] text-center pt-1">
+                    <Clock className="h-3.5 w-3.5 text-[#F59E0B]" />
                     <span>Average reply time: Under 12 business hours</span>
                   </div>
                 </form>
@@ -289,25 +289,25 @@ export default function SupportPage() {
                     a: "Our warranty covers all manufacturing defects, internal component failures, and hardware performance issues. It does not cover accidental water damage or severe physical abuse.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-5 rounded-xl bg-[#102A43]/20 border border-[#243447] space-y-1.5">
+                  <div key={idx} className="p-5 rounded-xl bg-[#2B0B16]/20 border border-[#4A1828] space-y-1.5">
                     <h3 className="text-sm font-bold text-[#FFFFFF]">{item.q}</h3>
-                    <p className="text-xs text-[#9CAFC3] leading-relaxed">{item.a}</p>
+                    <p className="text-xs text-[#D6B8C0] leading-relaxed">{item.a}</p>
                   </div>
                 ))}
               </div>
 
               {/* Direct Support Contact Card */}
-              <div className="p-5 rounded-2xl bg-[#080B10] border border-[#243447] space-y-3">
+              <div className="p-5 rounded-2xl bg-[#14060A] border border-[#4A1828] space-y-3">
                 <div className="flex items-center gap-2 font-bold text-xs text-[#FFFFFF]">
-                  <Mail className="h-4 w-4 text-[#7DD3FC]" />
+                  <Mail className="h-4 w-4 text-[#F59E0B]" />
                   <span>Direct Escalations</span>
                 </div>
-                <p className="text-xs text-[#9CAFC3] leading-relaxed">
+                <p className="text-xs text-[#D6B8C0] leading-relaxed">
                   For urgent warranty claims or bulk corporate inquiries, you can also email us directly at:
                 </p>
                 <a
                   href="mailto:onestore.auth@gmail.com?subject=Customer%20Support%20Urgent%20Inquiry"
-                  className="inline-block px-4 py-2 rounded-lg bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40 text-xs font-mono font-bold hover:bg-[#7DD3FC] hover:text-[#080B10] transition-all"
+                  className="inline-block px-4 py-2 rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40 text-xs font-mono font-bold hover:bg-[#F59E0B] hover:text-[#14060A] transition-all"
                 >
                   onestore.auth@gmail.com
                 </a>

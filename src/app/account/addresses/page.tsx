@@ -206,11 +206,11 @@ export default function AddressesPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B10]">
+    <div className="min-h-screen flex flex-col bg-[#14060A]">
       <Header />
 
       <main className="flex-1 py-12 px-4 md:px-8 max-w-5xl mx-auto w-full space-y-8">
-        <div className="flex items-center gap-2 text-xs text-[#9CAFC3]">
+        <div className="flex items-center gap-2 text-xs text-[#D6B8C0]">
           <Link href="/account" className="hover:text-[#FFFFFF] flex items-center gap-1">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Account
           </Link>
@@ -221,7 +221,7 @@ export default function AddressesPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-extrabold text-[#FFFFFF] tracking-tight">Saved Addresses</h1>
-            <p className="text-xs text-[#9CAFC3] mt-1">
+            <p className="text-xs text-[#D6B8C0] mt-1">
               Store multiple verified delivery addresses for express dual-market checkout in India &amp; the UK.
             </p>
           </div>
@@ -229,7 +229,7 @@ export default function AddressesPage() {
           {!showAddForm && (
             <button
               onClick={() => setShowAddForm(true)}
-              className="px-4 py-2.5 rounded-xl bg-[#7DD3FC] text-[#080B10] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2 shadow-lg shadow-[#7DD3FC]/10"
+              className="px-4 py-2.5 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2 shadow-lg shadow-[#F59E0B]/10"
             >
               <Plus className="h-4 w-4" />
               <span>Add New Address</span>
@@ -240,14 +240,14 @@ export default function AddressesPage() {
         {showAddForm && (
           <form
             onSubmit={handleAddSubmit}
-            className="p-6 rounded-2xl bg-[#102A43]/40 border border-[#243447] space-y-4"
+            className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#FFFFFF]">Add Delivery Address</h2>
               <button
                 type="button"
                 onClick={handleCloseAddForm}
-                className="text-[#9CAFC3] hover:text-[#FFFFFF] p-1"
+                className="text-[#D6B8C0] hover:text-[#FFFFFF] p-1"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -278,19 +278,19 @@ export default function AddressesPage() {
                     value: "Home",
                     label: "Home",
                     subtitle: "Primary residence / Personal",
-                    icon: <Home className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+                    icon: <Home className="h-3.5 w-3.5 text-[#F59E0B]" />,
                   },
                   {
                     value: "Work",
                     label: "Work / Office",
                     subtitle: "Corporate / Business hours delivery",
-                    icon: <Briefcase className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+                    icon: <Briefcase className="h-3.5 w-3.5 text-[#F59E0B]" />,
                   },
                   {
                     value: "Other",
                     label: "Other",
                     subtitle: "Alternate location",
-                    icon: <Building className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+                    icon: <Building className="h-3.5 w-3.5 text-[#F59E0B]" />,
                   },
                 ]}
                 placeholder="Select address label"
@@ -309,21 +309,21 @@ export default function AddressesPage() {
                     label: "India",
                     subtitle: "₹ INR • Express domestic delivery",
                     badge: "₹ INR",
-                    icon: <Globe className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+                    icon: <Globe className="h-3.5 w-3.5 text-[#F59E0B]" />,
                   },
                   {
                     value: "GB",
                     label: "United Kingdom",
                     subtitle: "£ GBP • Royal Mail Tracked dispatch",
                     badge: "£ GBP",
-                    icon: <Globe className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+                    icon: <Globe className="h-3.5 w-3.5 text-[#F59E0B]" />,
                   },
                 ]}
                 placeholder="Select destination country"
               />
 
               <div>
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   Recipient Name
                 </label>
                 <input
@@ -332,12 +332,12 @@ export default function AddressesPage() {
                   value={newAddr.recipient_name}
                   onChange={(e) => setNewAddr({ ...newAddr, recipient_name: e.target.value })}
                   placeholder="Full recipient name"
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div>
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   Mobile Phone Number
                 </label>
                 <input
@@ -346,12 +346,12 @@ export default function AddressesPage() {
                   value={newAddr.phone}
                   onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
                   placeholder={newAddr.country_code === "IN" ? "+91 98765 43210" : "+44 7911 123456"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   Street Address (Line 1: Apartment, Flat, House No &amp; Street)
                 </label>
                 <input
@@ -360,12 +360,12 @@ export default function AddressesPage() {
                   value={newAddr.line1}
                   onChange={(e) => setNewAddr({ ...newAddr, line1: e.target.value })}
                   placeholder="Flat 402, Skyline Residency, Bandra West"
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   Locality / Landmark (Line 2 - Optional)
                 </label>
                 <input
@@ -373,12 +373,12 @@ export default function AddressesPage() {
                   value={newAddr.line2 || ""}
                   onChange={(e) => setNewAddr({ ...newAddr, line2: e.target.value })}
                   placeholder="Near Linking Road / Landmark"
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div>
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   City / Town
                 </label>
                 <input
@@ -387,12 +387,12 @@ export default function AddressesPage() {
                   value={newAddr.city}
                   onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
                   placeholder={newAddr.country_code === "IN" ? "Mumbai" : "London"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div>
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   State / Province
                 </label>
                 <input
@@ -401,12 +401,12 @@ export default function AddressesPage() {
                   value={newAddr.state_or_province}
                   onChange={(e) => setNewAddr({ ...newAddr, state_or_province: e.target.value })}
                   placeholder={newAddr.country_code === "IN" ? "Maharashtra" : "Greater London"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div>
-                <label className="text-[#9CAFC3] uppercase font-semibold text-[10px] block mb-1">
+                <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
                   {newAddr.country_code === "IN" ? "PIN Code (6 Digits)" : "Postcode (UK format)"}
                 </label>
                 <input
@@ -415,17 +415,17 @@ export default function AddressesPage() {
                   value={newAddr.postal_code}
                   onChange={(e) => setNewAddr({ ...newAddr, postal_code: e.target.value })}
                   placeholder={newAddr.country_code === "IN" ? "400050" : "SW1A 1AA"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <div className="flex items-center pt-5">
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#9CAFC3]">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#D6B8C0]">
                   <input
                     type="checkbox"
                     checked={newAddr.is_default}
                     onChange={(e) => setNewAddr({ ...newAddr, is_default: e.target.checked })}
-                    className="h-4 w-4 rounded border-[#243447] bg-[#080B10] text-[#7DD3FC]"
+                    className="h-4 w-4 rounded border-[#4A1828] bg-[#14060A] text-[#F59E0B]"
                   />
                   <span>Set as primary default address</span>
                 </label>
@@ -436,14 +436,14 @@ export default function AddressesPage() {
               <button
                 type="button"
                 onClick={handleCloseAddForm}
-                className="px-4 py-2 rounded-xl bg-[#080B10] text-[#9CAFC3] hover:text-[#FFFFFF] text-xs font-semibold"
+                className="px-4 py-2 rounded-xl bg-[#14060A] text-[#D6B8C0] hover:text-[#FFFFFF] text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2 rounded-xl bg-[#7DD3FC] text-[#080B10] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-[#F59E0B] text-[#14060A] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : "Save Address"}
               </button>
@@ -452,17 +452,17 @@ export default function AddressesPage() {
         )}
 
         {isLoading ? (
-          <div className="py-20 text-center text-xs text-[#9CAFC3]">Loading address book...</div>
+          <div className="py-20 text-center text-xs text-[#D6B8C0]">Loading address book...</div>
         ) : addresses.length === 0 ? (
-          <div className="p-12 rounded-2xl bg-[#102A43]/20 border border-dashed border-[#243447] text-center space-y-3">
-            <MapPin className="h-10 w-10 text-[#9CAFC3] mx-auto opacity-40" />
+          <div className="p-12 rounded-2xl bg-[#2B0B16]/20 border border-dashed border-[#4A1828] text-center space-y-3">
+            <MapPin className="h-10 w-10 text-[#D6B8C0] mx-auto opacity-40" />
             <h3 className="text-base font-bold text-[#FFFFFF]">No saved addresses found</h3>
-            <p className="text-xs text-[#9CAFC3] max-w-sm mx-auto">
+            <p className="text-xs text-[#D6B8C0] max-w-sm mx-auto">
               You haven&apos;t saved any delivery addresses yet. Add one to enable 100% profile completion and express checkout.
             </p>
             <button
               onClick={() => setShowAddForm(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#7DD3FC] text-[#080B10] font-semibold text-xs"
+              className="px-5 py-2.5 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-xs"
             >
               Add First Address
             </button>
@@ -474,13 +474,13 @@ export default function AddressesPage() {
                 key={addr.id}
                 className={`p-5 rounded-2xl border transition-all space-y-3 relative ${
                   addr.is_default
-                    ? "bg-[#102A43]/50 border-[#7DD3FC]/50 shadow-md shadow-[#7DD3FC]/5"
-                    : "bg-[#102A43]/20 border-[#243447] hover:border-[#243447]/80"
+                    ? "bg-[#2B0B16]/50 border-[#F59E0B]/50 shadow-md shadow-[#F59E0B]/5"
+                    : "bg-[#2B0B16]/20 border-[#4A1828] hover:border-[#4A1828]/80"
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-lg bg-[#080B10] border border-[#243447] text-[#7DD3FC]">
+                    <span className="p-1.5 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#F59E0B]">
                       {addr.label === "Work" ? (
                         <Briefcase className="h-3.5 w-3.5" />
                       ) : (
@@ -489,7 +489,7 @@ export default function AddressesPage() {
                     </span>
                     <span className="text-xs font-bold text-[#FFFFFF]">{addr.label || "Home"}</span>
                     {addr.is_default && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#7DD3FC]/20 text-[#7DD3FC] border border-[#7DD3FC]/40">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40">
                         Default Address
                       </span>
                     )}
@@ -504,7 +504,7 @@ export default function AddressesPage() {
                   </button>
                 </div>
 
-                <div className="text-xs space-y-1 text-[#9CAFC3]">
+                <div className="text-xs space-y-1 text-[#D6B8C0]">
                   <div className="font-semibold text-[#FFFFFF]">{addr.recipient_name}</div>
                   <div>{addr.line1}</div>
                   {addr.line2 && <div>{addr.line2}</div>}
@@ -512,16 +512,16 @@ export default function AddressesPage() {
                     {addr.city}, {addr.state_or_province} - {addr.postal_code}
                   </div>
                   <div className="text-[#FFFFFF] mt-1 font-mono">{addr.phone}</div>
-                  <div className="text-[10px] text-[#7DD3FC]">
+                  <div className="text-[10px] text-[#F59E0B]">
                     {addr.country_code === "GB" ? "United Kingdom (£)" : "India (₹)"}
                   </div>
                 </div>
 
                 {!addr.is_default && (
-                  <div className="pt-2 border-t border-[#243447]/60">
+                  <div className="pt-2 border-t border-[#4A1828]/60">
                     <button
                       onClick={() => handleSetDefault(addr.id)}
-                      className="text-[11px] text-[#7DD3FC] hover:text-[#FFFFFF] font-semibold"
+                      className="text-[11px] text-[#F59E0B] hover:text-[#FFFFFF] font-semibold"
                     >
                       Set as primary default address
                     </button>

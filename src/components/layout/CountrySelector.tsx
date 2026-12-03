@@ -63,7 +63,7 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={`Select shipping country and currency. Currently selected: ${currentConfig.name} (${currentConfig.currencySymbol} ${currentConfig.currency})`}
-        className={`flex items-center gap-2 rounded-lg border border-[#243447] bg-[#0c131c] text-xs sm:text-xs font-medium text-[#FFFFFF] hover:border-[#7DD3FC] hover:bg-[#102A43] transition-all focus:outline-none focus:ring-1 focus:ring-[#7DD3FC] ${
+        className={`flex items-center gap-2 rounded-lg border border-[#4A1828] bg-[#0c131c] text-xs sm:text-xs font-medium text-[#FFFFFF] hover:border-[#F59E0B] hover:bg-[#2B0B16] transition-all focus:outline-none focus:ring-1 focus:ring-[#F59E0B] ${
           compact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm sm:text-xs"
         }`}
       >
@@ -71,12 +71,12 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
           {currentConfig.flagEmoji}
         </span>
         <span className="font-semibold text-[#FFFFFF]">{currentConfig.name}</span>
-        <span className="text-[#7DD3FC] font-mono">
+        <span className="text-[#F59E0B] font-mono">
           ({currentConfig.currencySymbol} {currentConfig.currency})
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[#9CAFC3] transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-[#7DD3FC]" : ""
+          className={`h-3.5 w-3.5 text-[#D6B8C0] transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-[#F59E0B]" : ""
           }`}
         />
       </button>
@@ -85,14 +85,14 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
         <div
           role="listbox"
           aria-label="Available Markets"
-          className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-xl border border-[#243447] bg-[#080B10] shadow-2xl backdrop-blur-md z-50 overflow-hidden divide-y divide-[#243447]/60 animate-in fade-in zoom-in-95 duration-100"
+          className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-xl border border-[#4A1828] bg-[#14060A] shadow-2xl backdrop-blur-md z-50 overflow-hidden divide-y divide-[#4A1828]/60 animate-in fade-in zoom-in-95 duration-100"
         >
-          <div className="p-3 bg-[#0c131c]/80 text-[11px] text-[#9CAFC3]">
+          <div className="p-3 bg-[#0c131c]/80 text-[11px] text-[#D6B8C0]">
             <div className="flex items-center gap-1.5 font-semibold text-[#FFFFFF] uppercase tracking-wider text-[10px]">
-              <Globe className="h-3.5 w-3.5 text-[#7DD3FC]" />
+              <Globe className="h-3.5 w-3.5 text-[#F59E0B]" />
               <span>Select Destination Market</span>
             </div>
-            <p className="mt-1 text-[10px] text-[#9CAFC3]">
+            <p className="mt-1 text-[10px] text-[#D6B8C0]">
               Prices, shipping rates, and catalogue inventory adapt seamlessly to your region.
             </p>
           </div>
@@ -110,8 +110,8 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
                   onClick={() => selectMarket(code)}
                   className={`w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs transition-all ${
                     isSelected
-                      ? "bg-[#102A43] text-[#FFFFFF] border border-[#7DD3FC]/40"
-                      : "text-[#9CAFC3] hover:bg-[#102A43]/50 hover:text-[#FFFFFF]"
+                      ? "bg-[#2B0B16] text-[#FFFFFF] border border-[#F59E0B]/40"
+                      : "text-[#D6B8C0] hover:bg-[#2B0B16]/50 hover:text-[#FFFFFF]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -121,11 +121,11 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
                     <div>
                       <div className="font-bold text-[#FFFFFF] flex items-center gap-2">
                         <span>{cfg.name}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#080B10] text-[#7DD3FC] border border-[#243447]">
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#14060A] text-[#F59E0B] border border-[#4A1828]">
                           {cfg.currencySymbol} {cfg.currency}
                         </span>
                       </div>
-                      <div className="text-[10px] text-[#9CAFC3] mt-0.5">
+                      <div className="text-[10px] text-[#D6B8C0] mt-0.5">
                         {code === "IN"
                           ? "Blue Dart / Delhivery Express • GST Inclusive"
                           : "Royal Mail Tracked 24/48 • UK VAT Inclusive"}
@@ -134,7 +134,7 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
                   </div>
 
                   {isSelected && (
-                    <div className="h-5 w-5 rounded-full bg-[#7DD3FC] text-[#080B10] flex items-center justify-center shrink-0">
+                    <div className="h-5 w-5 rounded-full bg-[#F59E0B] text-[#14060A] flex items-center justify-center shrink-0">
                       <Check className="h-3.5 w-3.5 stroke-[3]" />
                     </div>
                   )}
@@ -143,9 +143,9 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
             })}
           </div>
 
-          <div className="p-2.5 bg-[#0c131c]/50 text-[10px] text-[#9CAFC3] flex items-center justify-between">
+          <div className="p-2.5 bg-[#0c131c]/50 text-[10px] text-[#D6B8C0] flex items-center justify-between">
             <span>Free delivery:</span>
-            <span className="font-semibold text-[#7DD3FC]">
+            <span className="font-semibold text-[#F59E0B]">
               {market === "IN" ? "Above ₹1,999" : "Above £50.00"}
             </span>
           </div>

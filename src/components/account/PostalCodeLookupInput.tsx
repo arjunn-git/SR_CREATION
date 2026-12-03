@@ -157,7 +157,7 @@ export function PostalCodeLookupInput({
           htmlFor={id}
           className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]"
         >
-          {label || defaultLabel} {required && <span className="text-[#7DD3FC]">*</span>}
+          {label || defaultLabel} {required && <span className="text-[#F59E0B]">*</span>}
         </label>
         {resolvedStatus === "success" && (
           <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">
@@ -184,12 +184,12 @@ export function PostalCodeLookupInput({
           required={required}
           disabled={disabled}
           maxLength={country === "IN" ? 6 : 8}
-          className="w-full h-11 pl-4 pr-10 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] font-mono focus:outline-none focus:border-[#7DD3FC] transition-colors text-xs"
+          className="w-full h-11 pl-4 pr-10 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] font-mono focus:outline-none focus:border-[#F59E0B] transition-colors text-xs"
         />
 
         <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
           {isLoading ? (
-            <Loader2 className="h-4 w-4 text-[#7DD3FC] animate-spin" />
+            <Loader2 className="h-4 w-4 text-[#F59E0B] animate-spin" />
           ) : resolvedStatus === "success" ? (
             <Check className="h-4 w-4 text-emerald-400" />
           ) : null}
@@ -204,7 +204,7 @@ export function PostalCodeLookupInput({
               ? "bg-emerald-950/30 border-emerald-800/60 text-emerald-300"
               : resolvedStatus === "warning"
               ? "bg-amber-950/30 border-amber-800/60 text-amber-300"
-              : "bg-[#102A43]/40 border-[#243447] text-[#9CAFC3]"
+              : "bg-[#2B0B16]/40 border-[#4A1828] text-[#D6B8C0]"
           }`}
         >
           {resolvedStatus === "success" ? (
@@ -232,11 +232,11 @@ export function PostalCodeLookupInput({
               value: loc,
               label: loc,
               subtitle: "India Post Delivery Branch",
-              icon: <MapPin className="h-3.5 w-3.5 text-[#7DD3FC]" />,
+              icon: <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" />,
             }))}
             placeholder="-- Choose your area / delivery branch --"
             searchable={localities.length > 5}
-            leftIcon={<Building className="h-3.5 w-3.5 text-[#7DD3FC]" />}
+            leftIcon={<Building className="h-3.5 w-3.5 text-[#F59E0B]" />}
             helperText="This PIN code serves multiple localities. Selecting yours helps ensure exact courier delivery."
           />
         </div>

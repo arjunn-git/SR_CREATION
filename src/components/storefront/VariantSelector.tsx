@@ -29,7 +29,7 @@ export function VariantSelector({
           Select Variant / Option:
         </span>
         {selectedVariant && (
-          <span className="text-[#7DD3FC] font-medium font-mono">{selectedVariant.sku}</span>
+          <span className="text-[#F59E0B] font-medium font-mono">{selectedVariant.sku}</span>
         )}
       </div>
 
@@ -59,19 +59,19 @@ export function VariantSelector({
               onClick={() => onSelectVariant(v, idx)}
               className={`p-2.5 sm:p-3 rounded-xl text-left text-xs border transition-all flex items-center justify-between gap-3 group ${
                 isSelected
-                  ? "bg-[#102A43] border-[#7DD3FC] text-[#FFFFFF] shadow-md shadow-[#7DD3FC]/15 ring-1 ring-[#7DD3FC]/40"
+                  ? "bg-[#2B0B16] border-[#F59E0B] text-[#FFFFFF] shadow-md shadow-[#F59E0B]/15 ring-1 ring-[#F59E0B]/40"
                   : isOutOfStock
-                  ? "bg-[#080B10]/60 border-[#243447]/40 text-[#9CAFC3]/50 cursor-not-allowed opacity-60"
-                  : "bg-[#102A43]/40 border-[#243447] text-[#9CAFC3] hover:border-[#7DD3FC]/60 hover:text-[#FFFFFF]"
+                  ? "bg-[#14060A]/60 border-[#4A1828]/40 text-[#D6B8C0]/50 cursor-not-allowed opacity-60"
+                  : "bg-[#2B0B16]/40 border-[#4A1828] text-[#D6B8C0] hover:border-[#F59E0B]/60 hover:text-[#FFFFFF]"
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 {variantThumbnail && (
                   <div
-                    className={`h-11 w-11 rounded-lg overflow-hidden border shrink-0 bg-[#080B10] transition-transform ${
+                    className={`h-11 w-11 rounded-lg overflow-hidden border shrink-0 bg-[#14060A] transition-transform ${
                       isSelected
-                        ? "border-[#7DD3FC] ring-1 ring-[#7DD3FC]/50 scale-105"
-                        : "border-[#243447] group-hover:border-[#9CAFC3]"
+                        ? "border-[#F59E0B] ring-1 ring-[#F59E0B]/50 scale-105"
+                        : "border-[#4A1828] group-hover:border-[#D6B8C0]"
                     }`}
                   >
                     <img
@@ -83,19 +83,19 @@ export function VariantSelector({
                 )}
                 <div className="min-w-0">
                   <div className="font-bold text-[#FFFFFF] truncate">{v.name}</div>
-                  <div className="text-[10px] text-[#9CAFC3] mt-0.5">
+                  <div className="text-[10px] text-[#D6B8C0] mt-0.5">
                     {isOutOfStock ? (
                       <span className="text-red-400">Out of Stock</span>
                     ) : v.inventory_count <= v.low_stock_threshold ? (
                       <span className="text-amber-400">Low Stock: {v.inventory_count} left</span>
                     ) : (
-                      <span className="text-[#7DD3FC]">{v.inventory_count} available</span>
+                      <span className="text-[#F59E0B]">{v.inventory_count} available</span>
                     )}
                   </div>
                 </div>
               </div>
               {adjLabel && (
-                <span className="font-mono text-[11px] text-[#7DD3FC] shrink-0 font-semibold">
+                <span className="font-mono text-[11px] text-[#F59E0B] shrink-0 font-semibold">
                   {adjLabel}
                 </span>
               )}

@@ -19,24 +19,24 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B10]">
+    <div className="min-h-screen flex flex-col bg-[#14060A]">
       <Header />
 
       <main className="flex-1 py-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto space-y-10">
-          <div className="border-b border-[#243447] pb-6 space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#7DD3FC]">
+          <div className="border-b border-[#4A1828] pb-6 space-y-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
               Legal Agreement
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-[#FFFFFF] tracking-tight">
               Terms &amp; Conditions
             </h1>
-            <p className="text-xs md:text-sm text-[#9CAFC3]">
+            <p className="text-xs md:text-sm text-[#D6B8C0]">
               Terms governing the purchase of goods and use of the Shri Radha Creation digital platform.
             </p>
           </div>
 
-          <div className="prose prose-invert max-w-none text-xs md:text-sm text-[#9CAFC3] space-y-6 leading-relaxed">
+          <div className="prose prose-invert max-w-none text-xs md:text-sm text-[#D6B8C0] space-y-6 leading-relaxed">
             <h2 className="text-lg font-bold text-[#FFFFFF]">1. Agreement to Terms</h2>
             <p>
               By accessing or using Shri Radha Creation, creating an account, or placing an order, you agree to

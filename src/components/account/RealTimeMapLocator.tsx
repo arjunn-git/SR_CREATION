@@ -162,13 +162,13 @@ export function RealTimeMapLocator({
 
   return (
     <div
-      className={`rounded-2xl bg-[#080B10] border border-[#243447] p-3.5 sm:p-4 space-y-3 shadow-lg transition-all ${className}`}
+      className={`rounded-2xl bg-[#14060A] border border-[#4A1828] p-3.5 sm:p-4 space-y-3 shadow-lg transition-all ${className}`}
     >
       {/* Top Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-xl bg-[#102A43] border border-[#7DD3FC]/30 flex items-center justify-center text-[#7DD3FC] shrink-0">
-            <Navigation className={`h-4 w-4 ${isLocating ? "animate-spin text-[#7DD3FC]" : ""}`} />
+          <div className="h-8 w-8 rounded-xl bg-[#2B0B16] border border-[#F59E0B]/30 flex items-center justify-center text-[#F59E0B] shrink-0">
+            <Navigation className={`h-4 w-4 ${isLocating ? "animate-spin text-[#F59E0B]" : ""}`} />
           </div>
           <div>
             <div className="text-xs font-bold text-[#FFFFFF] flex items-center gap-2">
@@ -179,7 +179,7 @@ export function RealTimeMapLocator({
                 </span>
               )}
             </div>
-            <p className="text-[10px] text-[#9CAFC3]">
+            <p className="text-[10px] text-[#D6B8C0]">
               Fetch real-time location via GPS to auto-populate your delivery address
             </p>
           </div>
@@ -190,7 +190,7 @@ export function RealTimeMapLocator({
             type="button"
             disabled={isLocating}
             onClick={handleFetchCurrentLocation}
-            className="h-8 px-3 rounded-lg bg-[#102A43] hover:bg-[#102A43]/80 border border-[#7DD3FC]/40 hover:border-[#7DD3FC] text-xs font-semibold text-[#7DD3FC] hover:text-[#FFFFFF] flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-50"
+            className="h-8 px-3 rounded-lg bg-[#2B0B16] hover:bg-[#2B0B16]/80 border border-[#F59E0B]/40 hover:border-[#F59E0B] text-xs font-semibold text-[#F59E0B] hover:text-[#FFFFFF] flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-50"
           >
             {isLocating ? (
               <>
@@ -209,7 +209,7 @@ export function RealTimeMapLocator({
             <button
               type="button"
               onClick={() => setShowMap((prev) => !prev)}
-              className="h-8 px-2.5 rounded-lg bg-[#080B10] hover:bg-[#102A43]/40 border border-[#243447] text-[11px] font-medium text-[#9CAFC3] hover:text-[#FFFFFF] flex items-center gap-1 transition-all"
+              className="h-8 px-2.5 rounded-lg bg-[#14060A] hover:bg-[#2B0B16]/40 border border-[#4A1828] text-[11px] font-medium text-[#D6B8C0] hover:text-[#FFFFFF] flex items-center gap-1 transition-all"
             >
               <span>{showMap ? "Hide Map" : "Show Map"}</span>
               <ChevronDown
@@ -224,17 +224,17 @@ export function RealTimeMapLocator({
 
       {/* Real-time Status Notification */}
       {statusMessage && (
-        <div className="p-2.5 rounded-xl bg-[#102A43]/50 border border-[#7DD3FC]/30 text-xs text-[#7DD3FC] flex items-center justify-between gap-2 animate-in fade-in duration-150">
+        <div className="p-2.5 rounded-xl bg-[#2B0B16]/50 border border-[#F59E0B]/30 text-xs text-[#F59E0B] flex items-center justify-between gap-2 animate-in fade-in duration-150">
           <div className="flex items-center gap-2 truncate">
             {isLocating ? (
-              <Radio className="h-3.5 w-3.5 animate-pulse text-[#7DD3FC] shrink-0" />
+              <Radio className="h-3.5 w-3.5 animate-pulse text-[#F59E0B] shrink-0" />
             ) : (
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
             )}
             <span className="truncate">{statusMessage}</span>
           </div>
           {accuracyMeters && (
-            <span className="text-[10px] text-[#9CAFC3] shrink-0">
+            <span className="text-[10px] text-[#D6B8C0] shrink-0">
               Accuracy: ±{accuracyMeters}m
             </span>
           )}
@@ -253,11 +253,11 @@ export function RealTimeMapLocator({
 
       {/* Interactive Map Visualizer */}
       {showMap && currentCoords && (
-        <div className="rounded-xl overflow-hidden border border-[#243447] bg-[#080B10] space-y-0 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="rounded-xl overflow-hidden border border-[#4A1828] bg-[#14060A] space-y-0 animate-in fade-in slide-in-from-top-2 duration-200">
           {/* Map View Header / Telemetry Bar */}
-          <div className="px-3 py-2 bg-[#102A43]/80 border-b border-[#243447] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="px-3 py-2 bg-[#2B0B16]/80 border-b border-[#4A1828] flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <div className="flex items-center gap-2">
-              <Compass className="h-3.5 w-3.5 text-[#7DD3FC]" />
+              <Compass className="h-3.5 w-3.5 text-[#F59E0B]" />
               <span className="font-mono text-[#FFFFFF] font-semibold">
                 {latDisplay}, {lonDisplay}
               </span>
@@ -268,7 +268,7 @@ export function RealTimeMapLocator({
                 href={osmUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#7DD3FC] hover:text-[#FFFFFF] flex items-center gap-1 transition-colors text-[10px]"
+                className="text-[#F59E0B] hover:text-[#FFFFFF] flex items-center gap-1 transition-colors text-[10px]"
               >
                 <span>OpenStreetMap</span>
                 <ExternalLink className="h-2.5 w-2.5" />
@@ -277,7 +277,7 @@ export function RealTimeMapLocator({
                 href={gmapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#9CAFC3] hover:text-[#FFFFFF] flex items-center gap-1 transition-colors text-[10px]"
+                className="text-[#D6B8C0] hover:text-[#FFFFFF] flex items-center gap-1 transition-colors text-[10px]"
               >
                 <span>Google Maps</span>
                 <ExternalLink className="h-2.5 w-2.5" />
@@ -286,7 +286,7 @@ export function RealTimeMapLocator({
           </div>
 
           {/* Interactive Live Map Frame with Fallback Canvas */}
-          <div className="relative w-full h-44 sm:h-52 bg-[#080B10] overflow-hidden group">
+          <div className="relative w-full h-44 sm:h-52 bg-[#14060A] overflow-hidden group">
             {/* Embedded OpenStreetMap Preview */}
             <iframe
               title="Real-Time OpenStreetMap Preview"
@@ -296,8 +296,8 @@ export function RealTimeMapLocator({
             />
 
             {/* Glowing Map Pin Overlay Indicator */}
-            <div className="absolute top-3 left-3 px-2 py-1 rounded-md bg-[#080B10]/90 backdrop-blur-md border border-[#243447] text-[10px] text-[#7DD3FC] flex items-center gap-1.5 shadow-md pointer-events-none">
-              <MapPin className="h-3 w-3 text-[#7DD3FC] animate-bounce" />
+            <div className="absolute top-3 left-3 px-2 py-1 rounded-md bg-[#14060A]/90 backdrop-blur-md border border-[#4A1828] text-[10px] text-[#F59E0B] flex items-center gap-1.5 shadow-md pointer-events-none">
+              <MapPin className="h-3 w-3 text-[#F59E0B] animate-bounce" />
               <span className="font-semibold">Live GPS Telemetry</span>
             </div>
 
@@ -307,7 +307,7 @@ export function RealTimeMapLocator({
               onClick={handleFetchCurrentLocation}
               disabled={isLocating}
               title="Refresh real-time GPS coordinates"
-              className="absolute bottom-3 right-3 h-8 w-8 rounded-lg bg-[#080B10]/95 hover:bg-[#102A43] border border-[#243447] text-[#7DD3FC] hover:text-[#FFFFFF] flex items-center justify-center shadow-lg transition-all focus:outline-none"
+              className="absolute bottom-3 right-3 h-8 w-8 rounded-lg bg-[#14060A]/95 hover:bg-[#2B0B16] border border-[#4A1828] text-[#F59E0B] hover:text-[#FFFFFF] flex items-center justify-center shadow-lg transition-all focus:outline-none"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLocating ? "animate-spin" : ""}`} />
             </button>
@@ -315,8 +315,8 @@ export function RealTimeMapLocator({
 
           {/* Map Footer: Resolved Display Name */}
           {resolvedSummary && (
-            <div className="px-3 py-2 bg-[#080B10] border-t border-[#243447]/60 text-[11px] text-[#9CAFC3] flex items-center gap-2">
-              <MapPin className="h-3 w-3 text-[#7DD3FC] shrink-0" />
+            <div className="px-3 py-2 bg-[#14060A] border-t border-[#4A1828]/60 text-[11px] text-[#D6B8C0] flex items-center gap-2">
+              <MapPin className="h-3 w-3 text-[#F59E0B] shrink-0" />
               <span className="truncate">{resolvedSummary}</span>
             </div>
           )}

@@ -121,7 +121,7 @@ export function WelcomeScreen() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed inset-0 z-[9999] min-h-screen w-screen flex flex-col items-center justify-center p-6 sm:p-10 md:p-16 bg-[#080B10] select-none transition-all duration-500 ease-out overflow-hidden ${
+      className={`fixed inset-0 z-[9999] min-h-screen w-screen flex flex-col items-center justify-center p-6 sm:p-10 md:p-16 bg-[#14060A] select-none transition-all duration-500 ease-out overflow-hidden ${
         isExiting
           ? reducedMotion
             ? "opacity-0"
@@ -130,8 +130,8 @@ export function WelcomeScreen() {
       }`}
     >
       {/* Ambient background glow accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[450px] bg-[#7DD3FC]/12 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[550px] h-[350px] bg-[#102A43]/50 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[450px] bg-[#F59E0B]/12 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-[550px] h-[350px] bg-[#2B0B16]/50 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-3xl lg:max-w-4xl w-full flex flex-col items-center text-center space-y-8 sm:space-y-10 relative z-10">
         {/* 1. SHRI RADHA CREATION Dynamic Logo */}
@@ -143,12 +143,12 @@ export function WelcomeScreen() {
         />
 
         {/* 2. Showcase Image Card (matching reference visual on full scale) */}
-        <div className="relative w-full max-w-xl sm:max-w-2xl aspect-[16/9] rounded-3xl bg-gradient-to-b from-[#102A43]/60 via-[#0c141e]/95 to-[#080B10] border border-[#243447] overflow-hidden p-2.5 sm:p-3 shadow-2xl shadow-black/80 group">
+        <div className="relative w-full max-w-xl sm:max-w-2xl aspect-[16/9] rounded-3xl bg-gradient-to-b from-[#2B0B16]/60 via-[#0c141e]/95 to-[#14060A] border border-[#4A1828] overflow-hidden p-2.5 sm:p-3 shadow-2xl shadow-black/80 group">
           {/* Subtle Glass highlight */}
           <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none rounded-3xl" />
 
           {/* Product showcase image */}
-          <div className="w-full h-full rounded-2xl overflow-hidden relative flex items-center justify-center bg-[#080B10]">
+          <div className="w-full h-full rounded-2xl overflow-hidden relative flex items-center justify-center bg-[#14060A]">
             <img
               src="/images/welcome-showcase.png"
               alt="Shri Radha Creation Flagship Acoustics & Precision Wearables"
@@ -158,7 +158,7 @@ export function WelcomeScreen() {
           </div>
 
           {/* Bottom subtle ambient accent line */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[1.5px] bg-gradient-to-r from-transparent via-[#7DD3FC]/60 to-transparent" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[1.5px] bg-gradient-to-r from-transparent via-[#F59E0B]/60 to-transparent" />
         </div>
 
         {/* 3. Big Headline & Dynamic Supporting Task */}
@@ -180,7 +180,7 @@ export function WelcomeScreen() {
                 <span>{currentTask}</span>
               </div>
             ) : (
-              <p className="text-sm sm:text-base md:text-lg text-[#9CAFC3] font-medium tracking-wide transition-all duration-300">
+              <p className="text-sm sm:text-base md:text-lg text-[#D6B8C0] font-medium tracking-wide transition-all duration-300">
                 {currentTask}
               </p>
             )}
@@ -194,7 +194,7 @@ export function WelcomeScreen() {
               <button
                 type="button"
                 onClick={runInitialization}
-                className="px-6 py-2.5 rounded-xl bg-[#7DD3FC] text-[#080B10] font-bold text-sm hover:bg-[#FFFFFF] transition-all shadow-xl shadow-[#7DD3FC]/20 flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-sm hover:bg-[#FFFFFF] transition-all shadow-xl shadow-[#F59E0B]/20 flex items-center gap-2"
               >
                 <RefreshCw className="h-4 w-4" />
                 <span>Retry Connection</span>
@@ -203,23 +203,23 @@ export function WelcomeScreen() {
           ) : (
             <>
               {/* Progress Track */}
-              <div className="w-full h-2 sm:h-2.5 bg-[#102A43] rounded-full overflow-hidden relative border border-[#243447]/60">
+              <div className="w-full h-2 sm:h-2.5 bg-[#2B0B16] rounded-full overflow-hidden relative border border-[#4A1828]/60">
                 <div
                   className={`h-full rounded-full transition-all ease-out shadow-sm ${
                     reducedMotion ? "" : "duration-300"
                   } ${
                     progress === 100
                       ? "bg-emerald-400 shadow-emerald-400/50"
-                      : "bg-gradient-to-r from-[#7DD3FC]/60 via-[#7DD3FC] to-[#FFFFFF] shadow-[#7DD3FC]/50"
+                      : "bg-gradient-to-r from-[#F59E0B]/60 via-[#F59E0B] to-[#FFFFFF] shadow-[#F59E0B]/50"
                   }`}
                   style={{ width: `${progress}%` }}
                 />
               </div>
 
               {/* Progress Percentage */}
-              <div className="flex items-center justify-between text-xs sm:text-sm font-mono text-[#9CAFC3] px-1 font-medium">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-mono text-[#D6B8C0] px-1 font-medium">
                 <span>Initialization</span>
-                <span className="font-bold text-[#7DD3FC]">{progress}%</span>
+                <span className="font-bold text-[#F59E0B]">{progress}%</span>
               </div>
             </>
           )}

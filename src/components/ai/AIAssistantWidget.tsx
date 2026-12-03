@@ -578,7 +578,7 @@ export function AIAssistantWidget() {
           return (
             <code
               key={pIdx}
-              className="px-1.5 py-0.5 rounded bg-[#102A43] text-[#7DD3FC] font-mono text-[11px]"
+              className="px-1.5 py-0.5 rounded bg-[#2B0B16] text-[#F59E0B] font-mono text-[11px]"
             >
               {part.slice(1, -1)}
             </code>
@@ -700,7 +700,7 @@ export function AIAssistantWidget() {
               setIsMinimized(false);
             }}
             aria-label="Open Shri Radha Creation AI Assistant"
-            className="relative group flex items-center gap-3.5 pl-3 pr-4 py-2.5 sm:py-2 rounded-full bg-[#080B10]/95 backdrop-blur-xl border border-[#00F0FF]/40 text-[#FFFFFF] animate-ai-glow hover:border-[#A855F7]/90 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#00F0FF] overflow-hidden"
+            className="relative group flex items-center gap-3.5 pl-3 pr-4 py-2.5 sm:py-2 rounded-full bg-[#14060A]/95 backdrop-blur-xl border border-[#00F0FF]/40 text-[#FFFFFF] animate-ai-glow hover:border-[#A855F7]/90 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#00F0FF] overflow-hidden"
           >
             {/* Shimmer Light Sheen passing across button */}
             <div
@@ -716,14 +716,14 @@ export function AIAssistantWidget() {
               {/* Live Radar Ping Active Indicator Dot */}
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#080B10] shadow-[0_0_10px_#34D399]" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#14060A] shadow-[0_0_10px_#34D399]" />
               </span>
             </div>
 
             {/* Text branding from design concept (Panel 1) */}
             <div className="flex flex-col text-left relative z-10">
               <div className="flex items-center gap-2">
-                <span className="text-sm sm:text-xs font-bold tracking-tight text-[#FFFFFF] group-hover:text-[#7DD3FC] transition-colors">
+                <span className="text-sm sm:text-xs font-bold tracking-tight text-[#FFFFFF] group-hover:text-[#F59E0B] transition-colors">
                   Shri Radha Creation AI
                 </span>
                 <span className="text-[10px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 animate-ai-badge">
@@ -735,7 +735,7 @@ export function AIAssistantWidget() {
               </span>
             </div>
 
-            <ChevronRight className="h-4 w-4 text-[#7DD3FC]/80 group-hover:text-[#FFFFFF] animate-ai-nudge transition-colors relative z-10" />
+            <ChevronRight className="h-4 w-4 text-[#F59E0B]/80 group-hover:text-[#FFFFFF] animate-ai-nudge transition-colors relative z-10" />
           </button>
         </div>
       )}
@@ -745,7 +745,7 @@ export function AIAssistantWidget() {
         <div
           role="dialog"
           aria-label="Shri Radha Creation AI Concierge"
-          className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#080B10]/95 border shadow-[0_0_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden ${
+          className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#14060A]/95 border shadow-[0_0_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden ${
             isMinimized
               ? "bottom-5 right-5 sm:bottom-6 sm:right-6 w-auto min-w-[280px] max-w-sm rounded-2xl border-[#00F0FF]/50 shadow-[0_0_25px_rgba(0,240,255,0.25)] animate-ai-glow"
               : "inset-x-0 bottom-0 sm:inset-x-auto sm:right-6 sm:bottom-6 w-full sm:w-[420px] h-[92vh] sm:h-[600px] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#00F0FF]/30"
@@ -754,10 +754,10 @@ export function AIAssistantWidget() {
           {/* Header */}
           <div
             onClick={() => isMinimized && setIsMinimized(false)}
-            className={`flex items-center justify-between p-3.5 sm:p-4 bg-gradient-to-r from-[#102A43]/80 via-[#0C131C] to-[#080B10] shrink-0 ${
+            className={`flex items-center justify-between p-3.5 sm:p-4 bg-gradient-to-r from-[#2B0B16]/80 via-[#0C131C] to-[#14060A] shrink-0 ${
               isMinimized
                 ? "cursor-pointer rounded-2xl"
-                : "border-b border-[#243447]/80 rounded-t-3xl sm:rounded-t-2xl"
+                : "border-b border-[#4A1828]/80 rounded-t-3xl sm:rounded-t-2xl"
             }`}
           >
             <div className="flex items-center gap-3">
@@ -779,7 +779,7 @@ export function AIAssistantWidget() {
                   <span className="text-sm font-bold text-[#FFFFFF] tracking-tight whitespace-nowrap">
                     Shri Radha Creation Concierge
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#102A43] border border-[#00F0FF]/30 text-[10px] font-bold text-[#7DD3FC] whitespace-nowrap">
+                  <span className="px-2 py-0.5 rounded-full bg-[#2B0B16] border border-[#00F0FF]/30 text-[10px] font-bold text-[#F59E0B] whitespace-nowrap">
                     {market === "IN" ? "IN (₹)" : "UK (£)"}
                   </span>
                 </div>
@@ -822,7 +822,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Expand assistant"
-                    className="p-1.5 rounded-lg text-[#00F0FF] hover:bg-[#102A43] border border-[#00F0FF]/30 transition-all text-xs flex items-center gap-1"
+                    className="p-1.5 rounded-lg text-[#00F0FF] hover:bg-[#2B0B16] border border-[#00F0FF]/30 transition-all text-xs flex items-center gap-1"
                   >
                     <ChevronRight className="h-4 w-4 -rotate-90 sm:rotate-0" />
                   </button>
@@ -836,7 +836,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Close assistant"
-                    className="p-1.5 rounded-lg text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
+                    className="p-1.5 rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -855,7 +855,7 @@ export function AIAssistantWidget() {
                     className={`p-1.5 rounded-lg transition-colors ${
                       isVoiceEnabled
                         ? "text-[#00F0FF] bg-[#00F0FF]/10 border border-[#00F0FF]/30"
-                        : "text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43]"
+                        : "text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]"
                     }`}
                   >
                     {isVoiceEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
@@ -866,7 +866,7 @@ export function AIAssistantWidget() {
                     type="button"
                     onClick={handleRefreshWebsite}
                     title="Refresh website & storefront data"
-                    className="p-1.5 rounded-lg text-[#9CAFC3] hover:text-[#00F0FF] hover:bg-[#102A43] hover:border-[#00F0FF]/30 border border-transparent transition-all group"
+                    className="p-1.5 rounded-lg text-[#D6B8C0] hover:text-[#00F0FF] hover:bg-[#2B0B16] hover:border-[#00F0FF]/30 border border-transparent transition-all group"
                   >
                     <RotateCcw className="h-3.5 w-3.5 group-hover:-rotate-180 transition-transform duration-500" />
                   </button>
@@ -879,7 +879,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Minimize to floating pill"
-                    className="p-1.5 rounded-lg text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43] transition-colors"
+                    className="p-1.5 rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16] transition-colors"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -894,7 +894,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Close assistant"
-                    className="p-1.5 rounded-lg text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
+                    className="p-1.5 rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -915,16 +915,16 @@ export function AIAssistantWidget() {
                     }`}
                   >
                     {/* Role Header & Timestamp */}
-                    <div className="flex items-center gap-1.5 text-xs sm:text-[10px] text-[#9CAFC3]/70 mb-1 px-1">
+                    <div className="flex items-center gap-1.5 text-xs sm:text-[10px] text-[#D6B8C0]/70 mb-1 px-1">
                       {msg.role === "assistant" ? (
                         <>
                           <SiriOrb size="xs" state="idle" />
-                          <span className="font-bold text-[#7DD3FC]">Shri Radha Creation AI</span>
+                          <span className="font-bold text-[#F59E0B]">Shri Radha Creation AI</span>
                         </>
                       ) : (
                         <>
                           <span>You</span>
-                          <User className="h-3 w-3 text-[#7DD3FC]" />
+                          <User className="h-3 w-3 text-[#F59E0B]" />
                         </>
                       )}
                       <span>•</span>
@@ -936,7 +936,7 @@ export function AIAssistantWidget() {
                           type="button"
                           onClick={() => speakText(msg.content)}
                           title="Listen to this response"
-                          className="ml-1 text-[#9CAFC3] hover:text-[#00F0FF] transition-colors"
+                          className="ml-1 text-[#D6B8C0] hover:text-[#00F0FF] transition-colors"
                         >
                           <Volume2 className="h-3 w-3" />
                         </button>
@@ -947,8 +947,8 @@ export function AIAssistantWidget() {
                     <div
                       className={`max-w-[88%] p-3.5 rounded-2xl leading-relaxed shadow-lg ${
                         msg.role === "user"
-                          ? "bg-gradient-to-r from-[#00F0FF] to-[#0284C7] text-[#080B10] font-medium rounded-tr-sm"
-                          : "bg-[#0C131C] border border-[#243447] text-[#FFFFFF] rounded-tl-sm space-y-2.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                          ? "bg-gradient-to-r from-[#00F0FF] to-[#0284C7] text-[#14060A] font-medium rounded-tr-sm"
+                          : "bg-[#0C131C] border border-[#4A1828] text-[#FFFFFF] rounded-tl-sm space-y-2.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
                       }`}
                     >
                       {msg.role === "user" ? (
@@ -959,18 +959,18 @@ export function AIAssistantWidget() {
 
                       {/* Render Order Info Card (if returned) */}
                       {msg.orderInfo && (
-                        <div className="p-3 rounded-xl bg-[#080B10] border border-emerald-800/60 text-xs space-y-1.5 mt-2">
+                        <div className="p-3 rounded-xl bg-[#14060A] border border-emerald-800/60 text-xs space-y-1.5 mt-2">
                           <div className="flex items-center justify-between text-xs sm:text-[11px] font-bold text-emerald-300">
                             <span className="flex items-center gap-1.5">
                               <ShieldCheck className="h-3.5 w-3.5" /> Order Verified
                             </span>
                             <span>{msg.orderInfo.status.toUpperCase()}</span>
                           </div>
-                          <div className="text-xs sm:text-[11px] text-[#9CAFC3]">
+                          <div className="text-xs sm:text-[11px] text-[#D6B8C0]">
                             Order Number: <strong className="text-[#FFFFFF]">{msg.orderInfo.orderNumber}</strong>
                           </div>
-                          <div className="text-xs sm:text-[11px] text-[#9CAFC3]">
-                            Total: <strong className="text-[#7DD3FC]">{msg.orderInfo.total}</strong>
+                          <div className="text-xs sm:text-[11px] text-[#D6B8C0]">
+                            Total: <strong className="text-[#F59E0B]">{msg.orderInfo.total}</strong>
                           </div>
                         </div>
                       )}
@@ -978,9 +978,9 @@ export function AIAssistantWidget() {
                       {/* Render Product Recommendation Cards (if returned) */}
                       {msg.products && msg.products.length > 0 && (
                         <div className="space-y-2 pt-1">
-                          <div className="text-xs sm:text-[10px] font-bold uppercase tracking-wider text-[#7DD3FC] flex items-center justify-between">
+                          <div className="text-xs sm:text-[10px] font-bold uppercase tracking-wider text-[#F59E0B] flex items-center justify-between">
                             <span>Recommended Gear</span>
-                            <span className="text-[#9CAFC3] font-normal lowercase">in stock</span>
+                            <span className="text-[#D6B8C0] font-normal lowercase">in stock</span>
                           </div>
                           <div className="space-y-2">
                             {msg.products.map((rec) => (
@@ -1001,7 +1001,7 @@ export function AIAssistantWidget() {
                         <div className="pt-1">
                           <Link
                             href={msg.actionLink.href}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102A43] hover:bg-[#00F0FF] text-[#00F0FF] hover:text-[#080B10] font-bold text-xs sm:text-[11px] border border-[#00F0FF]/40 transition-all shadow-sm"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2B0B16] hover:bg-[#00F0FF] text-[#00F0FF] hover:text-[#14060A] font-bold text-xs sm:text-[11px] border border-[#00F0FF]/40 transition-all shadow-sm"
                           >
                             <span>{msg.actionLink.label}</span>
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -1011,7 +1011,7 @@ export function AIAssistantWidget() {
 
                       {/* Feedback Buttons for Assistant */}
                       {msg.role === "assistant" && msg.id !== "msg_welcome" && (
-                        <div className="flex items-center justify-between pt-1 border-t border-[#243447]/60 text-xs sm:text-[10px] text-[#9CAFC3]">
+                        <div className="flex items-center justify-between pt-1 border-t border-[#4A1828]/60 text-xs sm:text-[10px] text-[#D6B8C0]">
                           <span>Was this response helpful?</span>
                           <div className="flex items-center gap-1">
                             {msg.feedback ? (
@@ -1052,7 +1052,7 @@ export function AIAssistantWidget() {
                             type="button"
                             onClick={() => handleSendMessage(prompt.replace(/^[🔍⇄📦⚡]\s*/, ""))}
                             disabled={isLoading}
-                            className="text-xs sm:text-[11px] px-3.5 py-1.5 rounded-full bg-[#102A43]/70 hover:bg-[#00F0FF] text-[#E2E8F0] hover:text-[#080B10] border border-[#243447] hover:border-[#00F0FF] transition-all text-left flex items-center gap-1.5 shadow-sm font-medium"
+                            className="text-xs sm:text-[11px] px-3.5 py-1.5 rounded-full bg-[#2B0B16]/70 hover:bg-[#00F0FF] text-[#E2E8F0] hover:text-[#14060A] border border-[#4A1828] hover:border-[#00F0FF] transition-all text-left flex items-center gap-1.5 shadow-sm font-medium"
                           >
                             <span>{prompt}</span>
                           </button>
@@ -1064,9 +1064,9 @@ export function AIAssistantWidget() {
 
                 {/* Animated Thinking State with Siri Orb */}
                 {isLoading && (
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0C131C] border border-[#243447] max-w-[200px] shadow-lg">
+                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0C131C] border border-[#4A1828] max-w-[200px] shadow-lg">
                     <SiriOrb size="xs" state="thinking" />
-                    <span className="text-xs sm:text-xs text-[#7DD3FC] font-medium animate-pulse">
+                    <span className="text-xs sm:text-xs text-[#F59E0B] font-medium animate-pulse">
                       Thinking...
                     </span>
                   </div>
@@ -1110,7 +1110,7 @@ export function AIAssistantWidget() {
               </div>
 
               {/* Input Bar (Panel 2 & 4 style) */}
-              <div className="p-3 border-t border-[#243447]/80 bg-[#0C131C]">
+              <div className="p-3 border-t border-[#4A1828]/80 bg-[#0C131C]">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -1127,7 +1127,7 @@ export function AIAssistantWidget() {
                     className={`h-11 w-11 sm:h-10 sm:w-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                       isListening
                         ? "bg-rose-500 text-[#FFFFFF] shadow-[0_0_15px_rgba(244,63,94,0.6)] animate-pulse"
-                        : "bg-[#102A43] text-[#7DD3FC] hover:text-[#FFFFFF] hover:bg-[#102A43]/80 border border-[#243447]"
+                        : "bg-[#2B0B16] text-[#F59E0B] hover:text-[#FFFFFF] hover:bg-[#2B0B16]/80 border border-[#4A1828]"
                     }`}
                   >
                     {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -1142,7 +1142,7 @@ export function AIAssistantWidget() {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={isListening ? "Listening... speak now..." : "Ask another question..."}
                     disabled={isLoading}
-                    className="flex-1 h-11 sm:h-10 px-4 rounded-xl bg-[#080B10] border border-[#243447] text-sm sm:text-xs text-[#FFFFFF] placeholder-[#9CAFC3] placeholder:text-xs focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] disabled:opacity-50 transition-all"
+                    className="flex-1 h-11 sm:h-10 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-sm sm:text-xs text-[#FFFFFF] placeholder-[#D6B8C0] placeholder:text-xs focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] disabled:opacity-50 transition-all"
                   />
 
                   {/* Send Button */}
@@ -1150,13 +1150,13 @@ export function AIAssistantWidget() {
                     type="submit"
                     disabled={!input.trim() || isLoading}
                     aria-label="Send message"
-                    className="h-11 w-11 sm:h-10 sm:w-10 rounded-xl bg-[#00F0FF] hover:bg-[#FFFFFF] text-[#080B10] font-bold flex items-center justify-center shrink-0 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-md shadow-[#00F0FF]/20"
+                    className="h-11 w-11 sm:h-10 sm:w-10 rounded-xl bg-[#00F0FF] hover:bg-[#FFFFFF] text-[#14060A] font-bold flex items-center justify-center shrink-0 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-md shadow-[#00F0FF]/20"
                   >
                     <Send className="h-4 w-4" />
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-xs sm:text-[10px] text-[#9CAFC3]/70 pt-1.5 px-1">
+                <div className="flex items-center justify-between text-xs sm:text-[10px] text-[#D6B8C0]/70 pt-1.5 px-1">
                   <span>Voice or text • Enter to send</span>
                   <span>{input.length}/1000</span>
                 </div>

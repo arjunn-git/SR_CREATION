@@ -166,7 +166,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B10]">
+    <div className="min-h-screen flex flex-col bg-[#14060A]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -180,7 +180,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <main className="flex-1 py-10 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs text-[#9CAFC3] mb-8">
+          <div className="flex items-center gap-2 text-xs text-[#D6B8C0] mb-8">
             <Link href="/" className="hover:text-[#FFFFFF] transition-colors">
               Home
             </Link>
@@ -200,7 +200,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </>
             )}
             <span>/</span>
-            <span className="text-[#7DD3FC] truncate max-w-xs">{product.name}</span>
+            <span className="text-[#F59E0B] truncate max-w-xs">{product.name}</span>
           </div>
 
           <ProductDetailView product={product} relatedProducts={related} />

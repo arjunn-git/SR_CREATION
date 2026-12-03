@@ -92,14 +92,14 @@ export function OneStoreLogo({
       // Elegant SVG loading arc with restrained motion
       return (
         <div
-          className={`relative ${sizeStyles.box} bg-[#080B10] border border-[#7DD3FC]/40 flex items-center justify-center shadow-inner overflow-hidden`}
+          className={`relative ${sizeStyles.box} bg-[#14060A] border border-[#F59E0B]/40 flex items-center justify-center shadow-inner overflow-hidden`}
         >
           {/* Subtle glowing backdrop */}
-          <div className="absolute inset-0 bg-[#7DD3FC]/10 blur-sm rounded-full pointer-events-none" />
+          <div className="absolute inset-0 bg-[#F59E0B]/10 blur-sm rounded-full pointer-events-none" />
 
           {/* Restrained rotating arc spinner */}
           <svg
-            className="w-3/5 h-3/5 text-[#7DD3FC] motion-safe:animate-[spin_2.5s_linear_infinite] motion-reduce:animate-none"
+            className="w-3/5 h-3/5 text-[#F59E0B] motion-safe:animate-[spin_2.5s_linear_infinite] motion-reduce:animate-none"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -128,7 +128,7 @@ export function OneStoreLogo({
       if (state === "security") {
         return (
           <div
-            className={`${sizeStyles.box} bg-[#102A43] border border-[#7DD3FC]/50 text-[#7DD3FC] flex items-center justify-center shadow-md`}
+            className={`${sizeStyles.box} bg-[#2B0B16] border border-[#F59E0B]/50 text-[#F59E0B] flex items-center justify-center shadow-md`}
           >
             <ShieldCheck className={`${sizeStyles.icon} stroke-[2.2]`} />
           </div>
@@ -157,7 +157,7 @@ export function OneStoreLogo({
     // Default & Primary: Official S R Creation / Shri Radha Creation brand mark
     return (
       <div
-        className={`${sizeStyles.box} bg-[#102A43] border border-[#243447] text-[#7DD3FC] flex items-center justify-center shadow-md group-hover:border-[#7DD3FC]/70 transition-colors`}
+        className={`${sizeStyles.box} bg-[#2B0B16] border border-[#4A1828] text-[#F59E0B] flex items-center justify-center shadow-md group-hover:border-[#F59E0B]/70 transition-colors`}
       >
         <ShoppingBag className={`${sizeStyles.icon} stroke-[2.2]`} />
       </div>
@@ -174,7 +174,7 @@ export function OneStoreLogo({
       return (
         <div className="flex flex-col text-left leading-none">
           <span className={`${sizeStyles.textOne} text-[#FFFFFF]`}>SHRI RADHA</span>
-          <span className={`${sizeStyles.textStore} text-[#7DD3FC] mt-0.5`}>CREATION</span>
+          <span className={`${sizeStyles.textStore} text-[#F59E0B] mt-0.5`}>CREATION</span>
         </div>
       );
     }
@@ -183,10 +183,10 @@ export function OneStoreLogo({
     return (
       <div className="flex items-center gap-1.5 leading-none">
         <span className={`${sizeStyles.singleLine} text-[#FFFFFF]`}>
-          SHRI RADHA <span className="text-[#7DD3FC]">CREATION</span>
+          SHRI RADHA <span className="text-[#F59E0B]">CREATION</span>
         </span>
         {badge && (
-          <span className="px-2 py-0.5 rounded-full bg-[#7DD3FC]/15 text-[#7DD3FC] border border-[#7DD3FC]/30 text-[10px] font-extrabold uppercase tracking-wider ml-1">
+          <span className="px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 text-[10px] font-extrabold uppercase tracking-wider ml-1">
             {badge}
           </span>
         )}
@@ -207,7 +207,7 @@ export function OneStoreLogo({
   if (asCard) {
     return (
       <div
-        className={`inline-flex items-center ${sizeStyles.gap} px-4 py-2.5 rounded-2xl bg-[#080B10]/90 border border-[#243447] backdrop-blur-md shadow-xl ${className}`}
+        className={`inline-flex items-center ${sizeStyles.gap} px-4 py-2.5 rounded-2xl bg-[#14060A]/90 border border-[#4A1828] backdrop-blur-md shadow-xl ${className}`}
       >
         {renderIcon()}
         {renderText()}

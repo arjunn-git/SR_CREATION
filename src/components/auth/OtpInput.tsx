@@ -121,8 +121,8 @@ export function OtpInput({
             hasError
               ? "bg-red-950/40 border-2 border-red-500 text-red-200"
               : digit
-              ? "bg-[#102A43] border-2 border-[#7DD3FC] text-[#FFFFFF] shadow-sm shadow-[#7DD3FC]/10"
-              : "bg-[#102A43]/50 border border-[#243447] text-[#FFFFFF] focus:border-[#7DD3FC] focus:bg-[#102A43]"
+              ? "bg-[#2B0B16] border-2 border-[#F59E0B] text-[#FFFFFF] shadow-sm shadow-[#F59E0B]/10"
+              : "bg-[#2B0B16]/50 border border-[#4A1828] text-[#FFFFFF] focus:border-[#F59E0B] focus:bg-[#2B0B16]"
           } disabled:opacity-40 disabled:cursor-not-allowed`}
         />
       ))}

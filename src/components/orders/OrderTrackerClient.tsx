@@ -172,17 +172,17 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
   return (
     <div className="space-y-10">
       {/* Live Order Tracking Lookup Box */}
-      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-b from-[#102A43]/60 to-[#080B10] border border-[#7DD3FC]/40 shadow-2xl shadow-[#7DD3FC]/5">
+      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-b from-[#2B0B16]/60 to-[#14060A] border border-[#F59E0B]/40 shadow-2xl shadow-[#F59E0B]/5">
         <div className="max-w-xl mx-auto text-center space-y-3 mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102A43] border border-[#7DD3FC]/40 text-xs font-semibold text-[#7DD3FC]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2B0B16] border border-[#F59E0B]/40 text-xs font-semibold text-[#F59E0B]">
             <Truck className="h-3.5 w-3.5" />
             <span>Real-Time Express Tracking</span>
           </div>
           <h2 className="text-xl md:text-2xl font-extrabold text-[#FFFFFF] tracking-tight">
             Track Any Dispatch Across India &amp; UK
           </h2>
-          <p className="text-xs text-[#9CAFC3] leading-relaxed">
-            Enter your unique Shri Radha Creation Order Reference (e.g. <span className="font-mono text-[#7DD3FC]">OS-2026-IN-XXXX</span> or <span className="font-mono text-[#7DD3FC]">OS-2026-GB-XXXX</span>) for instant milestone status.
+          <p className="text-xs text-[#D6B8C0] leading-relaxed">
+            Enter your unique Shri Radha Creation Order Reference (e.g. <span className="font-mono text-[#F59E0B]">OS-2026-IN-XXXX</span> or <span className="font-mono text-[#F59E0B]">OS-2026-GB-XXXX</span>) for instant milestone status.
           </p>
         </div>
 
@@ -193,14 +193,14 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="e.g. OS-2026-IN-1001"
-              className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#080B10] border border-[#243447] text-xs font-mono uppercase text-[#FFFFFF] placeholder-[#9CAFC3] focus:outline-none focus:border-[#7DD3FC] shadow-inner"
+              className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-mono uppercase text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B] shadow-inner"
             />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9CAFC3]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
           </div>
           <button
             type="submit"
             disabled={searching || !searchQuery.trim()}
-            className="h-12 px-6 rounded-xl bg-[#7DD3FC] text-[#080B10] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0 shadow-lg shadow-[#7DD3FC]/10"
+            className="h-12 px-6 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0 shadow-lg shadow-[#F59E0B]/10"
           >
             {searching ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -222,22 +222,22 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
 
         {/* Live Tracking Result Modal / Card */}
         {searchedOrder && (
-          <div className="max-w-3xl mx-auto mt-8 p-6 rounded-2xl bg-[#0c141e] border border-[#7DD3FC]/50 shadow-2xl space-y-6 animate-in fade-in duration-200">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#243447] pb-4">
+          <div className="max-w-3xl mx-auto mt-8 p-6 rounded-2xl bg-[#0c141e] border border-[#F59E0B]/50 shadow-2xl space-y-6 animate-in fade-in duration-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828] pb-4">
               <div>
-                <span className="text-[10px] font-mono text-[#7DD3FC] uppercase tracking-widest block font-bold">
+                <span className="text-[10px] font-mono text-[#F59E0B] uppercase tracking-widest block font-bold">
                   Matched Order Result
                 </span>
                 <h3 className="text-lg font-black text-[#FFFFFF] font-mono mt-0.5">
                   {searchedOrder.order_number || searchedOrder.orderNumber}
                 </h3>
-                <span className="text-xs text-[#9CAFC3]">
+                <span className="text-xs text-[#D6B8C0]">
                   Placed on {new Date(searchedOrder.created_at).toLocaleDateString("en-GB", { dateStyle: "long" })}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40">
+                <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40">
                   {searchedOrder.status}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-950/80 text-emerald-300 border border-emerald-800">
@@ -248,7 +248,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
 
             {/* 5-Step Timeline Visualizer */}
             <div className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#9CAFC3]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#D6B8C0]">
                 Fulfillment Milestones
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -257,38 +257,38 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                     key={idx}
                     className={`p-3 rounded-xl border text-center space-y-1.5 transition-all ${
                       step.done
-                        ? "bg-[#102A43] border-[#7DD3FC]/60 text-[#FFFFFF]"
-                        : "bg-[#080B10] border-[#243447] text-[#9CAFC3]/60 opacity-60"
+                        ? "bg-[#2B0B16] border-[#F59E0B]/60 text-[#FFFFFF]"
+                        : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0]/60 opacity-60"
                     }`}
                   >
                     <div className="flex justify-center">
                       <div
                         className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                          step.done ? "bg-[#7DD3FC] text-[#080B10]" : "bg-[#243447] text-[#9CAFC3]"
+                          step.done ? "bg-[#F59E0B] text-[#14060A]" : "bg-[#4A1828] text-[#D6B8C0]"
                         }`}
                       >
                         {step.done ? "✓" : idx + 1}
                       </div>
                     </div>
                     <div className="text-[11px] font-bold leading-tight">{step.label}</div>
-                    <div className="text-[10px] font-mono text-[#7DD3FC]">{step.time}</div>
+                    <div className="text-[10px] font-mono text-[#F59E0B]">{step.time}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Logistics & Courier Details */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#080B10] border border-[#243447] text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs">
               <div className="space-y-1">
                 <div className="font-semibold text-[#FFFFFF] flex items-center gap-1.5">
-                  <Truck className="h-4 w-4 text-[#7DD3FC]" />
+                  <Truck className="h-4 w-4 text-[#F59E0B]" />
                   <span>Logistics Courier</span>
                 </div>
-                <div className="text-[#9CAFC3]">
+                <div className="text-[#D6B8C0]">
                   {searchedOrder.carrier || (searchedOrder.currency === "INR" ? "Blue Dart Air Express" : "Royal Mail Tracked 24")}
                 </div>
                 {searchedOrder.tracking_number && (
-                  <div className="text-[11px] font-mono text-[#7DD3FC]">
+                  <div className="text-[11px] font-mono text-[#F59E0B]">
                     AWB: {searchedOrder.tracking_number}
                   </div>
                 )}
@@ -296,7 +296,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
 
               <div className="space-y-1">
                 <div className="font-semibold text-[#FFFFFF]">Shipping Address</div>
-                <div className="text-[#9CAFC3]">
+                <div className="text-[#D6B8C0]">
                   {searchedOrder.shipping_address?.recipientName && (
                     <span className="font-semibold block text-[#FFFFFF]">
                       {searchedOrder.shipping_address.recipientName}
@@ -318,25 +318,25 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
 
       {/* Orders History List */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#243447] pb-4">
+        <div className="flex items-center justify-between border-b border-[#4A1828] pb-4">
           <h2 className="text-lg font-bold text-[#FFFFFF]">
             Your Recent Orders ({allOrdersList.length})
           </h2>
-          <span className="text-xs text-[#9CAFC3]">
+          <span className="text-xs text-[#D6B8C0]">
             Dual-Market Logistics (India &amp; UK)
           </span>
         </div>
 
         {allOrdersList.length === 0 ? (
-          <div className="py-16 text-center border border-dashed border-[#243447] rounded-2xl bg-[#102A43]/20 space-y-4">
-            <Package className="h-12 w-12 text-[#9CAFC3] mx-auto opacity-40" />
+          <div className="py-16 text-center border border-dashed border-[#4A1828] rounded-2xl bg-[#2B0B16]/20 space-y-4">
+            <Package className="h-12 w-12 text-[#D6B8C0] mx-auto opacity-40" />
             <h3 className="text-base font-bold text-[#FFFFFF]">No Recorded Orders</h3>
-            <p className="text-xs text-[#9CAFC3] max-w-sm mx-auto">
+            <p className="text-xs text-[#D6B8C0] max-w-sm mx-auto">
               You haven&apos;t placed any orders in this session yet. Complete checkout to track your items here.
             </p>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7DD3FC] text-[#080B10] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
             >
               Browse Catalogue <ArrowRight className="h-4 w-4" />
             </Link>
@@ -361,26 +361,26 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
               return (
                 <div
                   key={order.id || orderNum}
-                  className="p-6 rounded-2xl bg-[#102A43]/40 border border-[#243447] hover:border-[#7DD3FC]/50 transition-all space-y-4 shadow-xl"
+                  className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] hover:border-[#F59E0B]/50 transition-all space-y-4 shadow-xl"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#243447]/60 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828]/60 pb-4">
                     <div>
                       <div className="flex items-center gap-3">
-                        <span className="font-mono font-black text-sm text-[#7DD3FC]">
+                        <span className="font-mono font-black text-sm text-[#F59E0B]">
                           {orderNum}
                         </span>
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#080B10] text-[#9CAFC3] border border-[#243447]">
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#14060A] text-[#D6B8C0] border border-[#4A1828]">
                           {order.payment_provider || (isINR ? "Razorpay" : "Stripe")}
                         </span>
                       </div>
-                      <span className="text-xs text-[#9CAFC3] mt-1 block">
+                      <span className="text-xs text-[#D6B8C0] mt-1 block">
                         Ordered on {new Date(order.created_at).toLocaleDateString("en-GB", { dateStyle: "medium" })}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <div className="text-[10px] text-[#9CAFC3] uppercase tracking-wider">Total</div>
+                        <div className="text-[10px] text-[#D6B8C0] uppercase tracking-wider">Total</div>
                         <div className="font-mono font-bold text-sm text-[#FFFFFF]">{formattedPrice}</div>
                       </div>
                       <button
@@ -390,7 +390,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                           setSearchedOrder(order);
                           window.scrollTo({ top: 100, behavior: "smooth" });
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40 text-xs font-semibold hover:bg-[#7DD3FC] hover:text-[#080B10] transition-all"
+                        className="px-3 py-1.5 rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40 text-xs font-semibold hover:bg-[#F59E0B] hover:text-[#14060A] transition-all"
                       >
                         Track Status
                       </button>
@@ -401,14 +401,14 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                   {order.items && order.items.length > 0 && (
                     <div className="space-y-2 pt-1">
                       {order.items.map((it, idx) => (
-                        <div key={idx} className="flex items-center justify-between text-xs text-[#9CAFC3]">
+                        <div key={idx} className="flex items-center justify-between text-xs text-[#D6B8C0]">
                           <div className="flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#7DD3FC]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                             <span className="text-[#FFFFFF] font-medium">
                               {it.product_name || it.name || "Engineered Product"}
                             </span>
                             {(it.variant_name || it.variant) && (
-                              <span className="text-[#7DD3FC] text-[11px]">
+                              <span className="text-[#F59E0B] text-[11px]">
                                 ({it.variant_name || it.variant})
                               </span>
                             )}

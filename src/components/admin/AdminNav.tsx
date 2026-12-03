@@ -31,7 +31,7 @@ export function AdminNav() {
   };
 
   return (
-    <div className="border-b border-[#243447] bg-[#0c131c]">
+    <div className="border-b border-[#4A1828] bg-[#0c131c]">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Navigation tabs */}
         <nav className="flex items-center gap-1 overflow-x-auto text-xs font-semibold">
@@ -45,11 +45,11 @@ export function AdminNav() {
                 href={item.href}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${
                   isActive
-                    ? "bg-[#7DD3FC]/10 text-[#7DD3FC] border border-[#7DD3FC]/30 shadow-sm font-semibold"
-                    : "text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43]/50 border border-transparent hover:border-[#243447]/60 font-medium"
+                    ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
+                    : "text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]/50 border border-transparent hover:border-[#4A1828]/60 font-medium"
                 }`}
               >
-                <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? "text-[#7DD3FC]" : "text-[#9CAFC3]"}`} />
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? "text-[#F59E0B]" : "text-[#D6B8C0]"}`} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -60,9 +60,9 @@ export function AdminNav() {
         <div className="flex items-center gap-2.5 text-xs">
           <Link
             href="/"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#080B10] border border-[#243447] hover:border-[#7DD3FC] text-[#FFFFFF] font-medium transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14060A] border border-[#4A1828] hover:border-[#F59E0B] text-[#FFFFFF] font-medium transition-all"
           >
-            <Store className="h-3.5 w-3.5 text-[#7DD3FC]" />
+            <Store className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span>Storefront</span>
           </Link>
           <button

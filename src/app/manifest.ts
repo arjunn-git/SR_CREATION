@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Curated studio acoustics, engineered minimalist carry, and precision chronographs for India (INR) and the UK (GBP).",
     start_url: "/",
     display: "standalone",
-    background_color: "#080B10",
-    theme_color: "#080B10",
+    background_color: "#14060A",
+    theme_color: "#14060A",
     icons: [
       {
         src: "/icon.svg",

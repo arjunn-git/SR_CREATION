@@ -190,11 +190,11 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#243447] bg-[#080B10]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#4A1828] bg-[#14060A]/95 backdrop-blur-md">
       {/* Top utility bar */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-1.5 text-xs text-[#9CAFC3] border-b border-[#243447]/60 md:px-8">
+      <div className="flex items-center justify-between px-3 sm:px-4 py-1.5 text-xs text-[#D6B8C0] border-b border-[#4A1828]/60 md:px-8">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#7DD3FC] animate-pulse"></span>
+          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#F59E0B] animate-pulse"></span>
           <span className="text-xs sm:text-xs font-medium truncate">
             <span className="hidden sm:inline">Dual Market Operations: </span>
             <span className="hidden xs:inline">India (₹) &amp; United Kingdom (£)</span>
@@ -215,7 +215,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#102A43] text-[#7DD3FC] border border-[#243447] hover:border-[#7DD3FC] transition-all focus:outline-none focus:ring-2 focus:ring-[#7DD3FC]"
+            className="md:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] hover:border-[#F59E0B] transition-all focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
           >
             {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
           </button>
@@ -227,12 +227,12 @@ export function Header() {
         </div>
 
         {/* Desktop Navigation links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#9CAFC3]">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#D6B8C0]">
           <Link
             href="/products"
             prefetch={true}
             className={`hover:text-[#FFFFFF] transition-colors ${
-              pathname === "/products" ? "text-[#7DD3FC] font-semibold" : ""
+              pathname === "/products" ? "text-[#F59E0B] font-semibold" : ""
             }`}
           >
             All Products
@@ -241,7 +241,7 @@ export function Header() {
             href="/categories"
             prefetch={true}
             className={`hover:text-[#FFFFFF] transition-colors ${
-              pathname === "/categories" ? "text-[#7DD3FC] font-semibold" : ""
+              pathname === "/categories" ? "text-[#F59E0B] font-semibold" : ""
             }`}
           >
             Categories
@@ -250,7 +250,7 @@ export function Header() {
             href="/offers"
             prefetch={true}
             className={`hover:text-[#FFFFFF] transition-colors ${
-              pathname === "/offers" ? "text-[#7DD3FC] font-semibold" : ""
+              pathname === "/offers" ? "text-[#F59E0B] font-semibold" : ""
             }`}
           >
             Offers
@@ -259,7 +259,7 @@ export function Header() {
             href="/about"
             prefetch={true}
             className={`hover:text-[#FFFFFF] transition-colors ${
-              pathname === "/about" ? "text-[#7DD3FC] font-semibold" : ""
+              pathname === "/about" ? "text-[#F59E0B] font-semibold" : ""
             }`}
           >
             About
@@ -268,7 +268,7 @@ export function Header() {
             href="/support"
             prefetch={true}
             className={`hover:text-[#FFFFFF] transition-colors ${
-              pathname === "/support" ? "text-[#7DD3FC] font-semibold" : ""
+              pathname === "/support" ? "text-[#F59E0B] font-semibold" : ""
             }`}
           >
             Support
@@ -281,7 +281,7 @@ export function Header() {
             href="/search"
             prefetch={true}
             aria-label="Search"
-            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43] border border-transparent hover:border-[#243447] transition-all"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16] border border-transparent hover:border-[#4A1828] transition-all"
           >
             <Search className="h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
@@ -292,7 +292,7 @@ export function Header() {
             prefetch={true}
             aria-label="Wishlist"
             title="Saved Essentials"
-            className="hidden xs:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43] border border-transparent hover:border-[#243447] transition-all"
+            className="hidden xs:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16] border border-transparent hover:border-[#4A1828] transition-all"
           >
             <Heart className={`h-4 w-4 sm:h-5 sm:w-5 ${wishlistCount > 0 ? "text-red-400" : ""}`} />
             {wishlistCount > 0 && (
@@ -311,15 +311,15 @@ export function Header() {
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="menu"
                 aria-label="User account menu"
-                className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-[#102A43]/50 border border-transparent hover:border-[#243447]/80 text-[#FFFFFF] hover:text-[#7DD3FC] text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-[#7DD3FC]/50"
+                className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-[#2B0B16]/50 border border-transparent hover:border-[#4A1828]/80 text-[#FFFFFF] hover:text-[#F59E0B] text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-[#F59E0B]/50"
               >
-                <User className="h-4 w-4 text-[#7DD3FC] sm:hidden" />
-                <span className="hidden sm:inline max-w-[130px] sm:max-w-[160px] truncate text-sm font-medium text-[#FFFFFF] group-hover:text-[#7DD3FC] transition-colors">
+                <User className="h-4 w-4 text-[#F59E0B] sm:hidden" />
+                <span className="hidden sm:inline max-w-[130px] sm:max-w-[160px] truncate text-sm font-medium text-[#FFFFFF] group-hover:text-[#F59E0B] transition-colors">
                   {isAdmin ? "Store Admin" : (userName || "My Account")}
                 </span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#9CAFC3] group-hover:text-[#7DD3FC] transition-transform duration-200 shrink-0 ${
-                    profileMenuOpen ? "rotate-180 text-[#7DD3FC]" : ""
+                  className={`h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D6B8C0] group-hover:text-[#F59E0B] transition-transform duration-200 shrink-0 ${
+                    profileMenuOpen ? "rotate-180 text-[#F59E0B]" : ""
                   }`}
                 />
               </button>
@@ -330,17 +330,17 @@ export function Header() {
                   role="menu"
                   aria-orientation="vertical"
                   aria-labelledby="user-menu-button"
-                  className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl bg-[#080B10]/98 backdrop-blur-2xl border border-[#243447] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 focus:outline-none"
+                  className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl bg-[#14060A]/98 backdrop-blur-2xl border border-[#4A1828] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 focus:outline-none"
                 >
                   {/* Account Header */}
-                  <div className="px-3 py-2.5 mb-1.5 rounded-xl bg-[#102A43]/30 border border-[#243447]/60">
+                  <div className="px-3 py-2.5 mb-1.5 rounded-xl bg-[#2B0B16]/30 border border-[#4A1828]/60">
                     <p className="text-sm font-semibold text-[#FFFFFF] truncate">
                       {isAdmin ? "Store Admin" : (userName || "My Account")}
                     </p>
                     <Link
                       href="/account"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="text-xs text-[#7DD3FC] hover:text-[#FFFFFF] transition-colors inline-block mt-0.5"
+                      className="text-xs text-[#F59E0B] hover:text-[#FFFFFF] transition-colors inline-block mt-0.5"
                     >
                       {isAdmin ? "Store Administrator Account" : "View your profile"}
                     </Link>
@@ -352,9 +352,9 @@ export function Header() {
                       href="/account"
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/60 transition-colors focus:outline-none focus:bg-[#102A43]/60 focus:text-[#7DD3FC]"
+                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/60 transition-colors focus:outline-none focus:bg-[#2B0B16]/60 focus:text-[#F59E0B]"
                     >
-                      <User className="h-4 w-4 text-[#9CAFC3] group-hover:text-[#7DD3FC] transition-colors shrink-0" />
+                      <User className="h-4 w-4 text-[#D6B8C0] group-hover:text-[#F59E0B] transition-colors shrink-0" />
                       <span>My Profile</span>
                     </Link>
 
@@ -362,9 +362,9 @@ export function Header() {
                       href="/orders"
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/60 transition-colors focus:outline-none focus:bg-[#102A43]/60 focus:text-[#7DD3FC]"
+                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/60 transition-colors focus:outline-none focus:bg-[#2B0B16]/60 focus:text-[#F59E0B]"
                     >
-                      <Package className="h-4 w-4 text-[#9CAFC3] group-hover:text-[#7DD3FC] transition-colors shrink-0" />
+                      <Package className="h-4 w-4 text-[#D6B8C0] group-hover:text-[#F59E0B] transition-colors shrink-0" />
                       <span>My Orders</span>
                     </Link>
 
@@ -372,9 +372,9 @@ export function Header() {
                       href="/account/addresses"
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/60 transition-colors focus:outline-none focus:bg-[#102A43]/60 focus:text-[#7DD3FC]"
+                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/60 transition-colors focus:outline-none focus:bg-[#2B0B16]/60 focus:text-[#F59E0B]"
                     >
-                      <MapPin className="h-4 w-4 text-[#9CAFC3] group-hover:text-[#7DD3FC] transition-colors shrink-0" />
+                      <MapPin className="h-4 w-4 text-[#D6B8C0] group-hover:text-[#F59E0B] transition-colors shrink-0" />
                       <span>Saved Addresses</span>
                     </Link>
 
@@ -382,9 +382,9 @@ export function Header() {
                       href="/account?tab=settings"
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/60 transition-colors focus:outline-none focus:bg-[#102A43]/60 focus:text-[#7DD3FC]"
+                      className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/60 transition-colors focus:outline-none focus:bg-[#2B0B16]/60 focus:text-[#F59E0B]"
                     >
-                      <Settings className="h-4 w-4 text-[#9CAFC3] group-hover:text-[#7DD3FC] transition-colors shrink-0" />
+                      <Settings className="h-4 w-4 text-[#D6B8C0] group-hover:text-[#F59E0B] transition-colors shrink-0" />
                       <span>Settings</span>
                     </Link>
 
@@ -402,7 +402,7 @@ export function Header() {
                   </div>
 
                   {/* Subtle Divider */}
-                  <div className="my-1.5 border-t border-[#243447]/60" />
+                  <div className="my-1.5 border-t border-[#4A1828]/60" />
 
                   {/* Sign Out Action */}
                   <button
@@ -424,9 +424,9 @@ export function Header() {
             <Link
               href="/login"
               aria-label="Sign In"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-[#0c131c] hover:bg-[#102A43] text-[#FFFFFF] border border-[#243447] hover:border-[#7DD3FC] hover:text-[#7DD3FC] text-xs font-semibold transition-all shrink-0"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-[#0c131c] hover:bg-[#2B0B16] text-[#FFFFFF] border border-[#4A1828] hover:border-[#F59E0B] hover:text-[#F59E0B] text-xs font-semibold transition-all shrink-0"
             >
-              <User className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#7DD3FC]" />
+              <User className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#F59E0B]" />
               <span className="hidden xs:inline sm:inline">Sign In</span>
             </Link>
           )}
@@ -436,11 +436,11 @@ export function Header() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Shopping Cart"
-            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#102A43] text-[#7DD3FC] border border-[#243447] hover:border-[#7DD3FC] transition-all shrink-0"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] hover:border-[#F59E0B] transition-all shrink-0"
           >
             <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
             {itemCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#7DD3FC] text-[10px] font-bold text-[#080B10]">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F59E0B] text-[10px] font-bold text-[#14060A]">
                 {itemCount}
               </span>
             )}
@@ -450,23 +450,23 @@ export function Header() {
 
       {/* Mobile Navigation Drawer / Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#080B10] border-t border-[#243447] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#14060A] border-t border-[#4A1828] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex-1 overflow-y-auto p-4 space-y-6">
             {/* Quick Search Bar */}
             <div>
               <Link
                 href="/search"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-[#102A43]/50 border border-[#243447] text-xs text-[#9CAFC3] hover:border-[#7DD3FC] hover:text-[#FFFFFF] transition-all"
+                className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-[#2B0B16]/50 border border-[#4A1828] text-xs text-[#D6B8C0] hover:border-[#F59E0B] hover:text-[#FFFFFF] transition-all"
               >
-                <Search className="h-4 w-4 text-[#7DD3FC]" />
+                <Search className="h-4 w-4 text-[#F59E0B]" />
                 <span>Search flagship products, audio, carry...</span>
               </Link>
             </div>
 
             {/* Navigation Links */}
             <div className="space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CAFC3] px-3 mb-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#D6B8C0] px-3 mb-2">
                 Navigation
               </div>
 
@@ -475,15 +475,15 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/products"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Package className="h-4 w-4 text-[#7DD3FC]" />
+                  <Package className="h-4 w-4 text-[#F59E0B]" />
                   <span>All Products</span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9CAFC3]" />
+                <ChevronRight className="h-4 w-4 text-[#D6B8C0]" />
               </Link>
 
               <Link
@@ -491,15 +491,15 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/categories"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Compass className="h-4 w-4 text-[#7DD3FC]" />
+                  <Compass className="h-4 w-4 text-[#F59E0B]" />
                   <span>Categories</span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9CAFC3]" />
+                <ChevronRight className="h-4 w-4 text-[#D6B8C0]" />
               </Link>
 
               <Link
@@ -507,15 +507,15 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/offers"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Tag className="h-4 w-4 text-[#7DD3FC]" />
+                  <Tag className="h-4 w-4 text-[#F59E0B]" />
                   <span>Offers &amp; Perks</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/30 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/30 text-[10px] font-bold">
                   10% OFF
                 </span>
               </Link>
@@ -525,8 +525,8 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/wishlist"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -538,7 +538,7 @@ export function Header() {
                     {wishlistCount}
                   </span>
                 ) : (
-                  <ChevronRight className="h-4 w-4 text-[#9CAFC3]" />
+                  <ChevronRight className="h-4 w-4 text-[#D6B8C0]" />
                 )}
               </Link>
 
@@ -547,15 +547,15 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/about"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Info className="h-4 w-4 text-[#7DD3FC]" />
+                  <Info className="h-4 w-4 text-[#F59E0B]" />
                   <span>About Shri Radha Creation</span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9CAFC3]" />
+                <ChevronRight className="h-4 w-4 text-[#D6B8C0]" />
               </Link>
 
               <Link
@@ -563,26 +563,26 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all ${
                   pathname === "/support"
-                    ? "bg-[#102A43] text-[#7DD3FC] border border-[#7DD3FC]/40"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/40"
+                    ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/40"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <HelpCircle className="h-4 w-4 text-[#7DD3FC]" />
+                  <HelpCircle className="h-4 w-4 text-[#F59E0B]" />
                   <span>Customer Support &amp; FAQ</span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9CAFC3]" />
+                <ChevronRight className="h-4 w-4 text-[#D6B8C0]" />
               </Link>
             </div>
 
             {/* Account & Profile Section */}
-            <div className="space-y-2 pt-2 border-t border-[#243447]/60">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CAFC3] px-3">
+            <div className="space-y-2 pt-2 border-t border-[#4A1828]/60">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#D6B8C0] px-3">
                 Account &amp; Security
               </div>
 
               {isLoggedIn ? (
-                <div className="p-3.5 rounded-xl bg-[#102A43]/30 border border-[#243447] space-y-3">
+                <div className="p-3.5 rounded-xl bg-[#2B0B16]/30 border border-[#4A1828] space-y-3">
                   <div>
                     <div className="text-sm font-semibold text-[#FFFFFF]">
                       {isAdmin ? "Store Admin" : (userName || "My Account")}
@@ -590,43 +590,43 @@ export function Header() {
                     <Link
                       href="/account"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-xs text-[#7DD3FC] hover:text-[#FFFFFF] transition-colors inline-block mt-0.5"
+                      className="text-xs text-[#F59E0B] hover:text-[#FFFFFF] transition-colors inline-block mt-0.5"
                     >
                       {isAdmin ? "Store Administrator Account" : "View your profile"}
                     </Link>
                   </div>
 
-                  <div className="space-y-1 pt-1.5 border-t border-[#243447]/60">
+                  <div className="space-y-1 pt-1.5 border-t border-[#4A1828]/60">
                     <Link
                       href="/account"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/50 transition-colors"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/50 transition-colors"
                     >
-                      <User className="h-3.5 w-3.5 text-[#7DD3FC] shrink-0" />
+                      <User className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
                       <span>My Profile</span>
                     </Link>
                     <Link
                       href="/orders"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/50 transition-colors"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/50 transition-colors"
                     >
-                      <Package className="h-3.5 w-3.5 text-[#7DD3FC] shrink-0" />
+                      <Package className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
                       <span>My Orders</span>
                     </Link>
                     <Link
                       href="/account/addresses"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/50 transition-colors"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/50 transition-colors"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-[#7DD3FC] shrink-0" />
+                      <MapPin className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
                       <span>Saved Addresses</span>
                     </Link>
                     <Link
                       href="/account?tab=settings"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#7DD3FC] hover:bg-[#102A43]/50 transition-colors"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#FFFFFF] hover:text-[#F59E0B] hover:bg-[#2B0B16]/50 transition-colors"
                     >
-                      <Settings className="h-3.5 w-3.5 text-[#7DD3FC] shrink-0" />
+                      <Settings className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
                       <span>Settings</span>
                     </Link>
                     {isAdmin && (
@@ -641,7 +641,7 @@ export function Header() {
                     )}
                   </div>
 
-                  <div className="pt-1.5 border-t border-[#243447]/60">
+                  <div className="pt-1.5 border-t border-[#4A1828]/60">
                     <button
                       type="button"
                       onClick={() => {
@@ -656,14 +656,14 @@ export function Header() {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-[#102A43]/40 border border-[#243447] text-center space-y-3">
-                  <p className="text-xs text-[#9CAFC3]">
+                <div className="p-4 rounded-xl bg-[#2B0B16]/40 border border-[#4A1828] text-center space-y-3">
+                  <p className="text-xs text-[#D6B8C0]">
                     Sign in to track orders, manage addresses, and access member perks.
                   </p>
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#7DD3FC] text-[#080B10] font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#FFFFFF] transition-all"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#FFFFFF] transition-all"
                   >
                     <User className="h-4 w-4" />
                     <span>Sign In to Shri Radha Creation</span>
@@ -673,7 +673,7 @@ export function Header() {
             </div>
 
             {/* Market & Region Info for Mobile */}
-            <div className="pt-2 border-t border-[#243447]/60 text-xs text-[#9CAFC3] flex items-center justify-between px-2">
+            <div className="pt-2 border-t border-[#4A1828]/60 text-xs text-[#D6B8C0] flex items-center justify-between px-2">
               <span>Active Market:</span>
               <span className="font-semibold text-[#FFFFFF] flex items-center gap-1.5">
                 <span>{market === "IN" ? "🇮🇳 India (INR ₹)" : "🇬🇧 United Kingdom (GBP £)"}</span>

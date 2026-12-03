@@ -87,16 +87,16 @@ export default function AdminPortalCustomersPage() {
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#243447] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828] pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#7DD3FC] font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs text-[#F59E0B] font-semibold uppercase tracking-wider mb-1">
             <Users className="h-4 w-4" />
             <span>Registered Customer Intelligence</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
             Customer Profiles &amp; Addresses
           </h1>
-          <p className="text-xs text-[#9CAFC3] mt-1">
+          <p className="text-xs text-[#D6B8C0] mt-1">
             View full verified profile details, complete shipping addresses, profile completion status, and lifetime purchase metrics.
           </p>
         </div>
@@ -105,7 +105,7 @@ export default function AdminPortalCustomersPage() {
           type="button"
           onClick={fetchCustomers}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#7DD3FC] hover:text-[#080B10] text-[#7DD3FC] border border-[#243447] text-xs font-bold transition-all shadow-md self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2B0B16] hover:bg-[#F59E0B] hover:text-[#14060A] text-[#F59E0B] border border-[#4A1828] text-xs font-bold transition-all shadow-md self-start sm:self-auto"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           <span>Fetch All Details</span>
@@ -113,17 +113,17 @@ export default function AdminPortalCustomersPage() {
       </div>
 
       {/* Filters and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#243447]/80 shadow-lg">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#4A1828]/80 shadow-lg">
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="flex items-center gap-1 bg-[#080B10] p-1 rounded-xl border border-[#243447] text-xs">
+          <div className="flex items-center gap-1 bg-[#14060A] p-1 rounded-xl border border-[#4A1828] text-xs">
             {(["ALL", "COMPLETE", "INCOMPLETE"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   filter === tab
-                    ? "bg-[#7DD3FC]/10 text-[#7DD3FC] border border-[#7DD3FC]/30 shadow-sm font-semibold"
-                    : "text-[#9CAFC3] hover:text-[#FFFFFF]"
+                    ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
+                    : "text-[#D6B8C0] hover:text-[#FFFFFF]"
                 }`}
               >
                 {tab === "ALL" && `All Users (${customers.length})`}
@@ -135,22 +135,22 @@ export default function AdminPortalCustomersPage() {
         </div>
 
         <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#9CAFC3]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#D6B8C0]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, phone, city, PIN..."
-            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#080B10] border border-[#243447] text-xs text-[#FFFFFF] placeholder:text-[#9CAFC3]/60 focus:outline-none focus:border-[#7DD3FC]/60 focus:ring-1 focus:ring-[#7DD3FC]/30"
+            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder:text-[#D6B8C0]/60 focus:outline-none focus:border-[#F59E0B]/60 focus:ring-1 focus:ring-[#F59E0B]/30"
           />
         </div>
       </div>
 
       {/* Customer Directory Table */}
-      <div className="rounded-2xl border border-[#243447]/80 bg-[#0C131C] overflow-hidden shadow-xl">
+      <div className="rounded-2xl border border-[#4A1828]/80 bg-[#0C131C] overflow-hidden shadow-xl">
         {loading ? (
-          <div className="p-16 text-center text-xs text-[#9CAFC3]">
-            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#7DD3FC]" />
+          <div className="p-16 text-center text-xs text-[#D6B8C0]">
+            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#F59E0B]" />
             Fetching verified customer accounts and saved addresses...
           </div>
         ) : error ? (
@@ -159,13 +159,13 @@ export default function AdminPortalCustomersPage() {
             {error}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-xs text-[#9CAFC3]">
+          <div className="p-16 text-center text-xs text-[#D6B8C0]">
             No customer accounts found matching your search.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#080B10] border-b border-[#243447]/60 text-[#9CAFC3] text-[11px] uppercase tracking-wider font-semibold">
+              <thead className="bg-[#14060A] border-b border-[#4A1828]/60 text-[#D6B8C0] text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Customer</th>
                   <th className="py-3 px-4 font-semibold">Contact Info</th>
@@ -175,28 +175,28 @@ export default function AdminPortalCustomersPage() {
                   <th className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#243447]/40">
+              <tbody className="divide-y divide-[#4A1828]/40">
                 {filtered.map((c) => {
                   const isExpanded = expandedId === c.id;
                   const hasAddress = c.street_address || c.city || c.postal_code;
 
                   return (
                     <Fragment key={c.id}>
-                      <tr className={`hover:bg-[#102A43]/30 transition-colors ${isExpanded ? "bg-[#102A43]/20" : ""}`}>
+                      <tr className={`hover:bg-[#2B0B16]/30 transition-colors ${isExpanded ? "bg-[#2B0B16]/20" : ""}`}>
                         {/* Customer Name & Role */}
                         <td className="py-4 px-4">
                           <div className="font-bold text-[#FFFFFF] text-sm flex items-center gap-2">
                             <span>{c.full_name || "Guest Account"}</span>
                             {c.role === "admin" && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#7DD3FC]/15 text-[#7DD3FC] border border-[#7DD3FC]/30">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
                                 ADMIN
                               </span>
                             )}
                           </div>
-                          <div className="font-mono text-[11px] text-[#9CAFC3] mt-0.5">
+                          <div className="font-mono text-[11px] text-[#D6B8C0] mt-0.5">
                             ID: {c.auth_user_id ? `${c.auth_user_id.slice(0, 10)}...` : c.id}
                           </div>
-                          <div className="text-[10px] text-[#9CAFC3] flex items-center gap-1 mt-0.5">
+                          <div className="text-[10px] text-[#D6B8C0] flex items-center gap-1 mt-0.5">
                             <Clock className="h-3 w-3" />
                             <span>Joined {new Date(c.created_at).toLocaleDateString()}</span>
                           </div>
@@ -205,11 +205,11 @@ export default function AdminPortalCustomersPage() {
                         {/* Contact Info */}
                         <td className="py-4 px-4 space-y-1">
                           <div className="flex items-center gap-1.5 text-[#FFFFFF]">
-                            <Mail className="h-3.5 w-3.5 text-[#7DD3FC]" />
+                            <Mail className="h-3.5 w-3.5 text-[#F59E0B]" />
                             <span className="font-medium">{c.email}</span>
                           </div>
                           {c.phone_number ? (
-                            <div className="flex items-center gap-1.5 text-xs text-[#9CAFC3]">
+                            <div className="flex items-center gap-1.5 text-xs text-[#D6B8C0]">
                               <Phone className="h-3 w-3 text-emerald-400" />
                               <span className="font-mono">{c.phone_number}</span>
                             </div>
@@ -231,7 +231,7 @@ export default function AdminPortalCustomersPage() {
                                 <AlertCircle className="h-3.5 w-3.5 text-amber-400" />
                               )}
                             </div>
-                            <div className="h-1.5 w-28 bg-[#080B10] rounded-full overflow-hidden border border-[#243447]">
+                            <div className="h-1.5 w-28 bg-[#14060A] rounded-full overflow-hidden border border-[#4A1828]">
                               <div
                                 className={`h-full transition-all rounded-full ${
                                   c.is_profile_complete ? "bg-emerald-400" : "bg-amber-400"
@@ -239,7 +239,7 @@ export default function AdminPortalCustomersPage() {
                                 style={{ width: `${Math.min(100, Math.max(10, c.profile_completion_percentage || 0))}%` }}
                               />
                             </div>
-                            <div className="text-[10px] text-[#9CAFC3]">
+                            <div className="text-[10px] text-[#D6B8C0]">
                               {c.is_profile_complete ? "Eligible for checkout" : "Profile incomplete"}
                             </div>
                           </div>
@@ -252,24 +252,24 @@ export default function AdminPortalCustomersPage() {
                               <div className="text-[#FFFFFF] font-medium truncate">
                                 {[c.apartment_unit, c.street_address].filter(Boolean).join(", ")}
                               </div>
-                              <div className="text-[#9CAFC3] text-[11px]">
+                              <div className="text-[#D6B8C0] text-[11px]">
                                 {[c.city, c.state_or_province, c.postal_code].filter(Boolean).join(", ")}
                               </div>
                               {c.delivery_instructions && (
-                                <div className="text-[10px] text-[#7DD3FC] italic truncate">
+                                <div className="text-[10px] text-[#F59E0B] italic truncate">
                                   Note: {c.delivery_instructions}
                                 </div>
                               )}
                             </div>
                           ) : (
-                            <span className="text-[11px] text-[#9CAFC3] italic">No address on file</span>
+                            <span className="text-[11px] text-[#D6B8C0] italic">No address on file</span>
                           )}
                         </td>
 
                         {/* Orders & Lifetime Spend */}
                         <td className="py-4 px-4">
                           <div className="font-bold text-[#FFFFFF] flex items-center gap-1.5">
-                            <ShoppingBag className="h-3.5 w-3.5 text-[#7DD3FC]" />
+                            <ShoppingBag className="h-3.5 w-3.5 text-[#F59E0B]" />
                             <span>{c.orders_count || 0} order(s)</span>
                           </div>
                           {c.total_spent_inr > 0 && (
@@ -283,7 +283,7 @@ export default function AdminPortalCustomersPage() {
                             </div>
                           )}
                           {c.total_spent_inr === 0 && c.total_spent_gbp === 0 && (
-                            <div className="text-[10px] text-[#9CAFC3]">No spend yet</div>
+                            <div className="text-[10px] text-[#D6B8C0]">No spend yet</div>
                           )}
                         </td>
 
@@ -292,7 +292,7 @@ export default function AdminPortalCustomersPage() {
                           <button
                             type="button"
                             onClick={() => setExpandedId(isExpanded ? null : c.id)}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#080B10] hover:bg-[#102A43] border border-[#243447] text-[#7DD3FC] text-xs font-semibold inline-flex items-center gap-1 transition-all"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#14060A] hover:bg-[#2B0B16] border border-[#4A1828] text-[#F59E0B] text-xs font-semibold inline-flex items-center gap-1 transition-all"
                           >
                             <span>{isExpanded ? "Hide" : "Details"}</span>
                             {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -302,33 +302,33 @@ export default function AdminPortalCustomersPage() {
 
                       {/* Expanded Details Row */}
                       {isExpanded && (
-                        <tr className="bg-[#0b131e] border-y border-[#243447]">
+                        <tr className="bg-[#0b131e] border-y border-[#4A1828]">
                           <td colSpan={6} className="p-4 sm:p-5">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                               {/* 1. Profile & Verification Details */}
-                              <div className="rounded-xl border border-[#243447] bg-[#102A43]/20 p-4 space-y-3">
-                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#243447] pb-2">
-                                  <Users className="h-4 w-4 text-[#7DD3FC]" />
+                              <div className="rounded-xl border border-[#4A1828] bg-[#2B0B16]/20 p-4 space-y-3">
+                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#4A1828] pb-2">
+                                  <Users className="h-4 w-4 text-[#F59E0B]" />
                                   <span>Customer Profile</span>
                                 </div>
                                 <div className="space-y-1">
-                                  <div className="text-[11px] text-[#9CAFC3]">Full Legal Name</div>
+                                  <div className="text-[11px] text-[#D6B8C0]">Full Legal Name</div>
                                   <div className="font-semibold text-[#FFFFFF]">{c.full_name || "Guest Account"}</div>
                                 </div>
                                 <div className="space-y-1">
-                                  <div className="text-[11px] text-[#9CAFC3]">Auth Email</div>
+                                  <div className="text-[11px] text-[#D6B8C0]">Auth Email</div>
                                   <div className="flex items-center gap-2">
                                     <span className="font-mono text-[#FFFFFF] truncate">{c.email}</span>
                                     <a
                                       href={`mailto:${c.email}`}
-                                      className="text-[11px] text-[#7DD3FC] hover:underline"
+                                      className="text-[11px] text-[#F59E0B] hover:underline"
                                     >
                                       Contact
                                     </a>
                                   </div>
                                 </div>
                                 <div className="space-y-1">
-                                  <div className="text-[11px] text-[#9CAFC3]">Phone Number</div>
+                                  <div className="text-[11px] text-[#D6B8C0]">Phone Number</div>
                                   <div className="flex items-center gap-2">
                                     <span className="font-mono text-[#FFFFFF]">{c.phone_number || "Not provided"}</span>
                                     {c.phone_verified ? (
@@ -343,85 +343,85 @@ export default function AdminPortalCustomersPage() {
                                   </div>
                                 </div>
                                 <div className="space-y-1">
-                                  <div className="text-[11px] text-[#9CAFC3]">Account / User ID</div>
-                                  <div className="font-mono text-[10px] text-[#9CAFC3] break-all bg-[#080B10] p-1.5 rounded border border-[#243447]">
+                                  <div className="text-[11px] text-[#D6B8C0]">Account / User ID</div>
+                                  <div className="font-mono text-[10px] text-[#D6B8C0] break-all bg-[#14060A] p-1.5 rounded border border-[#4A1828]">
                                     {c.auth_user_id || c.id}
                                   </div>
                                 </div>
                               </div>
 
                               {/* 2. Primary Shipping & Delivery Instructions */}
-                              <div className="rounded-xl border border-[#243447] bg-[#102A43]/20 p-4 space-y-3">
-                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#243447] pb-2">
-                                  <MapPin className="h-4 w-4 text-[#7DD3FC]" />
+                              <div className="rounded-xl border border-[#4A1828] bg-[#2B0B16]/20 p-4 space-y-3">
+                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#4A1828] pb-2">
+                                  <MapPin className="h-4 w-4 text-[#F59E0B]" />
                                   <span>Delivery Address &amp; Instructions</span>
                                 </div>
                                 {hasAddress ? (
                                   <div className="space-y-2">
                                     {c.apartment_unit && (
                                       <div>
-                                        <span className="text-[11px] text-[#9CAFC3]">Unit / Flat / Suite: </span>
+                                        <span className="text-[11px] text-[#D6B8C0]">Unit / Flat / Suite: </span>
                                         <span className="font-medium text-[#FFFFFF]">{c.apartment_unit}</span>
                                       </div>
                                     )}
                                     {c.street_address && (
                                       <div>
-                                        <span className="text-[11px] text-[#9CAFC3]">Street: </span>
+                                        <span className="text-[11px] text-[#D6B8C0]">Street: </span>
                                         <span className="font-medium text-[#FFFFFF]">{c.street_address}</span>
                                       </div>
                                     )}
                                     <div>
-                                      <span className="text-[11px] text-[#9CAFC3]">City &amp; Postal: </span>
+                                      <span className="text-[11px] text-[#D6B8C0]">City &amp; Postal: </span>
                                       <span className="font-medium text-[#FFFFFF]">
                                         {[c.city, c.state_or_province, c.postal_code].filter(Boolean).join(", ")}
                                       </span>
                                     </div>
                                     {c.delivery_instructions && (
-                                      <div className="mt-2 p-2 rounded-lg bg-[#080B10] border border-[#243447]">
-                                        <div className="text-[10px] uppercase font-bold text-[#7DD3FC] mb-0.5">
+                                      <div className="mt-2 p-2 rounded-lg bg-[#14060A] border border-[#4A1828]">
+                                        <div className="text-[10px] uppercase font-bold text-[#F59E0B] mb-0.5">
                                           Delivery Gate Instructions
                                         </div>
-                                        <div className="text-xs text-[#9CAFC3] italic">&ldquo;{c.delivery_instructions}&rdquo;</div>
+                                        <div className="text-xs text-[#D6B8C0] italic">&ldquo;{c.delivery_instructions}&rdquo;</div>
                                       </div>
                                     )}
                                   </div>
                                 ) : (
-                                  <div className="text-[#9CAFC3] italic py-2">
+                                  <div className="text-[#D6B8C0] italic py-2">
                                     No shipping address registered yet. Address will be recorded during initial checkout.
                                   </div>
                                 )}
                               </div>
 
                               {/* 3. Account Status & Lifetime Value */}
-                              <div className="rounded-xl border border-[#243447] bg-[#102A43]/20 p-4 space-y-3">
-                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#243447] pb-2">
-                                  <ShoppingBag className="h-4 w-4 text-[#7DD3FC]" />
+                              <div className="rounded-xl border border-[#4A1828] bg-[#2B0B16]/20 p-4 space-y-3">
+                                <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] border-b border-[#4A1828] pb-2">
+                                  <ShoppingBag className="h-4 w-4 text-[#F59E0B]" />
                                   <span>Orders &amp; Account Health</span>
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
-                                  <div className="bg-[#080B10] p-2.5 rounded-lg border border-[#243447]">
-                                    <div className="text-[10px] text-[#9CAFC3]">Total Orders</div>
+                                  <div className="bg-[#14060A] p-2.5 rounded-lg border border-[#4A1828]">
+                                    <div className="text-[10px] text-[#D6B8C0]">Total Orders</div>
                                     <div className="text-base font-bold text-[#FFFFFF]">{c.orders_count || 0}</div>
                                   </div>
-                                  <div className="bg-[#080B10] p-2.5 rounded-lg border border-[#243447]">
-                                    <div className="text-[10px] text-[#9CAFC3]">Profile Setup</div>
+                                  <div className="bg-[#14060A] p-2.5 rounded-lg border border-[#4A1828]">
+                                    <div className="text-[10px] text-[#D6B8C0]">Profile Setup</div>
                                     <div className="text-base font-bold text-emerald-400">
                                       {c.profile_completion_percentage || (c.is_profile_complete ? 100 : 50)}%
                                     </div>
                                   </div>
                                 </div>
                                 <div className="space-y-1">
-                                  <div className="text-[11px] text-[#9CAFC3]">Total Lifetime Spend:</div>
+                                  <div className="text-[11px] text-[#D6B8C0]">Total Lifetime Spend:</div>
                                   <div className="flex items-center gap-3">
                                     <span className="font-bold text-[#FFFFFF]">₹{c.total_spent_inr.toLocaleString("en-IN")}</span>
-                                    <span className="text-[#9CAFC3]">|</span>
+                                    <span className="text-[#D6B8C0]">|</span>
                                     <span className="font-bold text-[#FFFFFF]">£{c.total_spent_gbp.toFixed(2)}</span>
                                   </div>
                                 </div>
                                 <div className="pt-1">
                                   <Link
                                     href={`/admin-portal/orders?q=${encodeURIComponent(c.email)}`}
-                                    className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[#7DD3FC]/10 hover:bg-[#7DD3FC]/20 border border-[#7DD3FC]/30 text-[#7DD3FC] text-xs font-semibold transition-all"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[#F59E0B]/10 hover:bg-[#F59E0B]/20 border border-[#F59E0B]/30 text-[#F59E0B] text-xs font-semibold transition-all"
                                   >
                                     <ShoppingBag className="h-3.5 w-3.5" />
                                     <span>View Customer Orders</span>

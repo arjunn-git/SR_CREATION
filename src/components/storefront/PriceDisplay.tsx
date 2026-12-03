@@ -64,8 +64,8 @@ export function PriceDisplay({
       </span>
       {compareFormatted && (
         <>
-          <span className="text-xs text-[#9CAFC3] line-through">{compareFormatted}</span>
-          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#7DD3FC]/10 text-[#7DD3FC] border border-[#7DD3FC]/30">
+          <span className="text-xs text-[#D6B8C0] line-through">{compareFormatted}</span>
+          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30">
             Save {discountPercent}%
           </span>
         </>

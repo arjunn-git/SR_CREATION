@@ -16,9 +16,9 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#080B10",
+          background: "#14060A",
           borderRadius: "8px",
-          border: "1.5px solid #243447",
+          border: "1.5px solid #4A1828",
         }}
       >
         <div
@@ -29,7 +29,7 @@ export default function Icon() {
             alignItems: "center",
             justifyContent: "center",
             borderRadius: "6px",
-            background: "#102A43",
+            background: "#2B0B16",
           }}
         >
           <svg
@@ -38,7 +38,7 @@ export default function Icon() {
             viewBox="0 0 24 24"
             fill="none"
           >
-            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" fill="none" stroke="#7DD3FC" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" fill="none" stroke="#F59E0B" strokeWidth="2.2" strokeLinejoin="round" />
             <path d="M12 7v10" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
             <path d="M9.5 9.5L12 7" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
           </svg>

@@ -155,7 +155,7 @@ export function AddressAutocompleteInput({
           htmlFor={id}
           className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]"
         >
-          {label} {required && <span className="text-[#7DD3FC]">*</span>}
+          {label} {required && <span className="text-[#F59E0B]">*</span>}
         </label>
         {hasSelected && (
           <span className="text-[10px] text-emerald-400 flex items-center gap-1">
@@ -188,14 +188,14 @@ export function AddressAutocompleteInput({
           aria-activedescendant={
             activeIndex >= 0 ? `${id}-item-${activeIndex}` : undefined
           }
-          className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#080B10] border border-[#243447] text-[#FFFFFF] focus:outline-none focus:border-[#7DD3FC] transition-colors text-xs"
+          className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B] transition-colors text-xs"
         />
 
-        <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9CAFC3] pointer-events-none" />
+        <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0] pointer-events-none" />
 
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
           {isLoading && (
-            <Loader2 className="h-4 w-4 text-[#7DD3FC] animate-spin" />
+            <Loader2 className="h-4 w-4 text-[#F59E0B] animate-spin" />
           )}
           {value && !isLoading && (
             <button
@@ -208,7 +208,7 @@ export function AddressAutocompleteInput({
                 inputRef.current?.focus();
               }}
               aria-label="Clear address"
-              className="text-[#9CAFC3] hover:text-[#FFFFFF] p-0.5"
+              className="text-[#D6B8C0] hover:text-[#FFFFFF] p-0.5"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -216,18 +216,18 @@ export function AddressAutocompleteInput({
         </div>
       </div>
 
-      {helperText && <p className="text-[11px] text-[#9CAFC3]">{helperText}</p>}
+      {helperText && <p className="text-[11px] text-[#D6B8C0]">{helperText}</p>}
 
       {/* Autocomplete Dropdown Listbox */}
       {isOpen && suggestions.length > 0 && (
         <div
           id={`${id}-suggestions`}
           role="listbox"
-          className="absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-xl bg-[#080B10]/98 backdrop-blur-xl border border-[#243447] shadow-2xl p-1.5 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150"
+          className="absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-xl bg-[#14060A]/98 backdrop-blur-xl border border-[#4A1828] shadow-2xl p-1.5 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150"
         >
-          <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9CAFC3] flex items-center justify-between border-b border-[#243447]/60 pb-1">
+          <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#D6B8C0] flex items-center justify-between border-b border-[#4A1828]/60 pb-1">
             <span>Matching Addresses ({country === "IN" ? "India" : "UK"})</span>
-            <span className="text-[9px] font-normal text-[#9CAFC3]/80">Use ↑↓ &amp; Enter</span>
+            <span className="text-[9px] font-normal text-[#D6B8C0]/80">Use ↑↓ &amp; Enter</span>
           </div>
 
           {suggestions.map((item, index) => {
@@ -242,16 +242,16 @@ export function AddressAutocompleteInput({
                 onClick={() => handleSelect(item)}
                 className={`px-3 py-2.5 rounded-lg cursor-pointer text-xs transition-colors flex items-start gap-2.5 ${
                   isSelected
-                    ? "bg-[#102A43] text-[#7DD3FC]"
-                    : "text-[#FFFFFF] hover:bg-[#102A43]/60 hover:text-[#7DD3FC]"
+                    ? "bg-[#2B0B16] text-[#F59E0B]"
+                    : "text-[#FFFFFF] hover:bg-[#2B0B16]/60 hover:text-[#F59E0B]"
                 }`}
               >
-                <Search className={`h-3.5 w-3.5 mt-0.5 shrink-0 ${isSelected ? "text-[#7DD3FC]" : "text-[#9CAFC3]"}`} />
+                <Search className={`h-3.5 w-3.5 mt-0.5 shrink-0 ${isSelected ? "text-[#F59E0B]" : "text-[#D6B8C0]"}`} />
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold truncate">
                     {item.street || item.locality || item.label}
                   </div>
-                  <div className="text-[11px] text-[#9CAFC3] truncate mt-0.5">
+                  <div className="text-[11px] text-[#D6B8C0] truncate mt-0.5">
                     {item.label}
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export function AddressAutocompleteInput({
             );
           })}
 
-          <div className="px-2.5 py-1 text-[9px] text-[#9CAFC3]/60 text-right border-t border-[#243447]/60 pt-1">
+          <div className="px-2.5 py-1 text-[9px] text-[#D6B8C0]/60 text-right border-t border-[#4A1828]/60 pt-1">
             OpenStreetMap &amp; Photon Geocoding
           </div>
         </div>

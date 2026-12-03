@@ -15,13 +15,13 @@ export const BRAND = {
     },
   ],
   colors: {
-    black: "#080B10",
-    darkBlue: "#102A43",
-    lightBlue: "#7DD3FC",
+    black: "#14060A",
+    darkBlue: "#2B0B16",
+    lightBlue: "#F59E0B",
     white: "#FFFFFF",
-    lightBg: "#F4F8FC",
-    muted: "#9CAFC3",
-    border: "#243447",
+    lightBg: "#FDFBF7",
+    muted: "#D6B8C0",
+    border: "#4A1828",
   },
   markets: {
     IN: {

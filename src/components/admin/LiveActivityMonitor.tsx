@@ -212,7 +212,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
       case "ORDER_CREATED":
       case "ORDER_FULFILLED":
       case "ORDER_STATUS_CHANGED":
-        return <ShoppingBag className="h-4 w-4 text-[#7DD3FC]" />;
+        return <ShoppingBag className="h-4 w-4 text-[#F59E0B]" />;
       case "ORDER_CANCELLED":
       case "ORDER_REFUNDED":
         return <AlertTriangle className="h-4 w-4 text-amber-400" />;
@@ -236,13 +236,13 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
       case "PRODUCT_VIEW":
         return <Eye className="h-4 w-4 text-sky-300" />;
       case "SEARCH_QUERY":
-        return <Search className="h-4 w-4 text-[#9CAFC3]" />;
+        return <Search className="h-4 w-4 text-[#D6B8C0]" />;
       case "AI_ASSISTANT_QUERY":
       case "AI_RECOMMENDATION_CLICK":
       case "AI_ADD_TO_CART":
         return <CreepyAttractiveBotIcon size="sm" />;
       default:
-        return <Activity className="h-4 w-4 text-[#7DD3FC]" />;
+        return <Activity className="h-4 w-4 text-[#F59E0B]" />;
     }
   };
 
@@ -260,9 +260,9 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
   };
 
   return (
-    <div className={`rounded-2xl bg-[#0C131C] border border-[#243447]/80 p-5 sm:p-6 space-y-5 shadow-xl ${className}`}>
+    <div className={`rounded-2xl bg-[#0C131C] border border-[#4A1828]/80 p-5 sm:p-6 space-y-5 shadow-xl ${className}`}>
       {/* Top Status Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#243447]/60 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828]/60 pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2 w-2 shrink-0">
@@ -291,15 +291,15 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
               )}
             </h3>
           </div>
-          <p className="text-xs text-[#9CAFC3]">
+          <p className="text-xs text-[#D6B8C0]">
             Streaming live storefront checkouts, cart interactions, and dual-market sessions across India &amp; United Kingdom.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="text-right hidden sm:block">
-            <div className="text-[10px] text-[#9CAFC3] uppercase tracking-wider font-medium">Active Visitors</div>
-            <div className="text-xs font-semibold text-[#7DD3FC]" suppressHydrationWarning>
+            <div className="text-[10px] text-[#D6B8C0] uppercase tracking-wider font-medium">Active Visitors</div>
+            <div className="text-xs font-semibold text-[#F59E0B]" suppressHydrationWarning>
               {!mounted
                 ? "Connecting..."
                 : activeShoppers === null
@@ -321,7 +321,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                 ? "bg-amber-950/30 border-amber-800/40 text-amber-300"
                 : connectionState === "error"
                 ? "bg-rose-950/30 border-rose-800/40 text-rose-300 hover:bg-rose-950/50"
-                : "bg-[#080B10] border-[#243447] text-[#9CAFC3] hover:text-[#FFFFFF]"
+                : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF]"
             }`}
           >
             {connectionState === "connected" ? (
@@ -341,7 +341,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
               </>
             ) : (
               <>
-                <Activity className="h-3.5 w-3.5 text-[#9CAFC3] shrink-0" />
+                <Activity className="h-3.5 w-3.5 text-[#D6B8C0] shrink-0" />
                 <span>Sync Paused</span>
               </>
             )}
@@ -350,11 +350,11 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
           <button
             type="button"
             onClick={() => fetchActivities(true)}
-            className="p-1.5 rounded-lg bg-[#080B10] border border-[#243447] hover:border-[#7DD3FC]/50 text-[#9CAFC3] hover:text-[#FFFFFF] transition-colors"
+            className="p-1.5 rounded-lg bg-[#14060A] border border-[#4A1828] hover:border-[#F59E0B]/50 text-[#D6B8C0] hover:text-[#FFFFFF] transition-colors"
             title="Refresh now"
             aria-label="Refresh activity feed"
           >
-            <RefreshCw className={`h-4 w-4 ${connectionState === "reconnecting" ? "animate-spin text-[#7DD3FC]" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${connectionState === "reconnecting" ? "animate-spin text-[#F59E0B]" : ""}`} />
           </button>
         </div>
       </div>
@@ -401,8 +401,8 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             onClick={() => setSelectedFilter(tab.id)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
               selectedFilter === tab.id
-                ? "bg-[#7DD3FC]/10 text-[#7DD3FC] border border-[#7DD3FC]/30 shadow-sm font-semibold"
-                : "bg-[#080B10]/70 border border-[#243447]/80 text-[#9CAFC3] hover:text-[#FFFFFF] hover:bg-[#102A43]/40"
+                ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
+                : "bg-[#14060A]/70 border border-[#4A1828]/80 text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]/40"
             }`}
           >
             {tab.label}
@@ -413,8 +413,8 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
       {/* Activity Timeline List */}
       <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
         {loading ? (
-          <div className="py-12 text-center text-xs text-[#9CAFC3] flex flex-col items-center justify-center gap-3">
-            <RefreshCw className="h-5 w-5 animate-spin text-[#7DD3FC]" />
+          <div className="py-12 text-center text-xs text-[#D6B8C0] flex flex-col items-center justify-center gap-3">
+            <RefreshCw className="h-5 w-5 animate-spin text-[#F59E0B]" />
             <span>Connecting to live store event stream...</span>
           </div>
         ) : connectionState === "error" && activities.length === 0 ? (
@@ -432,14 +432,14 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             </button>
           </div>
         ) : filteredActivities.length === 0 ? (
-          <div className="py-12 text-center text-xs bg-[#080B10]/40 rounded-xl border border-[#243447]/80 p-8 space-y-3">
-            <Activity className="h-7 w-7 text-[#9CAFC3]/40 mx-auto" />
+          <div className="py-12 text-center text-xs bg-[#14060A]/40 rounded-xl border border-[#4A1828]/80 p-8 space-y-3">
+            <Activity className="h-7 w-7 text-[#D6B8C0]/40 mx-auto" />
             <div className="text-sm font-semibold text-[#FFFFFF]">
               {selectedFilter === "ALL"
                 ? "No live storefront activity recorded yet"
                 : `No activity found under "${FILTER_LABELS[selectedFilter] || selectedFilter}"`}
             </div>
-            <p className="text-xs text-[#9CAFC3] max-w-md mx-auto">
+            <p className="text-xs text-[#D6B8C0] max-w-md mx-auto">
               {selectedFilter === "ALL"
                 ? "Genuine live events will stream here automatically as shoppers browse, add items to cart, switch currencies between India (₹) and the UK (£), or complete checkouts."
                 : `Genuine ${FILTER_LABELS[selectedFilter] || selectedFilter} events will stream here automatically when shoppers perform this action on the store.`}
@@ -449,7 +449,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                 <button
                   type="button"
                   onClick={() => setSelectedFilter("ALL")}
-                  className="px-3 py-1.5 rounded-lg bg-[#080B10] border border-[#243447] text-[#7DD3FC] hover:bg-[#102A43] text-xs font-medium transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#F59E0B] hover:bg-[#2B0B16] text-xs font-medium transition-colors"
                 >
                   View All Store Events ({activities.length})
                 </button>
@@ -479,7 +479,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                       setTestingEvent(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#7DD3FC] text-[#080B10] hover:bg-[#FFFFFF] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#F59E0B] text-[#14060A] hover:bg-[#FFFFFF] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   <span>{testingEvent ? "Emitting..." : "Test Market Switch Event (IN ⇄ GB)"}</span>
@@ -503,12 +503,12 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                     onOrderClick(String(act.details.orderNumber));
                   }
                 }}
-                className={`p-3 rounded-xl bg-[#080B10]/70 border border-[#243447]/80 hover:border-[#243447] transition-colors flex items-start justify-between gap-3 ${
-                  isOrder ? "cursor-pointer hover:bg-[#102A43]/20" : ""
+                className={`p-3 rounded-xl bg-[#14060A]/70 border border-[#4A1828]/80 hover:border-[#4A1828] transition-colors flex items-start justify-between gap-3 ${
+                  isOrder ? "cursor-pointer hover:bg-[#2B0B16]/20" : ""
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="h-8 w-8 rounded-lg bg-[#102A43]/50 border border-[#243447] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-8 w-8 rounded-lg bg-[#2B0B16]/50 border border-[#4A1828] flex items-center justify-center shrink-0 mt-0.5">
                     {getEventIcon(act.type)}
                   </div>
                   <div className="min-w-0 space-y-1">
@@ -525,10 +525,10 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-[#9CAFC3] flex items-center gap-2 flex-wrap">
-                      <span className="text-[#7DD3FC] font-medium">{act.actor}</span>
+                    <div className="text-[11px] text-[#D6B8C0] flex items-center gap-2 flex-wrap">
+                      <span className="text-[#F59E0B] font-medium">{act.actor}</span>
                       {Boolean(act.details?.orderNumber) && (
-                        <span className="font-mono text-[#FFFFFF] bg-[#102A43]/60 px-1.5 py-0.5 rounded border border-[#243447]">
+                        <span className="font-mono text-[#FFFFFF] bg-[#2B0B16]/60 px-1.5 py-0.5 rounded border border-[#4A1828]">
                           {String(act.details?.orderNumber)}
                         </span>
                       )}
@@ -540,7 +540,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                         </span>
                       )}
                       {Boolean(act.details?.productName) && (
-                        <span className="text-[#9CAFC3] italic">
+                        <span className="text-[#D6B8C0] italic">
                           &ldquo;{String(act.details?.productName)}&rdquo;
                         </span>
                       )}
@@ -557,8 +557,8 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                     </div>
 
                     {Boolean(act.details?.userMessage) && (
-                      <div className="mt-1 text-xs text-[#FFFFFF] bg-[#102A43]/40 border border-[#7DD3FC]/20 px-2.5 py-1 rounded-lg">
-                        <span className="text-[#7DD3FC] font-semibold text-[11px]">User Asked:</span>{" "}
+                      <div className="mt-1 text-xs text-[#FFFFFF] bg-[#2B0B16]/40 border border-[#F59E0B]/20 px-2.5 py-1 rounded-lg">
+                        <span className="text-[#F59E0B] font-semibold text-[11px]">User Asked:</span>{" "}
                         &ldquo;{String(act.details?.userMessage)}&rdquo;
                       </div>
                     )}
@@ -566,7 +566,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-[10px] font-mono text-[#9CAFC3] block" suppressHydrationWarning title={act.timestamp}>
+                  <span className="text-[10px] font-mono text-[#D6B8C0] block" suppressHydrationWarning title={act.timestamp}>
                     {mounted ? formatRelativeTime(act.timestamp) : "Recently"}
                   </span>
                 </div>
@@ -577,11 +577,11 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
       </div>
 
       {/* Footer Info */}
-      <div className="flex items-center justify-between text-[11px] text-[#9CAFC3] pt-2 border-t border-[#243447]/60">
+      <div className="flex items-center justify-between text-[11px] text-[#D6B8C0] pt-2 border-t border-[#4A1828]/60">
         <span suppressHydrationWarning>
           Telemetry Synced: {mounted ? lastRefreshed.toLocaleTimeString() : "--:--:--"}
         </span>
-        <span className="text-[#7DD3FC] flex items-center gap-1.5">
+        <span className="text-[#F59E0B] flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
           <span>Genuine operational event telemetry</span>
         </span>

@@ -63,11 +63,11 @@ export default async function AccountPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B10]">
+    <div className="min-h-screen flex flex-col bg-[#14060A]">
       <Header />
 
       <main className="flex-1 py-12 px-4 md:px-8">
-        <Suspense fallback={<div className="text-center text-xs text-[#9CAFC3] py-20">Loading account profile...</div>}>
+        <Suspense fallback={<div className="text-center text-xs text-[#D6B8C0] py-20">Loading account profile...</div>}>
           <UserProfileClient
             initialProfile={effectiveProfile}
             initialOrders={orders}

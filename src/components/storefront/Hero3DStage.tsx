@@ -60,20 +60,20 @@ export function Hero3DStage() {
           transformStyle: "preserve-3d",
           transition: "transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)",
         }}
-        className="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#102A43]/60 via-[#080B10]/90 to-[#102A43]/40 border border-[#7DD3FC]/30 shadow-2xl shadow-[#7DD3FC]/10 flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden backdrop-blur-md will-change-transform"
+        className="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#2B0B16]/60 via-[#14060A]/90 to-[#2B0B16]/40 border border-[#F59E0B]/30 shadow-2xl shadow-[#F59E0B]/10 flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden backdrop-blur-md will-change-transform"
       >
         {/* 3D Background Glowing Depth Rings */}
         <div
           style={{ transform: "translateZ(-40px)" }}
-          className="absolute w-72 h-72 rounded-full border border-[#7DD3FC]/15 animate-pulse-glow pointer-events-none"
+          className="absolute w-72 h-72 rounded-full border border-[#F59E0B]/15 animate-pulse-glow pointer-events-none"
         />
         <div
           style={{ transform: "translateZ(-80px)" }}
-          className="absolute w-96 h-96 rounded-full border border-[#243447]/50 pointer-events-none"
+          className="absolute w-96 h-96 rounded-full border border-[#4A1828]/50 pointer-events-none"
         />
         <div
           style={{ transform: "translateZ(-20px)" }}
-          className="absolute inset-0 bg-radial from-[#7DD3FC]/5 via-transparent to-transparent pointer-events-none"
+          className="absolute inset-0 bg-radial from-[#F59E0B]/5 via-transparent to-transparent pointer-events-none"
         />
 
         {/* Central 3D Holographic Core */}
@@ -83,22 +83,22 @@ export function Hero3DStage() {
         >
           {/* Animated 3D Core Cube */}
           <div className="relative group">
-            <div className="w-24 h-24 rounded-3xl bg-[#102A43] border-2 border-[#7DD3FC] flex items-center justify-center text-[#7DD3FC] shadow-2xl shadow-[#7DD3FC]/40 group-hover:scale-110 transition-transform duration-500 animate-float-bob">
+            <div className="w-24 h-24 rounded-3xl bg-[#2B0B16] border-2 border-[#F59E0B] flex items-center justify-center text-[#F59E0B] shadow-2xl shadow-[#F59E0B]/40 group-hover:scale-110 transition-transform duration-500 animate-float-bob">
               <span className="font-mono text-4xl font-black tracking-tighter">1</span>
             </div>
             {/* Ambient Cyan Aura */}
-            <div className="absolute -inset-2 rounded-3xl bg-[#7DD3FC]/20 blur-xl -z-10 animate-pulse" />
+            <div className="absolute -inset-2 rounded-3xl bg-[#F59E0B]/20 blur-xl -z-10 animate-pulse" />
           </div>
 
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#102A43]/90 border border-[#7DD3FC]/40 text-[11px] font-semibold text-[#7DD3FC] shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2B0B16]/90 border border-[#F59E0B]/40 text-[11px] font-semibold text-[#F59E0B] shadow-sm">
               <Sparkles className="h-3 w-3" />
               <span>Curated Flagship Collection</span>
             </div>
             <h3 className="text-xl md:text-2xl font-black text-[#FFFFFF] tracking-tight">
               Premium Lifestyle &amp; Studio Gear
             </h3>
-            <p className="text-xs text-[#9CAFC3] max-w-md mx-auto">
+            <p className="text-xs text-[#D6B8C0] max-w-md mx-auto">
               Engineered hardware, studio audio &amp; minimalist carry delivered express to India &amp; the United Kingdom.
             </p>
           </div>
@@ -116,13 +116,13 @@ export function Hero3DStage() {
             transform: "translateZ(45px)",
             transition: "transform 0.3s ease, border-color 0.2s, box-shadow 0.2s",
           }}
-          className={`hidden md:flex absolute left-4 lg:left-6 top-4 lg:top-6 p-3 lg:p-3.5 rounded-2xl bg-[#080B10]/95 border shadow-xl items-center gap-3 backdrop-blur-md hover:scale-105 transition-all text-left z-20 max-w-[215px] lg:max-w-[240px] ${
+          className={`hidden md:flex absolute left-4 lg:left-6 top-4 lg:top-6 p-3 lg:p-3.5 rounded-2xl bg-[#14060A]/95 border shadow-xl items-center gap-3 backdrop-blur-md hover:scale-105 transition-all text-left z-20 max-w-[215px] lg:max-w-[240px] ${
             market === "IN"
-              ? "border-[#7DD3FC] ring-2 ring-[#7DD3FC]/30 shadow-[#7DD3FC]/20"
-              : "border-[#243447] hover:border-[#7DD3FC]/60 opacity-80 hover:opacity-100"
+              ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/30 shadow-[#F59E0B]/20"
+              : "border-[#4A1828] hover:border-[#F59E0B]/60 opacity-80 hover:opacity-100"
           }`}
         >
-          <div className="h-10 w-10 lg:h-11 lg:w-11 rounded-xl bg-[#102A43] border border-[#7DD3FC]/50 text-[#7DD3FC] flex items-center justify-center font-mono text-lg lg:text-xl font-bold shrink-0 shadow-inner">
+          <div className="h-10 w-10 lg:h-11 lg:w-11 rounded-xl bg-[#2B0B16] border border-[#F59E0B]/50 text-[#F59E0B] flex items-center justify-center font-mono text-lg lg:text-xl font-bold shrink-0 shadow-inner">
             ₹
           </div>
           <div className="text-left text-xs min-w-0">
@@ -131,10 +131,10 @@ export function Hero3DStage() {
               {market === "IN" ? (
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0 animate-ping" />
               ) : (
-                <span className="text-[10px] text-[#7DD3FC] underline ml-1 shrink-0">Switch</span>
+                <span className="text-[10px] text-[#F59E0B] underline ml-1 shrink-0">Switch</span>
               )}
             </div>
-            <div className="text-[11px] text-[#9CAFC3] truncate">Instant UPI &amp; 0-Cost EMI</div>
+            <div className="text-[11px] text-[#D6B8C0] truncate">Instant UPI &amp; 0-Cost EMI</div>
             <div className="text-[10px] text-emerald-400 font-semibold mt-0.5 truncate">Blue Dart Express (1-3d)</div>
           </div>
         </button>
@@ -151,26 +151,26 @@ export function Hero3DStage() {
             transform: "translateZ(45px)",
             transition: "transform 0.3s ease, border-color 0.2s, box-shadow 0.2s",
           }}
-          className={`hidden md:flex absolute right-4 lg:right-6 top-4 lg:top-6 p-3 lg:p-3.5 rounded-2xl bg-[#080B10]/95 border shadow-xl items-center gap-3 backdrop-blur-md hover:scale-105 transition-all text-left z-20 max-w-[215px] lg:max-w-[240px] ${
+          className={`hidden md:flex absolute right-4 lg:right-6 top-4 lg:top-6 p-3 lg:p-3.5 rounded-2xl bg-[#14060A]/95 border shadow-xl items-center gap-3 backdrop-blur-md hover:scale-105 transition-all text-left z-20 max-w-[215px] lg:max-w-[240px] ${
             market === "GB"
-              ? "border-[#7DD3FC] ring-2 ring-[#7DD3FC]/30 shadow-[#7DD3FC]/20"
-              : "border-[#243447] hover:border-[#7DD3FC]/60 opacity-80 hover:opacity-100"
+              ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/30 shadow-[#F59E0B]/20"
+              : "border-[#4A1828] hover:border-[#F59E0B]/60 opacity-80 hover:opacity-100"
           }`}
         >
-          <div className="h-10 w-10 lg:h-11 lg:w-11 rounded-xl bg-[#102A43] border border-[#7DD3FC]/50 text-[#7DD3FC] flex items-center justify-center font-mono text-lg lg:text-xl font-bold shrink-0 shadow-inner">
+          <div className="h-10 w-10 lg:h-11 lg:w-11 rounded-xl bg-[#2B0B16] border border-[#F59E0B]/50 text-[#F59E0B] flex items-center justify-center font-mono text-lg lg:text-xl font-bold shrink-0 shadow-inner">
             £
           </div>
           <div className="text-left text-xs min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-[#FFFFFF] truncate">UK Flagship</span>
               {market === "GB" ? (
-                <span className="h-2 w-2 rounded-full bg-[#7DD3FC] shrink-0 animate-ping" />
+                <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0 animate-ping" />
               ) : (
-                <span className="text-[10px] text-[#7DD3FC] underline ml-1 shrink-0">Switch</span>
+                <span className="text-[10px] text-[#F59E0B] underline ml-1 shrink-0">Switch</span>
               )}
             </div>
-            <div className="text-[11px] text-[#9CAFC3] truncate">Apple Pay, Klarna &amp; Cards</div>
-            <div className="text-[10px] text-[#7DD3FC] font-semibold mt-0.5 truncate">Royal Mail 24 Tracked</div>
+            <div className="text-[11px] text-[#D6B8C0] truncate">Apple Pay, Klarna &amp; Cards</div>
+            <div className="text-[10px] text-[#F59E0B] font-semibold mt-0.5 truncate">Royal Mail 24 Tracked</div>
           </div>
         </button>
 
@@ -187,11 +187,11 @@ export function Hero3DStage() {
             }}
             className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all ${
               market === "IN"
-                ? "bg-[#102A43] border-[#7DD3FC] text-[#FFFFFF] shadow-md shadow-[#7DD3FC]/20 ring-1 ring-[#7DD3FC]"
-                : "bg-[#080B10]/90 border-[#243447] text-[#9CAFC3] hover:text-[#FFFFFF]"
+                ? "bg-[#2B0B16] border-[#F59E0B] text-[#FFFFFF] shadow-md shadow-[#F59E0B]/20 ring-1 ring-[#F59E0B]"
+                : "bg-[#14060A]/90 border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF]"
             }`}
           >
-            <span className="font-mono text-sm text-[#7DD3FC]">₹</span>
+            <span className="font-mono text-sm text-[#F59E0B]">₹</span>
             <span>India Store</span>
             {market === "IN" && <span className="h-2 w-2 rounded-full bg-emerald-400" />}
           </button>
@@ -204,31 +204,31 @@ export function Hero3DStage() {
             }}
             className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all ${
               market === "GB"
-                ? "bg-[#102A43] border-[#7DD3FC] text-[#FFFFFF] shadow-md shadow-[#7DD3FC]/20 ring-1 ring-[#7DD3FC]"
-                : "bg-[#080B10]/90 border-[#243447] text-[#9CAFC3] hover:text-[#FFFFFF]"
+                ? "bg-[#2B0B16] border-[#F59E0B] text-[#FFFFFF] shadow-md shadow-[#F59E0B]/20 ring-1 ring-[#F59E0B]"
+                : "bg-[#14060A]/90 border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF]"
             }`}
           >
-            <span className="font-mono text-sm text-[#7DD3FC]">£</span>
+            <span className="font-mono text-sm text-[#F59E0B]">£</span>
             <span>UK Flagship</span>
-            {market === "GB" && <span className="h-2 w-2 rounded-full bg-[#7DD3FC]" />}
+            {market === "GB" && <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />}
           </button>
         </div>
 
         {/* Bottom 3D Floating Feature Ribbon (Marketing Hooks) */}
         <div
           style={{ transform: "translateZ(65px)" }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#9CAFC3] z-20"
+          className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#D6B8C0] z-20"
         >
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#102A43]/80 border border-[#243447] text-[#FFFFFF] shadow-sm">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#7DD3FC]" />
+          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2B0B16]/80 border border-[#4A1828] text-[#FFFFFF] shadow-sm">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span className="font-semibold">100% Authentic Guaranteed</span>
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#102A43]/80 border border-[#243447] text-[#FFFFFF] shadow-sm">
-            <Truck className="h-3.5 w-3.5 text-[#7DD3FC]" />
+          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2B0B16]/80 border border-[#4A1828] text-[#FFFFFF] shadow-sm">
+            <Truck className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span className="font-semibold">Free Express Air Shipping</span>
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#102A43]/80 border border-[#243447] text-[#FFFFFF] shadow-sm">
-            <RotateCcw className="h-3.5 w-3.5 text-[#7DD3FC]" />
+          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2B0B16]/80 border border-[#4A1828] text-[#FFFFFF] shadow-sm">
+            <RotateCcw className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span className="font-semibold">14-Day Risk-Free Returns</span>
           </span>
         </div>
