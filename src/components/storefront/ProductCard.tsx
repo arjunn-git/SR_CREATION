@@ -29,7 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isLowStock = totalStock > 0 && totalStock <= 5;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;

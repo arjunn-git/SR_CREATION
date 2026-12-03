@@ -14,7 +14,7 @@ interface CategoryPageProps {
   }>;
 }
 
-const baseUrl = "https://shriradhacreation.com";
+const baseUrl = "https://one-store-gray.vercel.app";
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const title = `${category.name} — Curated Collection | Shri Radha Creation`;
   const description =
     category.description ||
-    `Explore premium ${category.name} at Shri Radha Creation. Engineered lifestyle, studio acoustics, and minimalist gear for India & the UK.`;
+    `Shop ${category.name} from Shri Radha Creation in Agra.`;
 
   return {
     title,
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
         {
           url:
             category.image_url ||
-            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&h=630&q=80",
+            "/images/atelier/social.jpg",
           width: 1200,
           height: 630,
           alt: category.name,
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       card: "summary_large_image",
       title,
       description,
-      images: [category.image_url || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&h=630&q=80"],
+      images: [category.image_url || "/images/atelier/social.jpg"],
     },
   };
 }

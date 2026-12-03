@@ -9,17 +9,17 @@ import { PackageOpen } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "All Products — Curated Lifestyle, Audio & Minimalist Gear",
+  title: "Shop fashion & uniforms",
   description:
-    "Explore our complete dual-market catalogue: studio acoustics, minimalist carry, and precision timepieces with fast tracked shipping to India & the UK.",
+    "Browse festive lehengas, co-ord sets, jeans, party wear, uniforms and handmade bandarwar from Shri Radha Creation.",
   alternates: {
-    canonical: "https://shriradhacreation.com/products",
+    canonical: "/products",
   },
   openGraph: {
-    title: "All Products — Shri Radha Creation Curated Commerce",
+    title: "Shop fashion & uniforms | Shri Radha Creation",
     description:
-      "Browse curated studio audio, daily minimalist carry, and precision chronographs with dual-market pricing in INR (₹) and GBP (£).",
-    url: "https://shriradhacreation.com/products",
+      "Explore festive wear, everyday outfits and uniforms from Shri Radha Creation.",
+    url: "/products",
     type: "website",
   },
   icons: {
@@ -85,11 +85,10 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1F1215] tracking-tight">
             {currentCategory
               ? categories.find((c) => c.slug === currentCategory)?.name || "Category Products"
-              : "All Engineered Products"}
+              : "All products"}
           </h1>
           <p className="text-sm sm:text-base text-[#6B5B5E] mt-2 max-w-xl leading-relaxed">
-            Precision-engineered essentials available for on-demand dispatch across India (INR ₹)
-            and the United Kingdom (GBP £).
+            Find festive wear, everyday outfits, school and college uniforms, and handmade bandarwar.
           </p>
         </div>
 

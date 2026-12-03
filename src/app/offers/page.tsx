@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description:
     "Unlock special promotional discounts and complimentary express air delivery in India (INR) and the UK (GBP). Use code LAUNCH10 at checkout.",
   alternates: {
-    canonical: "https://shriradhacreation.com/offers",
+    canonical: "/offers",
   },
   openGraph: {
     title: "Exclusive Offers & Launch Perks — Shri Radha Creation",
     description: "Get 10% off with promo code LAUNCH10 plus free shipping above ₹2,999 / £40.",
-    url: "https://shriradhacreation.com/offers",
+    url: "/offers",
     type: "website",
   },
 };
@@ -57,7 +57,7 @@ export default function OffersPage() {
                 <div>
                   <h3 className="text-xl font-bold text-[#1F1215]">10% Off Entire Catalogue</h3>
                   <p className="text-xs text-[#6B5B5E] mt-2 leading-relaxed">
-                    Enjoy 10% instant discount across all flagship studio acoustics, engineered carry, and precision timepieces.
+                    Use the launch code at checkout to save 10% on your order.
                   </p>
                 </div>
               </div>

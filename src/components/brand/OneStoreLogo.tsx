@@ -2,11 +2,9 @@
 
 import React from "react";
 import {
-  ShoppingBag,
   ShieldCheck,
   CheckCircle2,
   AlertTriangle,
-  Lock,
 } from "lucide-react";
 
 export type LogoVariant = "primary" | "loading" | "state";
@@ -157,9 +155,10 @@ export function OneStoreLogo({
     // Default & Primary: Official S R Creation / Shri Radha Creation brand mark
     return (
       <div
-        className={`${sizeStyles.box} bg-[#FFFFFF] border border-[#E8E0D5] text-[#7C1D32] flex items-center justify-center shadow-md group-hover:border-[#7C1D32]/70 transition-colors`}
+        aria-hidden="true"
+        className={`${sizeStyles.box} atelier-monogram`}
       >
-        <ShoppingBag className={`${sizeStyles.icon} stroke-[2.2]`} />
+        SR
       </div>
     );
   };

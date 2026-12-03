@@ -7,16 +7,16 @@ import { ArrowRight, Layers } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Curated Departments & Collections",
+  title: "Shop by collection",
   description:
-    "Discover Shri Radha Creation collections: Precision Audio, Minimalist Carry, Horology, and Workspace Gear curated for India and the UK.",
+    "Discover festive wear, casual outfits, uniforms and handmade bandarwar from Shri Radha Creation.",
   alternates: {
-    canonical: "https://shriradhacreation.com/categories",
+    canonical: "/categories",
   },
   openGraph: {
-    title: "Curated Departments — Shri Radha Creation",
-    description: "Explore collections organized by functional department.",
-    url: "https://shriradhacreation.com/categories",
+    title: "Shop by collection | Shri Radha Creation",
+    description: "Browse festive wear, casual outfits, uniforms and handmade bandarwar.",
+    url: "/categories",
     type: "website",
   },
 };
@@ -39,15 +39,9 @@ export default async function CategoriesPage() {
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="border-b border-[#E8E0D5] pb-8 mb-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#7C1D32]">
-              Navigation
-            </span>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-[#1F1215] tracking-tight mt-1">
-              Curated Departments
+            <h1 className="atelier-display text-4xl md:text-6xl text-[#1F1215]">
+              Shop by <em>collection.</em>
             </h1>
-            <p className="text-xs md:text-sm text-[#6B5B5E] mt-2 max-w-xl">
-              Discover catalog offerings organized by functional category.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

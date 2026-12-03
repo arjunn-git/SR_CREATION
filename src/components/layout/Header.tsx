@@ -26,7 +26,6 @@ import { useMarket } from "@/lib/context/MarketContext";
 import { useCart } from "@/lib/context/CartContext";
 import { useWishlist } from "@/lib/context/WishlistContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { CountrySelector } from "@/components/layout/CountrySelector";
 import { signOutUser, isAdminEmail } from "@/lib/services/auth";
 import { OneStoreLogo } from "@/components/brand/OneStoreLogo";
 
@@ -190,24 +189,12 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E8E0D5] bg-[#FAF7F2]/95 backdrop-blur-md">
-      {/* Top utility bar */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-1.5 text-xs text-[#6B5B5E] border-b border-[#E8E0D5]/60 md:px-8">
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#7C1D32] animate-pulse"></span>
-          <span className="text-xs sm:text-xs font-medium truncate">
-            <span className="hidden sm:inline">Dual Market Operations: </span>
-            <span className="hidden xs:inline">India (₹) &amp; United Kingdom (£)</span>
-            <span className="xs:hidden">IN (₹) &amp; UK (£)</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <CountrySelector compact />
-        </div>
-      </div>
+    <header className="atelier-header sticky top-0 z-50 w-full border-b border-[#e2d4c6] bg-[#faf7f1]/95 backdrop-blur-md">
+      <Link href="/#uniforms" className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
+        <span aria-hidden="true">✦</span> School &amp; college uniform enquiries
+      </Link>
 
-      {/* Main navigation */}
-      <div className="flex h-14 sm:h-16 items-center justify-between px-3 sm:px-4 md:px-8">
+      <div className="atelier-header-row flex h-16 items-center justify-between gap-2 lg:h-20">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Mobile hamburger menu toggle */}
           <button
@@ -215,64 +202,34 @@ export function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32] transition-all focus:outline-none focus:ring-2 focus:ring-[#7C1D32]"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32] transition-all focus:outline-none focus:ring-2 focus:ring-[#7C1D32]"
           >
             {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
           </button>
 
           {/* Brand logo */}
           <Link href="/" className="group flex items-center shrink-0" title="Shri Radha Creation Home">
-            <OneStoreLogo variant="primary" size="md" layout="horizontal" />
+            <OneStoreLogo variant="primary" size="md" layout="stacked" />
           </Link>
         </div>
 
-        {/* Desktop Navigation links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#6B5B5E]">
-          <Link
-            href="/products"
-            prefetch={true}
-            className={`hover:text-[#1F1215] transition-colors ${
-              pathname === "/products" ? "text-[#7C1D32] font-semibold" : ""
-            }`}
-          >
-            All Products
-          </Link>
-          <Link
-            href="/categories"
-            prefetch={true}
-            className={`hover:text-[#1F1215] transition-colors ${
-              pathname === "/categories" ? "text-[#7C1D32] font-semibold" : ""
-            }`}
-          >
-            Categories
-          </Link>
-          <Link
-            href="/offers"
-            prefetch={true}
-            className={`hover:text-[#1F1215] transition-colors ${
-              pathname === "/offers" ? "text-[#7C1D32] font-semibold" : ""
-            }`}
-          >
-            Offers
-          </Link>
-          <Link
-            href="/about"
-            prefetch={true}
-            className={`hover:text-[#1F1215] transition-colors ${
-              pathname === "/about" ? "text-[#7C1D32] font-semibold" : ""
-            }`}
-          >
-            About
-          </Link>
-          <Link
-            href="/support"
-            prefetch={true}
-            className={`hover:text-[#1F1215] transition-colors ${
-              pathname === "/support" ? "text-[#7C1D32] font-semibold" : ""
-            }`}
-          >
-            Support
-          </Link>
+        <nav aria-label="Main navigation" className="atelier-header-nav hidden items-center gap-5 text-sm font-medium text-[#56434a] lg:flex xl:gap-8">
+          {[
+            { href: "/products", label: "Shop" },
+            { href: "/categories", label: "Collections" },
+            { href: "/#uniforms", label: "Uniforms" },
+            { href: "/#stores", label: "Our stores" },
+            { href: "/about", label: "About" },
+          ].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={pathname === href ? "font-semibold text-[#711e34]" : "transition-colors hover:text-[#711e34]"}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         {/* Action icons */}
@@ -329,7 +286,7 @@ export function Header() {
                 <div
                   role="menu"
                   aria-orientation="vertical"
-                  aria-labelledby="user-menu-button"
+                  aria-label="My account"
                   className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl bg-[#FAF7F2]/98 backdrop-blur-2xl border border-[#E8E0D5] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 focus:outline-none"
                 >
                   {/* Account Header */}
@@ -424,7 +381,7 @@ export function Header() {
             <Link
               href="/login"
               aria-label="Sign In"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-[#0c131c] hover:bg-[#FFFFFF] text-[#1F1215] border border-[#E8E0D5] hover:border-[#7C1D32] hover:text-[#7C1D32] text-xs font-semibold transition-all shrink-0"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-white text-[#711e34] border border-transparent hover:border-[#7C1D32] text-sm font-semibold transition-all shrink-0"
             >
               <User className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#7C1D32]" />
               <span className="hidden xs:inline sm:inline">Sign In</span>
@@ -450,7 +407,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer / Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#FAF7F2] border-t border-[#E8E0D5] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#FAF7F2] border-t border-[#E8E0D5] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex-1 overflow-y-auto p-4 space-y-6">
             {/* Quick Search Bar */}
             <div>
@@ -460,7 +417,7 @@ export function Header() {
                 className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-[#FFFFFF]/50 border border-[#E8E0D5] text-xs text-[#6B5B5E] hover:border-[#7C1D32] hover:text-[#1F1215] transition-all"
               >
                 <Search className="h-4 w-4 text-[#7C1D32]" />
-                <span>Search flagship products, audio, carry...</span>
+                <span>Search uniforms, lehengas and more</span>
               </Link>
             </div>
 
@@ -540,6 +497,15 @@ export function Header() {
                 ) : (
                   <ChevronRight className="h-4 w-4 text-[#6B5B5E]" />
                 )}
+              </Link>
+
+              <Link
+                href="/#stores"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium hover:bg-white/60"
+              >
+                <MapPin className="h-4 w-4 text-[#711e34]" />
+                Visit our Agra outlets
               </Link>
 
               <Link

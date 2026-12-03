@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Search Catalog — Shri Radha Creation",
   description:
-    "Search curated audio gear, minimalist carry, and precision timepieces across India & the UK.",
+    "Search the Shri Radha Creation catalogue for lehengas, casuals, uniforms and more.",
   robots: {
     index: false,
     follow: true,
@@ -52,7 +52,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
             type="text"
             name="q"
             defaultValue={q}
-            placeholder="Search products by model, specification or category..."
+            placeholder="Try lehenga, co-ord set or uniforms"
             className="w-full h-14 pl-12 pr-28 rounded-xl bg-[#FFFFFF] border border-[#E8E0D5] text-sm text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32] shadow-lg transition-all"
           />
           <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#6B5B5E]" />
