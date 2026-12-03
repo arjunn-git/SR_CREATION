@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   if (status && orderStatuses.some((value) => value === status)) query = query.eq("status", status);
   if (q) query = query.ilike("order_number", `%${q}%`);
   const { data, error } = await query;
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "orders");
   const orders = data.map(({ customer, ...order }) => ({
     ...order, customer_email: (Array.isArray(customer) ? customer[0] : customer)?.email ?? null,
   }));

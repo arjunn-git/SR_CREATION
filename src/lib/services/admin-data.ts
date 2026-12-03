@@ -13,12 +13,17 @@ export async function openAdminData() {
   return { db: createAdminClient(), email: auth.email } as const;
 }
 
-export function adminDataError(error: { code?: string; message: string }, scope?: "catalog") {
-  if (scope === "catalog" && ["PGRST202", "PGRST205", "PGRST200", "42P01", "42703", "42883"].includes(error.code || "")) {
-    return NextResponse.json({
-      error: "The product catalog needs database setup. Apply the catalog migration in Supabase and try again.",
-      code: "catalog_setup_required",
-    }, { status: 503 });
+const schemaErrors = ["PGRST202", "PGRST205", "PGRST200", "42P01", "42703", "42883"];
+
+const setupMessages = {
+  catalog: "The product catalog needs database setup. Apply the catalog migration in Supabase and try again.",
+  orders: "Orders need database setup. Apply the store operations migration in Supabase and try again.",
+  settings: "Storefront settings need database setup. Apply the store operations migration in Supabase and try again.",
+};
+
+export function adminDataError(error: { code?: string; message: string }, scope?: keyof typeof setupMessages) {
+  if (scope && schemaErrors.includes(error.code || "")) {
+    return NextResponse.json({ error: setupMessages[scope], code: `${scope}_setup_required` }, { status: 503 });
   }
   if (error.code === "PGRST202") return NextResponse.json({ error: "Apply the latest Shri Radha Creation database migration." }, { status: 503 });
   if (error.code === "23505") return NextResponse.json({ error: "That SKU, name, or slug is already in use." }, { status: 409 });

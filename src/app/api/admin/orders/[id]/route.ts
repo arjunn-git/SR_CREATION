@@ -15,7 +15,7 @@ export async function GET(_request: Request, context: Context) {
   const { id } = await context.params;
   if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Order not found." }, { status: 404 });
   const { data, error } = await access.db.from("orders").select(orderProjection).eq("id", id).maybeSingle();
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "orders");
   if (!data) return NextResponse.json({ error: "Order not found." }, { status: 404 });
   return NextResponse.json({ success: true, order: data });
 }
@@ -31,7 +31,7 @@ export async function PUT(request: Request, context: Context) {
     p_id: id, p_status: input.data.status, p_tracking: input.data.tracking_number ?? null,
     p_carrier: input.data.carrier_name ?? null, p_actor: access.email,
   });
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "orders");
   const { id: orderId, status, payment_status, shipping_address, updated_at } = data;
   return NextResponse.json({ success: true, order: { id: orderId, status, payment_status, shipping_address, updated_at } });
 }

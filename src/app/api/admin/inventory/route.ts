@@ -11,8 +11,8 @@ export async function GET(request: Request) {
     access.db.from("product_variants").select("*, product:products(id,name,sku,images,status)").order("created_at", { ascending: false }),
     access.db.from("inventory_movements").select("*, variant:product_variants(sku,name)").order("created_at", { ascending: false }).limit(30),
   ]);
-  if (variants.error) return adminDataError(variants.error);
-  if (movements.error) return adminDataError(movements.error);
+  if (variants.error) return adminDataError(variants.error, "catalog");
+  if (movements.error) return adminDataError(movements.error, "catalog");
   const items = variants.data.map((variant) => {
     const product = Array.isArray(variant.product) ? variant.product[0] : variant.product;
     return {

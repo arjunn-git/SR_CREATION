@@ -61,7 +61,6 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
   const [activeShoppers, setActiveShoppers] = useState<number | null>(null);
   const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
   const [newEventsCount, setNewEventsCount] = useState(0);
-  const [testingEvent, setTestingEvent] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [, setTick] = useState(0);
 
@@ -282,7 +281,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
               ></span>
             </span>
             <h3 className="text-base font-bold text-[#1F1215] tracking-tight flex items-center gap-2">
-              <span>Dynamic User Activity Stream</span>
+              <span>Store activity</span>
               {newEventsCount > 0 && (
                 <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
@@ -292,7 +291,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             </h3>
           </div>
           <p className="text-xs text-[#6B5B5E]">
-            Streaming live storefront checkouts, cart interactions, and dual-market sessions across India &amp; United Kingdom.
+            Recent storefront browsing, cart updates, and checkout activity.
           </p>
         </div>
 
@@ -327,7 +326,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             {connectionState === "connected" ? (
               <>
                 <Radio className="h-3.5 w-3.5 text-emerald-800 shrink-0" />
-                <span>Live Sync Active (4s)</span>
+                <span>Auto-refresh on</span>
               </>
             ) : connectionState === "reconnecting" ? (
               <>
@@ -379,10 +378,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             id: "CART",
             label: `Cart Changes (${counts?.cart ?? activities.filter((a) => ["CART_ADD", "CART_REMOVE", "CART_UPDATED", "CART_CLEARED"].includes(a.type)).length})`,
           },
-          {
-            id: "MARKET",
-            label: `Market Switches (${counts?.marketSwitches ?? activities.filter((a) => a.type === "MARKET_SWITCH").length})`,
-          },
+
           {
             id: "AUTH",
             label: `Logins / Signups (${counts?.auth ?? activities.filter((a) => ["CUSTOMER_LOGIN", "CUSTOMER_SIGNUP", "CUSTOMER_LOGOUT"].includes(a.type)).length})`,
@@ -441,7 +437,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             </div>
             <p className="text-xs text-[#6B5B5E] max-w-md mx-auto">
               {selectedFilter === "ALL"
-                ? "Genuine live events will stream here automatically as shoppers browse, add items to cart, switch currencies between India (₹) and the UK (£), or complete checkouts."
+                ? "Activity appears here as shoppers browse, update their carts, and check out."
                 : `Genuine ${FILTER_LABELS[selectedFilter] || selectedFilter} events will stream here automatically when shoppers perform this action on the store.`}
             </p>
             <div className="pt-2 flex items-center justify-center gap-3 flex-wrap">
@@ -454,37 +450,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                   View All Store Events ({activities.length})
                 </button>
               )}
-              {selectedFilter === "MARKET" && (
-                <button
-                  type="button"
-                  disabled={testingEvent}
-                  onClick={async () => {
-                    setTestingEvent(true);
-                    try {
-                      await fetch("/api/activity", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                          type: "MARKET_SWITCH",
-                          action: "Market Switched to United Kingdom (£ GBP)",
-                          actor: "Shri Radha Creation administrator",
-                          market: "GB",
-                          currency: "GBP",
-                          resourceType: "storefront",
-                          details: { previousMarket: "IN", newMarket: "GB", currency: "GBP (£)" },
-                        }),
-                      });
-                      await fetchActivities(true);
-                    } finally {
-                      setTestingEvent(false);
-                    }
-                  }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#461224] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                  <span>{testingEvent ? "Emitting..." : "Test Market Switch Event (IN ⇄ GB)"}</span>
-                </button>
-              )}
+
             </div>
           </div>
         ) : (

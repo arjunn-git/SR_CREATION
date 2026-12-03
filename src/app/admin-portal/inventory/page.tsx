@@ -182,7 +182,7 @@ export default function AdminPortalInventoryPage() {
                 : "bg-[#FAF7F2]/70 border border-[#E8E0D5]/80 text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]/40"
             }`}
           >
-            All Variant SKUs ({items.length})
+            All variants{!loading && !error && !lowStockOnly && ` (${items.length})`}
           </button>
           <button
             onClick={() => setLowStockOnly(true)}
@@ -193,7 +193,7 @@ export default function AdminPortalInventoryPage() {
             }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" />
-            <span>Low Stock Attention ({items.filter((i) => i.is_low_stock).length})</span>
+            <span>Low stock{!loading && !error && ` (${items.filter((item) => item.is_low_stock).length})`}</span>
           </button>
         </div>
 
@@ -203,7 +203,7 @@ export default function AdminPortalInventoryPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search SKU, Product, or Variant..."
+            placeholder="Search SKU, product, or variant" aria-label="Search inventory"
             className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]/60 focus:ring-1 focus:ring-[#7C1D32]/30"
           />
         </form>
@@ -217,9 +217,11 @@ export default function AdminPortalInventoryPage() {
             Reading atomic inventory balances...
           </div>
         ) : error ? (
-          <div className="p-8 text-center text-xs text-rose-800">
-            <AlertTriangle className="h-6 w-6 mx-auto mb-2 text-rose-500" />
-            {error}
+          <div className="p-8 text-center text-sm">
+            <p role="alert" className="text-rose-800">
+              <AlertTriangle className="size-6 mx-auto mb-2" aria-hidden="true" /> {error}
+            </p>
+            <button type="button" className="atelier-text-link mt-3" onClick={() => void fetchInventory()}>Try again</button>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -299,12 +301,12 @@ export default function AdminPortalInventoryPage() {
       <div className="p-5 sm:p-6 owner-panel space-y-4">
         <h2 className="text-xs font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
           <History className="h-4 w-4 text-[#7C1D32]" />
-          <span>Audit-Compliant Inventory Ledger Movement Records</span>
+          <span>Stock adjustment history</span>
         </h2>
 
         {movements.length === 0 ? (
           <div className="py-8 text-center text-xs text-[#6B5B5E]">
-            No manual adjustments recorded in this session.
+            {error ? "Adjustment history is unavailable." : "No stock adjustments recorded yet."}
           </div>
         ) : (
           <div className="divide-y divide-[#E8E0D5]/40">

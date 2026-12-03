@@ -14,6 +14,6 @@ export async function POST(request: Request) {
   const { data, error } = await access.db.rpc("adjust_store_inventory", {
     p_id: input.data.variant_id, p_count: input.data.new_count, p_reason: input.data.reason, p_actor: access.email,
   });
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "catalog");
   return NextResponse.json({ success: true, ...data });
 }

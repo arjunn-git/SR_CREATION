@@ -39,7 +39,6 @@ export function ClientAiConversationInspector() {
   const [conversations, setConversations] = useState<AIConversationItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [selectedMarket, setSelectedMarket] = useState<"ALL" | "IN" | "GB">("ALL");
   const [activeModalItem, setActiveModalItem] = useState<AIConversationItem | null>(null);
 
   const fetchConversations = useCallback(async () => {
@@ -67,9 +66,6 @@ export function ClientAiConversationInspector() {
   }, [fetchConversations]);
 
   const filtered = conversations.filter((c) => {
-    if (selectedMarket !== "ALL" && c.market !== selectedMarket) {
-      return false;
-    }
     if (search.trim()) {
       const q = search.toLowerCase();
       const matchQuery = c.query.toLowerCase().includes(q);
@@ -125,27 +121,12 @@ export function ClientAiConversationInspector() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by customer prompt, response text, or IP..."
+            placeholder="Search conversations" aria-label="Search conversations"
             className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
           />
         </div>
 
-        <div className="flex items-center gap-1.5">
-          {(["ALL", "IN", "GB"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setSelectedMarket(m)}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
-                selectedMarket === m
-                  ? "bg-[#7C1D32]/15 text-[#7C1D32] border border-[#7C1D32]/40"
-                  : "bg-[#FAF7F2] text-[#6B5B5E] border border-[#E8E0D5] hover:text-[#1F1215]"
-              }`}
-            >
-              {m === "ALL" ? "All Markets" : m === "IN" ? "🇮🇳 India (₹)" : "🇬🇧 UK (£)"}
-            </button>
-          ))}
-        </div>
+
       </div>
 
       {/* Conversations Feed Table */}

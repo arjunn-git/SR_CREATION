@@ -3,6 +3,7 @@ import Link from "next/link";
 import { verifyAdminRequest } from "@/lib/services/admin-auth";
 import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import { getAiTelemetrySummary } from "@/lib/services/ai-assistant";
+import type { Order } from "@/lib/types/database";
 import { ClientLiveActivityMonitor as LiveActivityMonitor } from "@/components/admin/ClientLiveActivityMonitor";
 import { ClientAiConversationInspector } from "@/components/admin/ClientAiConversationInspector";
 import { CreepyAttractiveBotIcon } from "@/components/ai/CreepyAttractiveBotIcon";
@@ -11,7 +12,6 @@ import {
   Package,
   Users,
   AlertTriangle,
-  ShieldAlert,
   ArrowUpRight,
   Truck,
   CheckCircle2,
@@ -28,6 +28,11 @@ import {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+type DashboardOrder = Pick<Order, "id" | "order_number" | "status" | "payment_status" | "currency" | "total_amount" | "created_at"> & {
+  customer: { full_name: string | null } | null;
+  shipping_address: { recipient_name?: string; recipientName?: string } | null;
+};
+
 export default async function AdminPortalDashboard() {
   const authCheck = await verifyAdminRequest();
 
@@ -35,66 +40,30 @@ export default async function AdminPortalDashboard() {
     redirect("/admin-portal/login");
   }
 
-  // Fetch executive metrics from live Supabase database
-  let grossVolumeInr = 0;
-  let grossVolumeGbp = 0;
-  let pendingFulfillmentCount = 0;
-  let activeCustomersCount = 0;
-  let liveOrders: any[] = [];
-  let catalogProducts: any[] = [];
+  const database = hasStoreDatabase() ? createAdminClient() : null;
+  const [ordersResult, customersResult, productsResult] = database
+    ? await Promise.all([
+        database.from("orders")
+          .select("id,order_number,status,payment_status,currency,total_amount,created_at,shipping_address,customer:customer_profiles(full_name)")
+          .order("created_at", { ascending: false })
+          .overrideTypes<DashboardOrder[], { merge: false }>(),
+        database.from("customer_profiles").select("id", { count: "exact", head: true }),
+        database.from("products").select("id,name,sku,images,variants:product_variants(inventory_count)").eq("status", "active").order("created_at", { ascending: false }).limit(5),
+      ])
+    : [null, null, null];
 
-  if (hasStoreDatabase()) {
-    try {
-      const adminSupabase = createAdminClient();
-
-      // 1. Fetch real orders
-      const { data: ordersData } = await adminSupabase
-        .from("orders")
-        .select("*, customer:customer_profiles(*), items:order_items(*)")
-        .order("created_at", { ascending: false });
-
-      if (ordersData && ordersData.length > 0) {
-        liveOrders = ordersData;
-        ordersData.forEach((ord: any) => {
-          if (ord.payment_status === "succeeded") {
-            if (ord.currency === "INR") {
-              grossVolumeInr += Number(ord.total_amount) || 0;
-            } else {
-              grossVolumeGbp += Number(ord.total_amount) || 0;
-            }
-          }
-          if (
-            ord.status === "processing" ||
-            ord.status === "pending_payment" ||
-            (ord.payment_status === "succeeded" && ord.status !== "delivered" && ord.status !== "cancelled")
-          ) {
-            pendingFulfillmentCount++;
-          }
-        });
-      }
-
-      // 2. Fetch real active registered customer accounts
-      const { count: customerCount } = await adminSupabase
-        .from("customer_profiles")
-        .select("*", { count: "exact", head: true });
-      activeCustomersCount = customerCount || 0;
-
-      // 3. Fetch real products with variants
-      const { data: prods } = await adminSupabase
-        .from("products")
-        .select("*, variants:product_variants(*)")
-        .eq("status", "active");
-
-      if (prods && prods.length > 0) {
-        catalogProducts = prods;
-      }
-    } catch (err) {
-      console.error("Admin portal dashboard fetch error:", err);
-    }
-  }
-
-  const inrCompletedOrders = liveOrders.filter((o) => o.currency === "INR" && o.payment_status === "succeeded");
-  const gbpCompletedOrders = liveOrders.filter((o) => o.currency === "GBP" && o.payment_status === "succeeded");
+  const ordersAvailable = !!ordersResult && !ordersResult.error;
+  const inventoryAvailable = !!productsResult && !productsResult.error;
+  const liveOrders = ordersResult?.data ?? [];
+  const catalogProducts = productsResult?.data ?? [];
+  const inrCompletedOrders = liveOrders.filter((order) => order.currency === "INR" && order.payment_status === "succeeded");
+  const gbpCompletedOrders = liveOrders.filter((order) => order.currency === "GBP" && order.payment_status === "succeeded");
+  const grossVolumeInr = inrCompletedOrders.reduce((total, order) => total + Number(order.total_amount || 0), 0);
+  const grossVolumeGbp = gbpCompletedOrders.reduce((total, order) => total + Number(order.total_amount || 0), 0);
+  const pendingFulfillmentCount = liveOrders.filter((order) =>
+    order.payment_status === "succeeded" && ["paid", "processing", "awaiting_fulfillment"].includes(order.status),
+  ).length;
+  const activeCustomersCount = customersResult?.count ?? null;
   const aiSummary = getAiTelemetrySummary();
 
   return (
@@ -125,16 +94,16 @@ export default async function AdminPortalDashboard() {
         {/* Metric 1: India Revenue */}
         <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
-            <span className="font-medium">Gross Volume (India)</span>
+            <span className="font-medium">Paid sales</span>
             <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-[#7C1D32]">
               <TrendingUp className="h-3.5 w-3.5" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-            ₹{grossVolumeInr.toLocaleString("en-IN")}
+            {ordersAvailable ? `₹${grossVolumeInr.toLocaleString("en-IN")}` : "—"}
           </div>
           <div className="text-xs text-[#6B5B5E]">
-            {inrCompletedOrders.length > 0 ? (
+            {!ordersAvailable ? "Order totals unavailable" : inrCompletedOrders.length > 0 ? (
               <span className="text-emerald-800 font-medium">
                 {inrCompletedOrders.length} settled transaction{inrCompletedOrders.length > 1 ? "s" : ""}
               </span>
@@ -176,11 +145,11 @@ export default async function AdminPortalDashboard() {
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-            {pendingFulfillmentCount}
+            {ordersAvailable ? pendingFulfillmentCount : "—"}
           </div>
           <div className="text-xs">
-            {pendingFulfillmentCount === 0 ? (
-              <span className="text-emerald-800 font-medium">All customer orders fulfilled</span>
+            {!ordersAvailable ? "Order status unavailable" : pendingFulfillmentCount === 0 ? (
+              <span className="text-emerald-800 font-medium">No paid orders awaiting dispatch</span>
             ) : (
               <span className="text-amber-800 font-medium">
                 {pendingFulfillmentCount} order{pendingFulfillmentCount > 1 ? "s" : ""} awaiting dispatch
@@ -201,7 +170,7 @@ export default async function AdminPortalDashboard() {
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-            {activeCustomersCount}
+            {activeCustomersCount ?? "—"}
           </div>
           <div className="text-xs text-[#6B5B5E] flex items-center justify-between">
             <span>Verified shopper profiles</span>
@@ -219,7 +188,7 @@ export default async function AdminPortalDashboard() {
           <div>
             <h2 className="text-base font-bold text-[#1F1215] tracking-tight">Recent orders</h2>
             <p className="text-xs text-[#6B5B5E]">
-              Real-time transaction queue synchronized with Razorpay (India) and Stripe (UK) webhooks.
+              Review recent orders and their payment and fulfilment status.
             </p>
           </div>
 
@@ -227,11 +196,15 @@ export default async function AdminPortalDashboard() {
             href="/admin-portal/orders"
             className="px-3.5 py-1.5 rounded-lg bg-[#FFFFFF]/50 hover:bg-[#FFFFFF] text-[#1F1215] hover:text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32]/40 font-medium text-xs transition-colors w-fit"
           >
-            Manage All Orders ({liveOrders.length})
+            Manage orders{ordersAvailable ? ` (${liveOrders.length})` : ""}
           </Link>
         </div>
 
-        {liveOrders.length === 0 ? (
+        {!ordersAvailable ? (
+          <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            Recent orders are unavailable. Open Orders to retry and see any database setup details.
+          </p>
+        ) : liveOrders.length === 0 ? (
           <div className="py-12 text-center space-y-3 bg-[#FAF7F2]/60 rounded-xl border border-[#E8E0D5]/60">
             <Package className="h-9 w-9 mx-auto text-[#7C1D32]/50" />
             <div className="text-sm font-semibold text-[#1F1215]">No Customer Orders Recorded Yet</div>
@@ -259,7 +232,6 @@ export default async function AdminPortalDashboard() {
                   const customerDisplay =
                     (typeof order.shipping_address === "object" && order.shipping_address !== null && order.shipping_address?.recipientName) ||
                     order.customer?.full_name ||
-                    order.customer_email ||
                     "Customer";
 
                   return (
@@ -362,7 +334,7 @@ export default async function AdminPortalDashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-3 rounded-xl bg-[#FAF7F2]/60 border border-[#E8E0D5]/60">
             <div className="text-[11px] text-[#6B5B5E]">Total Sessions</div>
             <div className="text-lg font-bold text-[#1F1215] mt-0.5">{aiSummary.totalConversations}</div>
@@ -375,13 +347,7 @@ export default async function AdminPortalDashboard() {
             <div className="text-[11px] text-[#6B5B5E]">Product Discovery Requests</div>
             <div className="text-lg font-bold text-[#7C1D32] mt-0.5">{aiSummary.totalRecommendationRequests}</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#FAF7F2]/60 border border-[#E8E0D5]/60">
-            <div className="text-[11px] text-[#6B5B5E]">Markets Served</div>
-            <div className="text-sm font-semibold text-[#1F1215] mt-1 flex items-center gap-2">
-              <span>🇮🇳 {aiSummary.marketBreakdown.IN || 0}</span>
-              <span>🇬🇧 {aiSummary.marketBreakdown.GB || 0}</span>
-            </div>
-          </div>
+
         </div>
       </div>
 
@@ -406,11 +372,13 @@ export default async function AdminPortalDashboard() {
             </Link>
           </div>
           <div className="space-y-2.5">
-            {catalogProducts.slice(0, 5).map((prod) => {
+            {!inventoryAvailable && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Inventory is unavailable. Open Inventory to retry.</p>}
+            {inventoryAvailable && catalogProducts.length === 0 && <p className="rounded-xl bg-[#FAF7F2] p-4 text-sm text-[#66545a]">Stock levels appear here when products are published.</p>}
+            {catalogProducts.map((prod) => {
               const availableUnits =
                 Array.isArray(prod.variants) && prod.variants.length > 0
-                  ? prod.variants.reduce((s: number, v: any) => s + (Number(v?.inventory_count) || 0), 0)
-                  : 10;
+                  ? prod.variants.reduce((s: number, v: { inventory_count: number }) => s + (Number(v?.inventory_count) || 0), 0)
+                  : 0;
               const prodImage = Array.isArray(prod.images) && prod.images.length > 0 ? prod.images[0] : null;
 
               return (
@@ -462,52 +430,6 @@ export default async function AdminPortalDashboard() {
           </div>
         </div>
 
-        {/* Audit Logs */}
-        <div className="p-5 sm:p-6 owner-panel space-y-4">
-          <h2 className="text-base font-bold text-[#1F1215] flex items-center gap-2 tracking-tight">
-            <ShieldAlert className="h-4 w-4 text-[#7C1D32]" />
-            <span>Security &amp; Operations Audit Log</span>
-          </h2>
-          <div className="space-y-2.5 text-xs">
-            {[
-              {
-                action: "ADMIN_AUTH_SECURED",
-                detail: "Dedicated administrative gateway initialized at /admin-portal",
-                time: "Live",
-              },
-              {
-                action: "ANTI_SELF_PROMOTION",
-                detail: "Database RLS policy enforced: ordinary users cannot elevate role",
-                time: "Enforced",
-              },
-              {
-                action: "EMAIL_NOTIFIER_ACTIVE",
-                detail: "Order and support emails use the store’s configured inbox.",
-                time: "Active",
-              },
-              {
-                action: "DUAL_CURRENCY_ISOLATION",
-                detail: "India (₹ Razorpay) and UK (£ Stripe) payment gateways separated",
-                time: "Active",
-              },
-            ].map((log, i) => (
-              <div
-                key={i}
-                className="p-3 rounded-xl bg-[#FAF7F2]/70 border border-[#E8E0D5]/80 flex justify-between items-center"
-              >
-                <div>
-                  <span className="font-mono text-[10px] font-medium text-[#7C1D32] bg-[#7C1D32]/10 px-2 py-0.5 rounded border border-[#7C1D32]/30">
-                    {log.action}
-                  </span>
-                  <div className="text-[#1F1215] mt-1 text-xs">{log.detail}</div>
-                </div>
-                <span className="text-[11px] text-[#6B5B5E] shrink-0 font-medium px-2 py-0.5 rounded-full bg-[#FFFFFF]/30 border border-[#E8E0D5]/60">
-                  {log.time}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

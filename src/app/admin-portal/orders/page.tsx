@@ -124,12 +124,12 @@ export default function AdminPortalOrdersPage() {
   }, [fetchOrders]);
 
   useEffect(() => {
-    if (!isLiveSync || selectedOrder) return;
+    if (!isLiveSync || selectedOrder || error) return;
     const interval = setInterval(() => {
       if (document.visibilityState === "visible") void fetchOrders(true);
     }, 4000);
     return () => clearInterval(interval);
-  }, [isLiveSync, selectedOrder, fetchOrders]);
+  }, [isLiveSync, selectedOrder, fetchOrders, error]);
 
   const handleSearchSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -213,23 +213,25 @@ export default function AdminPortalOrdersPage() {
           <button
             type="button"
             onClick={() => setIsLiveSync(!isLiveSync)}
+            disabled={Boolean(error)}
+            aria-pressed={isLiveSync && !error}
             className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
-              isLiveSync
+              isLiveSync && !error
                 ? "bg-emerald-50 border-emerald-500/50 text-emerald-800"
                 : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
             <span className="relative flex h-2 w-2">
-              {isLiveSync && (
+              {isLiveSync && !error && (
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               )}
               <span
                 className={`relative inline-flex rounded-full h-2 w-2 ${
-                  isLiveSync ? "bg-emerald-500" : "bg-zinc-600"
+                  isLiveSync && !error ? "bg-emerald-500" : "bg-zinc-600"
                 }`}
               ></span>
             </span>
-            <span>{isLiveSync ? "Live Auto-Sync (4s)" : "Sync Paused"}</span>
+            <span>{error ? "Sync unavailable" : isLiveSync ? "Auto-refresh on" : "Auto-refresh paused"}</span>
           </button>
 
           <button
@@ -249,6 +251,7 @@ export default function AdminPortalOrdersPage() {
             (status) => (
               <button
                 key={status}
+                type="button" aria-pressed={statusFilter === status}
                 onClick={() => setStatusFilter(status)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize whitespace-nowrap transition-colors ${
                   statusFilter === status
@@ -283,9 +286,11 @@ export default function AdminPortalOrdersPage() {
             Fetching real-time orders...
           </div>
         ) : error ? (
-          <div className="p-8 text-center text-xs text-rose-800">
-            <AlertCircle className="h-6 w-6 mx-auto mb-2 text-rose-500" />
-            {error}
+          <div className="p-8 text-center text-sm">
+            <p role="alert" className="text-rose-800">
+              <AlertCircle className="size-6 mx-auto mb-2" aria-hidden="true" /> {error}
+            </p>
+            <button type="button" className="atelier-text-link mt-3" onClick={() => void fetchOrders()}>Try again</button>
           </div>
         ) : orders.length === 0 ? (
           <div className="p-16 text-center text-xs text-[#6B5B5E] space-y-2">
