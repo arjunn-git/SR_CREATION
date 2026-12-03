@@ -78,7 +78,7 @@ const rootStructuredData = {
 import { MarketProvider } from "@/lib/context/MarketContext";
 import { CartProvider } from "@/lib/context/CartContext";
 import { WishlistProvider } from "@/lib/context/WishlistContext";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { StoreAnalytics } from "@/components/analytics/StoreAnalytics";
 import { StorefrontSupport } from "@/components/layout/StorefrontSupport";
 
 export default function RootLayout({
@@ -93,7 +93,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData(rootStructuredData) }}
         />
-        <GoogleAnalytics />
+        <StoreAnalytics />
         <MarketProvider>
           <CartProvider>
             <WishlistProvider>

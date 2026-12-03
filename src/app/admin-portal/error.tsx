@@ -28,12 +28,12 @@ export default function AdminPortalError({
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg bg-[#FFFFFF]/50 border border-[#E8E0D5] rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl text-center space-y-6">
-        <div className="h-16 w-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+        <div className="h-16 w-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-800 flex items-center justify-center">
           <AlertTriangle className="h-8 w-8" />
         </div>
 
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wider">
             <ShieldAlert className="h-3.5 w-3.5" />
             <span>Operations Center Safeguard</span>
           </div>
@@ -46,7 +46,7 @@ export default function AdminPortalError({
         </div>
 
         {error.message && (
-          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-left text-xs font-mono text-amber-200/80 break-all overflow-x-auto max-h-32">
+          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-left text-xs font-mono text-amber-800 break-all overflow-x-auto max-h-32">
             <span className="text-[#6B5B5E] font-sans block mb-1 font-semibold uppercase text-[10px]">
               Diagnostic Trace:
             </span>
@@ -63,7 +63,7 @@ export default function AdminPortalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#461224] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 flex items-center justify-center gap-2"
           >
             <RefreshCw className="h-4 w-4" />
             <span>Recover Operations</span>
@@ -80,7 +80,7 @@ export default function AdminPortalError({
           <button
             type="button"
             onClick={handleSignOut}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/60 text-xs font-semibold transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold transition-all flex items-center justify-center gap-2"
           >
             <LogOut className="h-4 w-4" />
             <span>Sign Out</span>

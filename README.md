@@ -12,15 +12,16 @@ The Agra storefront sells festive wear, casual clothing, and school and college 
 3. **Customer sign-in.** In Supabase Auth, enable email login and include `{{ .Token }}` in the passwordless email template so customers receive the six-digit code. Configure the production site URL and the callback URL `/auth/callback` if using Google or Apple sign-in.
 4. **Payments.** For INR orders set `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`; register the `payment.captured` and `order.paid` webhook at `/api/webhooks/razorpay`. For GBP orders set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`; register `checkout.session.completed` and `checkout.session.async_payment_succeeded` at `/api/webhooks/stripe`. Verify the full payment flow using provider test credentials in a staging project. Investigate any outstanding payments created before this migration in the provider dashboard before marking them fulfilled.
 5. **Shopping assistant.** Set one of `OPENAI_API_KEY`, `GEMINI_API_KEY`, or `GROQ_API_KEY` to enable streaming model responses. Optionally set `AI_PROVIDER` to `openai`, `gemini`, or `groq` and choose `AI_MODEL`. The assistant uses catalog matching and store links when a provider is unavailable. Order lookup requires a verified customer session and uses that customer's saved orders.
-6. **Redeploy.** Open the owner portal. Publish products, confirm prices and initial stock, then place a staging order and verify it arrives in **Orders Console**. Configure email delivery separately if you want order notifications in addition to the portal.
+6. **Analytics.** The storefront loads Google Tag Manager container `GTM-N234BNJ9`, which publishes to GA4 property `G-M57DQ68PWF`. To use another container, set `NEXT_PUBLIC_GTM_CONTAINER_ID` and its corresponding `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Use Tag Assistant or GA4 Realtime to confirm storefront events after deployment.
+7. **Redeploy.** Open the owner portal. Publish products, confirm prices and initial stock, then place a staging order and verify it arrives in **Orders**. Configure email delivery separately if you want order notifications in addition to the portal.
 
 ## Owner workflows
 
-- **Product Catalog** and **Add Product** manage images, prices, variants, availability, and publication. Archive products to hide them while preserving order history.
+- **Products** and **Add product** manage images, prices, variants, availability, and publication. Archive products to hide them while preserving order history.
 - **Collections** adds, edits, and hides storefront categories.
-- **Inventory Levels** adjusts stock with a recorded reason.
-- **Orders Console** refreshes automatically. Open an order to see payment status and items, set fulfillment status, or add tracking. Cancelling an unpaid order releases stock reserved by that order.
-- **Storefront settings** edits homepage copy, the Instagram link, and outlet details.
+- **Inventory** adjusts stock with a recorded reason.
+- **Orders** refreshes automatically. Open an order to see payment status and items, set fulfillment status, or add tracking. Cancelling an unpaid order releases stock reserved by that order.
+- **Storefront settings** edits homepage copy, the Instagram link, outlet details, and the browser tab icon.
 
 ## Local development
 

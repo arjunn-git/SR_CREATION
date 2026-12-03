@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Camera, MapPin, Scissors, Shirt } from "lucide-react";
+import { MapPin, Scissors, Shirt } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -130,7 +130,7 @@ export default async function Home() {
               </Link>
             ))}
           </div>
-          <div className="atelier-category-links" aria-label="More collections">
+          <div className="atelier-category-links" role="group" aria-label="More collections">
             {[
               { slug: "party-wear", label: "Party wear" },
               { slug: "jeans-bottomwear", label: "Jeans & bottomwear" },
@@ -192,7 +192,7 @@ export default async function Home() {
               <h2 id="stores-title" className="atelier-display">Find us <em>in Agra.</em></h2>
               <p className="atelier-store-intro">Browse the collections and talk to us about fittings and custom orders at either of our outlets.</p>
               <a className="atelier-text-link atelier-instagram" href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">
-                <Camera aria-hidden="true" /> Follow on Instagram
+                <Image src="/brand/instagram.svg" width={20} height={20} alt="" /> Follow on Instagram
               </a>
             </div>
             <div className="atelier-outlets">

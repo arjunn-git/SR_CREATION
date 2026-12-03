@@ -91,13 +91,13 @@ export default function AdminPortalCustomersPage() {
         <div>
           <div className="flex items-center gap-2 text-xs text-[#7C1D32] font-semibold uppercase tracking-wider mb-1">
             <Users className="h-4 w-4" />
-            <span>Registered Customer Intelligence</span>
+            <span>Customer records</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-            Customer Profiles &amp; Addresses
+            Customers
           </h1>
           <p className="text-xs text-[#6B5B5E] mt-1">
-            View full verified profile details, complete shipping addresses, profile completion status, and lifetime purchase metrics.
+            Find customer details, saved addresses and order totals.
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export default function AdminPortalCustomersPage() {
       </div>
 
       {/* Filters and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 shadow-lg">
+      <div className="flex flex-col sm:flex-row items-stretch justify-between gap-3 p-3.5 sm:p-4 owner-panel">
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#E8E0D5] text-xs">
             {(["ALL", "COMPLETE", "INCOMPLETE"] as const).map((tab) => (
@@ -147,14 +147,14 @@ export default function AdminPortalCustomersPage() {
       </div>
 
       {/* Customer Directory Table */}
-      <div className="rounded-2xl border border-[#E8E0D5]/80 bg-[#0C131C] overflow-hidden shadow-xl">
+      <div className="owner-panel overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-[#6B5B5E]">
             <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#7C1D32]" />
             Fetching verified customer accounts and saved addresses...
           </div>
         ) : error ? (
-          <div className="p-8 text-center text-xs text-rose-400">
+          <div className="p-8 text-center text-xs text-rose-800">
             <AlertCircle className="h-6 w-6 mx-auto mb-2 text-rose-500" />
             {error}
           </div>
@@ -164,27 +164,27 @@ export default function AdminPortalCustomersPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
-                <tr>
-                  <th className="py-3 px-4 font-semibold">Customer</th>
-                  <th className="py-3 px-4 font-semibold">Contact Info</th>
-                  <th className="py-3 px-4 font-semibold">Profile Status</th>
-                  <th className="py-3 px-4 font-semibold">Primary Address</th>
-                  <th className="py-3 px-4 font-semibold">Orders &amp; Spend</th>
-                  <th className="py-3 px-4 text-right font-semibold">Actions</th>
+            <table role="table" aria-label="Customers" className="owner-responsive-table w-full text-left text-xs">
+              <thead role="rowgroup" className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
+                <tr role="row">
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Customer</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Contact Info</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Profile Status</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Primary Address</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Orders &amp; Spend</th>
+                  <th role="columnheader" className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E0D5]/40">
+              <tbody role="rowgroup" className="divide-y divide-[#E8E0D5]/40">
                 {filtered.map((c) => {
                   const isExpanded = expandedId === c.id;
                   const hasAddress = c.street_address || c.city || c.postal_code;
 
                   return (
                     <Fragment key={c.id}>
-                      <tr className={`hover:bg-[#FFFFFF]/30 transition-colors ${isExpanded ? "bg-[#FFFFFF]/20" : ""}`}>
+                      <tr role="row" className={`hover:bg-[#FFFFFF]/30 transition-colors ${isExpanded ? "bg-[#FFFFFF]/20" : ""}`}>
                         {/* Customer Name & Role */}
-                        <td className="py-4 px-4">
+                        <td role="cell" className="py-4 px-4">
                           <div className="font-bold text-[#1F1215] text-sm flex items-center gap-2">
                             <span>{c.full_name || "Guest Account"}</span>
                             {c.role === "admin" && (
@@ -203,32 +203,32 @@ export default function AdminPortalCustomersPage() {
                         </td>
 
                         {/* Contact Info */}
-                        <td className="py-4 px-4 space-y-1">
+                        <td role="cell" className="py-4 px-4 space-y-1"><span className="owner-mobile-label" aria-hidden="true">Contact</span><div className="owner-cell-value">
                           <div className="flex items-center gap-1.5 text-[#1F1215]">
                             <Mail className="h-3.5 w-3.5 text-[#7C1D32]" />
                             <span className="font-medium">{c.email}</span>
                           </div>
                           {c.phone_number ? (
                             <div className="flex items-center gap-1.5 text-xs text-[#6B5B5E]">
-                              <Phone className="h-3 w-3 text-emerald-400" />
+                              <Phone className="h-3 w-3 text-emerald-800" />
                               <span className="font-mono">{c.phone_number}</span>
                             </div>
                           ) : (
-                            <div className="text-[11px] text-amber-400">Phone missing</div>
+                            <div className="text-[11px] text-amber-800">Phone missing</div>
                           )}
-                        </td>
+                        </div></td>
 
                         {/* Profile Status */}
-                        <td className="py-4 px-4">
+                        <td role="cell" className="py-4 px-4"><span className="owner-mobile-label" aria-hidden="true">Profile</span><div className="owner-cell-value">
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between text-[11px]">
                               <span className="font-semibold text-[#1F1215]">
                                 {c.is_profile_complete ? "100% Complete" : `${c.profile_completion_percentage || 0}%`}
                               </span>
                               {c.is_profile_complete ? (
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800" />
                               ) : (
-                                <AlertCircle className="h-3.5 w-3.5 text-amber-400" />
+                                <AlertCircle className="h-3.5 w-3.5 text-amber-800" />
                               )}
                             </div>
                             <div className="h-1.5 w-28 bg-[#FAF7F2] rounded-full overflow-hidden border border-[#E8E0D5]">
@@ -243,10 +243,10 @@ export default function AdminPortalCustomersPage() {
                               {c.is_profile_complete ? "Eligible for checkout" : "Profile incomplete"}
                             </div>
                           </div>
-                        </td>
+                        </div></td>
 
                         {/* Primary Address */}
-                        <td className="py-4 px-4 max-w-xs">
+                        <td role="cell" className="py-4 px-4 max-w-xs"><span className="owner-mobile-label" aria-hidden="true">Address</span><div className="owner-cell-value">
                           {hasAddress ? (
                             <div className="space-y-0.5 text-xs">
                               <div className="text-[#1F1215] font-medium truncate">
@@ -264,31 +264,31 @@ export default function AdminPortalCustomersPage() {
                           ) : (
                             <span className="text-[11px] text-[#6B5B5E] italic">No address on file</span>
                           )}
-                        </td>
+                        </div></td>
 
                         {/* Orders & Lifetime Spend */}
-                        <td className="py-4 px-4">
+                        <td role="cell" className="py-4 px-4"><span className="owner-mobile-label" aria-hidden="true">Orders and spend</span><div className="owner-cell-value">
                           <div className="font-bold text-[#1F1215] flex items-center gap-1.5">
                             <ShoppingBag className="h-3.5 w-3.5 text-[#7C1D32]" />
                             <span>{c.orders_count || 0} order(s)</span>
                           </div>
                           {c.total_spent_inr > 0 && (
-                            <div className="text-[11px] text-emerald-400 font-semibold">
+                            <div className="text-[11px] text-emerald-800 font-semibold">
                               ₹{c.total_spent_inr.toLocaleString("en-IN")}
                             </div>
                           )}
                           {c.total_spent_gbp > 0 && (
-                            <div className="text-[11px] text-emerald-400 font-semibold">
+                            <div className="text-[11px] text-emerald-800 font-semibold">
                               £{c.total_spent_gbp.toFixed(2)}
                             </div>
                           )}
                           {c.total_spent_inr === 0 && c.total_spent_gbp === 0 && (
                             <div className="text-[10px] text-[#6B5B5E]">No spend yet</div>
                           )}
-                        </td>
+                        </div></td>
 
                         {/* Actions */}
-                        <td className="py-4 px-4 text-right">
+                        <td role="cell" className="py-4 px-4 text-right">
                           <button
                             type="button"
                             onClick={() => setExpandedId(isExpanded ? null : c.id)}
@@ -302,8 +302,8 @@ export default function AdminPortalCustomersPage() {
 
                       {/* Expanded Details Row */}
                       {isExpanded && (
-                        <tr className="bg-[#0b131e] border-y border-[#E8E0D5]">
-                          <td colSpan={6} className="p-4 sm:p-5">
+                        <tr role="row" className="bg-[#f3e9dd] border-y border-[#E8E0D5]">
+                          <td role="cell" colSpan={6} className="p-4 sm:p-5">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                               {/* 1. Profile & Verification Details */}
                               <div className="rounded-xl border border-[#E8E0D5] bg-[#FFFFFF]/20 p-4 space-y-3">
@@ -332,11 +332,11 @@ export default function AdminPortalCustomersPage() {
                                   <div className="flex items-center gap-2">
                                     <span className="font-mono text-[#1F1215]">{c.phone_number || "Not provided"}</span>
                                     {c.phone_verified ? (
-                                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-800 border border-emerald-500/30">
                                         Verified
                                       </span>
                                     ) : c.phone_number ? (
-                                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-800 border border-amber-500/30">
                                         Unverified
                                       </span>
                                     ) : null}
@@ -405,7 +405,7 @@ export default function AdminPortalCustomersPage() {
                                   </div>
                                   <div className="bg-[#FAF7F2] p-2.5 rounded-lg border border-[#E8E0D5]">
                                     <div className="text-[10px] text-[#6B5B5E]">Profile Setup</div>
-                                    <div className="text-base font-bold text-emerald-400">
+                                    <div className="text-base font-bold text-emerald-800">
                                       {c.profile_completion_percentage || (c.is_profile_complete ? 100 : 50)}%
                                     </div>
                                   </div>

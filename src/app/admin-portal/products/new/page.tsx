@@ -270,12 +270,13 @@ export default function AdminPortalNewProductPage() {
   };
 
   return (
-    <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-6">
+    <div className="owner-product-form py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-4">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <Link
             href="/admin-portal/products"
+              aria-label="Back to products"
             className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -288,13 +289,13 @@ export default function AdminPortalNewProductPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setStatus("draft")}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               status === "draft"
-                ? "bg-amber-950/60 border-amber-600 text-amber-300"
+                ? "bg-amber-50 border-amber-200 text-amber-800"
                 : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
@@ -315,15 +316,15 @@ export default function AdminPortalNewProductPage() {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-950/40 border border-red-800 text-xs text-red-200 flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 text-rose-800 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* 1. General Product Information */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <Tag className="h-4 w-4 text-[#7C1D32]" />
             <span>General Information</span>
@@ -331,44 +332,44 @@ export default function AdminPortalNewProductPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5 md:col-span-2">
-              <label className="text-xs font-semibold text-[#1F1215]">Product Name *</label>
-              <input
+              <label htmlFor="product-product-name" className="text-xs font-semibold text-[#1F1215]">Product Name *</label>
+              <input id="product-product-name"
                 type="text"
                 required
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
-                placeholder="e.g. One Acoustic Pro Studio Edition"
+                placeholder="e.g. Embroidered Festive Lehenga"
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">URL Slug *</label>
-              <input
+              <label htmlFor="product-url-slug" className="text-xs font-semibold text-[#1F1215]">URL Slug *</label>
+              <input id="product-url-slug"
                 type="text"
                 required
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="e.g. one-acoustic-pro"
+                placeholder="e.g. embroidered-festive-lehenga"
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#7C1D32] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Base SKU *</label>
-              <input
+              <label htmlFor="product-base-sku" className="text-xs font-semibold text-[#1F1215]">Base SKU *</label>
+              <input id="product-base-sku"
                 type="text"
                 required
                 value={sku}
                 onChange={(e) => handleSkuChange(e.target.value)}
-                placeholder="e.g. OAP-PRO-001"
+                placeholder="e.g. SRC-LEHENGA-001"
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Category</label>
-              <select
+              <label htmlFor="product-category" className="text-xs font-semibold text-[#1F1215]">Category</label>
+              <select id="product-category"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
@@ -395,12 +396,12 @@ export default function AdminPortalNewProductPage() {
             </div>
 
             <div className="space-y-1.5 md:col-span-2">
-              <label className="text-xs font-semibold text-[#1F1215]">Full Description</label>
-              <textarea
+              <label htmlFor="product-full-description" className="text-xs font-semibold text-[#1F1215]">Full Description</label>
+              <textarea id="product-full-description"
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Detailed craftsmanship, materials, technical specifications, and key features..."
+                placeholder="Include fabric, fit, sizing and care information."
                 className="w-full p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
@@ -408,7 +409,7 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 2. Media Uploads */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <ImageIcon className="h-4 w-4 text-[#7C1D32]" />
             <span>Product Media &amp; Imagery</span>
@@ -423,8 +424,9 @@ export default function AdminPortalNewProductPage() {
                 <img src={imgUrl} alt={`Product ${i + 1}`} className="h-full w-full object-cover" />
                 <button
                   type="button"
+                  aria-label={`Remove photo ${i + 1}`}
                   onClick={() => handleRemoveImage(i)}
-                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-red-950/80 text-red-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2 p-2.5 rounded-lg bg-rose-50 text-rose-800 opacity-100 transition-opacity"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -454,10 +456,10 @@ export default function AdminPortalNewProductPage() {
           <div className="flex items-center gap-2 pt-2">
             <input
               type="url"
-              placeholder="Or paste an image URL (e.g. https://...)..."
+              placeholder="Paste an image URL"
               value={imageUrlInput}
               onChange={(e) => setImageUrlInput(e.target.value)}
-              className="flex-1 h-10 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
+              className="min-w-0 flex-1 h-10 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
             />
             <button
               type="button"
@@ -470,7 +472,7 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 3. Dual-Market Pricing & Economics */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <DollarSign className="h-4 w-4 text-[#7C1D32]" />
             <span>Dual-Market Pricing &amp; Profit Margins</span>
@@ -483,8 +485,8 @@ export default function AdminPortalNewProductPage() {
                 India Market (₹ INR)
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#1F1215]">Selling Price (₹) *</label>
-                <input
+                <label htmlFor="product-selling-price-inr" className="text-[11px] font-semibold text-[#1F1215]">Selling Price (₹) *</label>
+                <input id="product-selling-price-inr"
                   type="number"
                   required
                   min={0}
@@ -496,8 +498,8 @@ export default function AdminPortalNewProductPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (₹)</label>
-                <input
+                <label htmlFor="product-compare-at-price-inr" className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (₹)</label>
+                <input id="product-compare-at-price-inr"
                   type="number"
                   min={0}
                   step={1}
@@ -510,10 +512,10 @@ export default function AdminPortalNewProductPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#6B5B5E]">
+                <label htmlFor="product-dropship-cost-price-inr" className="text-[11px] font-semibold text-[#6B5B5E]">
                   Dropship Cost Price (₹)
                 </label>
-                <input
+                <input id="product-dropship-cost-price-inr"
                   type="number"
                   min={0}
                   step={1}
@@ -531,8 +533,8 @@ export default function AdminPortalNewProductPage() {
                 United Kingdom Market (£ GBP)
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#1F1215]">Selling Price (£) *</label>
-                <input
+                <label htmlFor="product-selling-price-gbp" className="text-[11px] font-semibold text-[#1F1215]">Selling Price (£) *</label>
+                <input id="product-selling-price-gbp"
                   type="number"
                   required
                   min={0}
@@ -544,8 +546,8 @@ export default function AdminPortalNewProductPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (£)</label>
-                <input
+                <label htmlFor="product-compare-at-price-gbp" className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (£)</label>
+                <input id="product-compare-at-price-gbp"
                   type="number"
                   min={0}
                   step={0.01}
@@ -558,10 +560,10 @@ export default function AdminPortalNewProductPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#6B5B5E]">
+                <label htmlFor="product-dropship-cost-price-gbp" className="text-[11px] font-semibold text-[#6B5B5E]">
                   Dropship Cost Price (£)
                 </label>
-                <input
+                <input id="product-dropship-cost-price-gbp"
                   type="number"
                   min={0}
                   step={0.01}
@@ -576,7 +578,7 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 4. Dropshipping & Market Controls */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <Truck className="h-4 w-4 text-[#7C1D32]" />
             <span>Dropshipping &amp; Regional Logistics</span>
@@ -584,19 +586,19 @@ export default function AdminPortalNewProductPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Assigned Supplier</label>
-              <input
+              <label htmlFor="product-assigned-supplier" className="text-xs font-semibold text-[#1F1215]">Assigned Supplier</label>
+              <input id="product-assigned-supplier"
                 type="text"
                 value={supplierName}
                 onChange={(e) => setSupplierName(e.target.value)}
-                placeholder="e.g. ShenZhen Precision Acoustic Factory #4"
+                placeholder="e.g. Agra textile supplier"
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Fulfillment &amp; Shipping Policy</label>
-              <input
+              <label htmlFor="product-fulfillment-amp-shipping-policy" className="text-xs font-semibold text-[#1F1215]">Fulfillment &amp; Shipping Policy</label>
+              <input id="product-fulfillment-amp-shipping-policy"
                 type="text"
                 value={shippingInfo}
                 onChange={(e) => setShippingInfo(e.target.value)}
@@ -605,7 +607,7 @@ export default function AdminPortalNewProductPage() {
               />
             </div>
 
-            <div className="flex items-center gap-6 pt-2 md:col-span-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-2 md:col-span-2">
               <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F1215]">
                 <input
                   type="checkbox"
@@ -626,12 +628,12 @@ export default function AdminPortalNewProductPage() {
                 <span>Available for Customers in United Kingdom (£ GBP)</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-300">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-800">
                 <input
                   type="checkbox"
                   checked={isTestData}
                   onChange={(e) => setIsTestData(e.target.checked)}
-                  className="rounded border-amber-800 text-amber-500 focus:ring-0"
+                  className="rounded border-amber-200 text-amber-500 focus:ring-0"
                 />
                 <span>Mark as Development Test Record (Visible in UK Test Suite)</span>
               </label>
@@ -640,7 +642,7 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 5. Product Variants & SKU Matrix */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
               <Package className="h-4 w-4 text-[#7C1D32]" />
@@ -660,22 +662,22 @@ export default function AdminPortalNewProductPage() {
             {variants.map((v, i) => (
               <div
                 key={i}
-                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 items-end"
+                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3 items-end"
               >
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">Variant Name</label>
-                  <input
+                  <label htmlFor={`variant-variant-name-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">Variant Name</label>
+                  <input id={`variant-variant-name-${i}`}
                     type="text"
                     value={v.name}
                     onChange={(e) => handleVariantChange(i, "name", e.target.value)}
-                    placeholder="e.g. Obsidian Black"
+                    placeholder="e.g. Burgundy / M"
                     className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">SKU</label>
-                  <input
+                  <label htmlFor={`variant-sku-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">SKU</label>
+                  <input id={`variant-sku-${i}`}
                     type="text"
                     value={v.sku}
                     onChange={(e) => handleVariantChange(i, "sku", e.target.value.toUpperCase())}
@@ -685,8 +687,8 @@ export default function AdminPortalNewProductPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">₹ Price Adj.</label>
-                  <input
+                  <label htmlFor={`variant-inr-price-adj-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">₹ Price Adj.</label>
+                  <input id={`variant-inr-price-adj-${i}`}
                     type="number"
                     value={v.price_inr_adjustment}
                     onChange={(e) =>
@@ -697,8 +699,8 @@ export default function AdminPortalNewProductPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">£ Price Adj.</label>
-                  <input
+                  <label htmlFor={`variant-gbp-price-adj-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">£ Price Adj.</label>
+                  <input id={`variant-gbp-price-adj-${i}`}
                     type="number"
                     step={0.01}
                     value={v.price_gbp_adjustment}
@@ -710,8 +712,8 @@ export default function AdminPortalNewProductPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">Stock Qty</label>
-                  <input
+                  <label htmlFor={`variant-stock-qty-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">Stock Qty</label>
+                  <input id={`variant-stock-qty-${i}`}
                     type="number"
                     min={0}
                     value={v.inventory_count}
@@ -723,8 +725,8 @@ export default function AdminPortalNewProductPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#6B5B5E] uppercase">Low Alert</label>
-                  <input
+                  <label htmlFor={`variant-low-alert-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">Low Alert</label>
+                  <input id={`variant-low-alert-${i}`}
                     type="number"
                     min={1}
                     value={v.low_stock_threshold}
@@ -738,9 +740,10 @@ export default function AdminPortalNewProductPage() {
                 <div className="flex items-center justify-end pb-1">
                   <button
                     type="button"
+                    aria-label={`Remove variant ${i + 1}`}
                     onClick={() => handleRemoveVariant(i)}
                     disabled={variants.length <= 1}
-                    className="p-2 rounded-lg bg-red-950/40 text-red-300 hover:bg-red-900/60 disabled:opacity-30 transition-all"
+                    className="p-2 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-100 disabled:opacity-30 transition-all"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -751,7 +754,7 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 6. SEO Metadata */}
-        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+        <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <Globe className="h-4 w-4 text-[#7C1D32]" />
             <span>Search Engine Optimization (SEO)</span>
@@ -759,19 +762,19 @@ export default function AdminPortalNewProductPage() {
 
           <div className="grid grid-cols-1 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Meta Title</label>
-              <input
+              <label htmlFor="product-meta-title" className="text-xs font-semibold text-[#1F1215]">Meta Title</label>
+              <input id="product-meta-title"
                 type="text"
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
-                placeholder="e.g. One Acoustic Pro — Premium Studio Audio | Shri Radha Creation"
+                placeholder="e.g. Embroidered Festive Lehenga | Shri Radha Creation"
                 className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215]">Meta Description</label>
-              <textarea
+              <label htmlFor="product-meta-description" className="text-xs font-semibold text-[#1F1215]">Meta Description</label>
+              <textarea id="product-meta-description"
                 rows={2}
                 value={seoDescription}
                 onChange={(e) => setSeoDescription(e.target.value)}
@@ -793,7 +796,7 @@ export default function AdminPortalNewProductPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#461224] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
           >
             {isSubmitting ? (
               <RefreshCw className="h-4 w-4 animate-spin" />

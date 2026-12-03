@@ -49,9 +49,9 @@ export default function PrivacyPage() {
 
             <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-2">
               <Eye className="h-6 w-6 text-[#7C1D32]" />
-              <h3 className="text-sm font-bold text-[#1F1215]">No Third-Party Ad Tracking</h3>
+              <h3 className="text-sm font-bold text-[#1F1215]">Store usage analytics</h3>
               <p className="text-xs text-[#6B5B5E]">
-                Your personal details, email, and phone numbers are never rented, sold, or shared with advertisers.
+                We use Google Analytics to understand how visitors use the storefront. Analytics may use cookies and browser information.
               </p>
             </div>
 

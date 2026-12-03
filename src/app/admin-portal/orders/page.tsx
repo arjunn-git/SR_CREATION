@@ -72,6 +72,14 @@ export default function AdminPortalOrdersPage() {
 
   // Inspect Modal
   const [selectedOrder, setSelectedOrder] = useState<AdminOrder | null>(null);
+  const orderDialog = useRef<HTMLDialogElement>(null);
+  const currentOrderId = selectedOrder?.id;
+  useEffect(() => {
+    const dialog = orderDialog.current;
+    if (!currentOrderId || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [currentOrderId]);
   const [nextStatus, setNextStatus] = useState<string>("");
   const [trackingNumber, setTrackingNumber] = useState<string>("");
   const [carrierName, setCarrierName] = useState<string>("");
@@ -191,13 +199,13 @@ export default function AdminPortalOrdersPage() {
         <div>
           <div className="flex items-center gap-2 text-xs text-[#7C1D32] font-semibold uppercase tracking-wider mb-1">
             <ShoppingBag className="h-4 w-4" />
-            <span>Shri Radha Creation Orders Stream</span>
+            <span>Order management</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-            Order Fulfillment &amp; Dispatch Console
+            Orders
           </h1>
           <p className="text-xs text-[#6B5B5E] mt-1">
-            Track customer checkout orders, manage dispatch transitions, and view real-time customer activity stream.
+            Review payments, update fulfilment and add tracking details.
           </p>
         </div>
 
@@ -207,7 +215,7 @@ export default function AdminPortalOrdersPage() {
             onClick={() => setIsLiveSync(!isLiveSync)}
             className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
               isLiveSync
-                ? "bg-emerald-950/40 border-emerald-500/50 text-emerald-300"
+                ? "bg-emerald-50 border-emerald-500/50 text-emerald-800"
                 : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
@@ -234,23 +242,9 @@ export default function AdminPortalOrdersPage() {
         </div>
       </div>
 
-      {/* Live Telemetry & Activity Stream */}
-      <LiveActivityMonitor
-        onOrderClick={(orderNum) => {
-          setSearch(orderNum);
-          const params = new URLSearchParams();
-          params.set("q", orderNum);
-          fetch(`/api/admin/orders?${params.toString()}`)
-            .then((r) => r.json())
-            .then((d) => {
-              if (d.orders) setOrders(d.orders);
-            });
-        }}
-      />
-
       {/* Filters and search */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 shadow-lg">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none">
+      <div className="flex flex-col md:flex-row items-stretch justify-between gap-3 p-3.5 sm:p-4 owner-panel">
+        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           {["all", "pending_payment", "processing", "shipped", "delivered", "cancelled"].map(
             (status) => (
               <button
@@ -273,22 +267,23 @@ export default function AdminPortalOrdersPage() {
           <input
             type="text"
             value={search}
+            aria-label="Search orders"
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by order #, name, email..."
+            placeholder="Search by order reference"
             className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]/60 focus:ring-1 focus:ring-[#7C1D32]/30"
           />
         </form>
       </div>
 
       {/* Orders Table */}
-      <div className="rounded-2xl border border-[#E8E0D5]/80 bg-[#0C131C] overflow-hidden shadow-xl">
+      <div className="owner-panel overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-[#6B5B5E]">
             <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#7C1D32]" />
             Fetching real-time orders...
           </div>
         ) : error ? (
-          <div className="p-8 text-center text-xs text-rose-400">
+          <div className="p-8 text-center text-xs text-rose-800">
             <AlertCircle className="h-6 w-6 mx-auto mb-2 text-rose-500" />
             {error}
           </div>
@@ -300,21 +295,21 @@ export default function AdminPortalOrdersPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
-                <tr>
-                  <th className="py-3 px-4 font-semibold">Order Ref</th>
-                  <th className="py-3 px-4 font-semibold">Customer Details</th>
-                  <th className="py-3 px-4 font-semibold">Market</th>
-                  <th className="py-3 px-4 font-semibold">Items</th>
-                  <th className="py-3 px-4 font-semibold">Total Amount</th>
-                  <th className="py-3 px-4 font-semibold">Payment</th>
-                  <th className="py-3 px-4 font-semibold">Fulfillment Status</th>
-                  <th className="py-3 px-4 font-semibold">Created</th>
-                  <th className="py-3 px-4 text-right font-semibold">Actions</th>
+            <table role="table" aria-label="Orders" className="owner-responsive-table w-full text-left text-xs">
+              <thead role="rowgroup" className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
+                <tr role="row">
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Order Ref</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Customer Details</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Market</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Items</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Total Amount</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Payment</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Fulfillment Status</th>
+                  <th role="columnheader" className="py-3 px-4 font-semibold">Created</th>
+                  <th role="columnheader" className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E0D5]/40">
+              <tbody role="rowgroup" className="divide-y divide-[#E8E0D5]/40">
                 {orders.map((ord) => {
                   const customerName =
                     ord.shipping_address?.recipientName ||
@@ -325,11 +320,11 @@ export default function AdminPortalOrdersPage() {
                   const customerEmail = ord.customer_email || ord.customer?.email || "";
 
                   return (
-                    <tr key={ord.id} className="hover:bg-[#FFFFFF]/20 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-medium text-[#7C1D32]">
+                    <tr role="row" key={ord.id} className="hover:bg-[#FFFFFF]/20 transition-colors">
+                      <td role="cell" className="py-3.5 px-4 font-mono font-medium text-[#7C1D32]">
                         {ord.order_number}
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td role="cell" className="py-3.5 px-4"><span className="owner-mobile-label" aria-hidden="true">Customer</span><div className="owner-cell-value">
                         <div className="font-medium text-[#1F1215]">{customerName}</div>
                         {customerEmail && (
                           <div className="text-[11px] text-[#6B5B5E]">{customerEmail}</div>
@@ -339,8 +334,8 @@ export default function AdminPortalOrdersPage() {
                             {ord.shipping_address.phone}
                           </div>
                         )}
-                      </td>
-                      <td className="py-3.5 px-4 text-[#6B5B5E]">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4 text-[#6B5B5E]"><span className="owner-mobile-label" aria-hidden="true">Market</span><div className="owner-cell-value">
                         {ord.currency === "GBP" ? (
                           <span className="inline-flex items-center gap-1 font-medium text-[#1F1215]">
                             🇬🇧 UK (£)
@@ -350,8 +345,8 @@ export default function AdminPortalOrdersPage() {
                             🇮🇳 India (₹)
                           </span>
                         )}
-                      </td>
-                      <td className="py-3.5 px-4 text-[#6B5B5E]">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4 text-[#6B5B5E]"><span className="owner-mobile-label" aria-hidden="true">Items</span><div className="owner-cell-value">
                         {ord.items && ord.items.length > 0 ? (
                           <span>
                             {ord.items.length} item{ord.items.length > 1 ? "s" : ""}
@@ -359,44 +354,44 @@ export default function AdminPortalOrdersPage() {
                         ) : (
                           <span>1 item</span>
                         )}
-                      </td>
-                      <td className="py-3.5 px-4 font-semibold text-[#1F1215]">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4 font-semibold text-[#1F1215]"><span className="owner-mobile-label" aria-hidden="true">Total</span><div className="owner-cell-value">
                         {ord.currency === "INR"
                           ? `₹${Number(ord.total_amount).toLocaleString("en-IN")}`
                           : `£${Number(ord.total_amount).toFixed(2)}`}
-                      </td>
-                      <td className="py-3.5 px-4">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4"><span className="owner-mobile-label" aria-hidden="true">Payment</span><div className="owner-cell-value">
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase ${
                             ord.payment_status === "succeeded"
-                              ? "bg-emerald-950/40 text-emerald-300 border border-emerald-800/50"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                               : ord.payment_status === "failed"
-                              ? "bg-rose-950/40 text-rose-300 border border-rose-800/50"
-                              : "bg-amber-950/40 text-amber-300 border border-amber-800/50"
+                              ? "bg-rose-50 text-rose-800 border border-rose-200"
+                              : "bg-amber-50 text-amber-800 border border-amber-200"
                           }`}
                         >
                           {ord.payment_status}
                         </span>
-                      </td>
-                      <td className="py-3.5 px-4">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4"><span className="owner-mobile-label" aria-hidden="true">Fulfilment</span><div className="owner-cell-value">
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                             ord.status === "delivered"
-                              ? "bg-emerald-950/40 text-emerald-300 border border-emerald-800/50"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                               : ord.status === "shipped"
-                              ? "bg-sky-950/40 text-sky-300 border border-sky-800/50"
+                              ? "bg-sky-50 text-sky-800 border border-sky-200"
                               : ord.status === "cancelled"
-                              ? "bg-rose-950/40 text-rose-300 border border-rose-800/50"
-                              : "bg-amber-950/40 text-amber-300 border border-amber-800/50"
+                              ? "bg-rose-50 text-rose-800 border border-rose-200"
+                              : "bg-amber-50 text-amber-800 border border-amber-200"
                           }`}
                         >
                           {ord.status.replace("_", " ")}
                         </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-[#6B5B5E] whitespace-nowrap">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4 text-[#6B5B5E] whitespace-nowrap"><span className="owner-mobile-label" aria-hidden="true">Created</span><div className="owner-cell-value">
                         {ord.created_at ? new Date(ord.created_at).toLocaleDateString() : "—"}
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
+                      </div></td>
+                      <td role="cell" className="py-3.5 px-4 text-right">
                         <button
                           type="button"
                           onClick={() => openOrderModal(ord)}
@@ -416,9 +411,24 @@ export default function AdminPortalOrdersPage() {
       </div>
 
       {/* Dispatch & Inspection Modal */}
+      {/* Live Telemetry & Activity Stream */}
+      <LiveActivityMonitor
+        onOrderClick={(orderNum) => {
+          setSearch(orderNum);
+          const params = new URLSearchParams();
+          params.set("q", orderNum);
+          fetch(`/api/admin/orders?${params.toString()}`)
+            .then((r) => r.json())
+            .then((d) => {
+              if (d.orders) setOrders(d.orders);
+            });
+        }}
+      />
+
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] p-6 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+        <dialog ref={orderDialog} aria-label="Manage order"
+          className="owner-dialog space-y-5 overflow-y-auto"
+          onCancel={(event) => { event.preventDefault(); if (!updating) setSelectedOrder(null); }}>
             <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-4">
               <div>
                 <div className="text-xs text-[#7C1D32] font-semibold">Order Fulfillment Manager</div>
@@ -427,16 +437,17 @@ export default function AdminPortalOrdersPage() {
                 </div>
               </div>
               <button
-                type="button"
+                type="button" aria-label="Close order details" autoFocus disabled={updating}
                 onClick={() => setSelectedOrder(null)}
-                className="p-1 rounded-lg text-[#6B5B5E] hover:text-[#1F1215] bg-[#FFFFFF]"
+                className="grid size-10 place-items-center rounded-lg text-[#66545a] hover:bg-[#f3e9dd] hover:text-[#461224] bg-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
+            {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900">{error}</p>}
             {updateSuccess && (
-              <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800 text-xs text-emerald-300 flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>{updateSuccess}</span>
               </div>
@@ -488,8 +499,8 @@ export default function AdminPortalOrdersPage() {
                 <div className="text-xs font-semibold text-[#6B5B5E] uppercase tracking-wider">
                   Order Line Items
                 </div>
-                <div className="rounded-xl border border-[#E8E0D5] overflow-hidden text-xs">
-                  <table className="w-full text-left">
+                <div className="rounded-xl border border-[#E8E0D5] overflow-x-auto text-xs owner-table-scroll" tabIndex={0} role="region" aria-label="Order items">
+                  <table className="w-full min-w-[25rem] text-left">
                     <thead className="bg-[#FFFFFF] text-[#6B5B5E]">
                       <tr>
                         <th className="py-2 px-3">Item</th>
@@ -529,8 +540,8 @@ export default function AdminPortalOrdersPage() {
             <form onSubmit={handleUpdateFulfillment} className="space-y-4 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#1F1215]">Dispatch Status</label>
-                  <select
+                  <label htmlFor="order-dispatch-status" className="text-xs font-semibold text-[#1F1215]">Dispatch Status</label>
+                  <select id="order-dispatch-status"
                     value={nextStatus}
                     onChange={(e) => setNextStatus(e.target.value)}
                     className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
@@ -542,8 +553,8 @@ export default function AdminPortalOrdersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#1F1215]">Logistics Carrier</label>
-                  <input
+                  <label htmlFor="order-carrier" className="text-xs font-semibold text-[#1F1215]">Logistics Carrier</label>
+                  <input id="order-carrier"
                     type="text"
                     value={carrierName}
                     onChange={(e) => setCarrierName(e.target.value)}
@@ -553,8 +564,8 @@ export default function AdminPortalOrdersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#1F1215]">Tracking Number / AWB</label>
-                  <input
+                  <label htmlFor="order-tracking" className="text-xs font-semibold text-[#1F1215]">Tracking Number / AWB</label>
+                  <input id="order-tracking"
                     type="text"
                     value={trackingNumber}
                     onChange={(e) => setTrackingNumber(e.target.value)}
@@ -564,9 +575,9 @@ export default function AdminPortalOrdersPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3">
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-3">
                 <button
-                  type="button"
+                  type="button" disabled={updating}
                   onClick={() => setSelectedOrder(null)}
                   className="px-4 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-semibold text-[#6B5B5E]"
                 >
@@ -575,15 +586,14 @@ export default function AdminPortalOrdersPage() {
                 <button
                   type="submit"
                   disabled={updating}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#7C1D32] hover:bg-[#461224] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  <span>{updating ? "Saving..." : "Update Dispatch State"}</span>
+                  <span>{updating ? "Saving..." : "Save changes"}</span>
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

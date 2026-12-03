@@ -144,7 +144,7 @@ export default function WishlistPage() {
                       <button
                         type="button"
                         onClick={() => removeFromWishlist(item.id)}
-                        className="text-[#6B5B5E] hover:text-red-400 p-2 rounded-lg hover:bg-red-950/30 transition-colors"
+                        className="text-[#6B5B5E] hover:text-rose-800 p-2 rounded-lg hover:bg-rose-50 transition-colors"
                         title="Remove from wishlist"
                       >
                         <Trash2 className="h-4 w-4" />

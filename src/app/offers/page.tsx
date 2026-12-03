@@ -86,7 +86,7 @@ export default function OffersPage() {
                   <div className="h-12 w-12 rounded-2xl bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] flex items-center justify-center">
                     <Truck className="h-6 w-6" />
                   </div>
-                  <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#FFFFFF] text-emerald-400 border border-emerald-800 font-semibold">
+                  <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#FFFFFF] text-emerald-800 border border-emerald-200 font-semibold">
                     Auto-Applied
                   </span>
                 </div>

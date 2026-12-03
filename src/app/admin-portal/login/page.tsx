@@ -87,7 +87,7 @@ export default function AdminPortalLoginPage() {
 
       <div className="w-full max-w-md relative z-10">
         {/* Card */}
-        <div className="bg-[#FFFFFF]/50 border border-[#E8E0D5] rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl space-y-6">
+        <div className="bg-[#FFFFFF]/50 border border-[#E8E0D5] rounded-2xl p-5 sm:p-10 shadow-2xl backdrop-blur-xl space-y-6">
           {/* Header */}
           <div className="text-center space-y-3 flex flex-col items-center">
             <ShriRadhaLogo
@@ -104,12 +104,12 @@ export default function AdminPortalLoginPage() {
 
           {/* Access Denied / Error Banner */}
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-800 text-red-200 text-xs flex items-start gap-2.5">
-              <AlertCircle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
+              <AlertCircle className="h-4 w-4 text-rose-800 shrink-0 mt-0.5" />
               <div className="flex-1 leading-relaxed">
                 {errorMsg}
                 {lockedTimer && lockedTimer > 0 && (
-                  <div className="font-bold text-red-300 mt-1">
+                  <div className="font-bold text-rose-800 mt-1">
                     Try again in {lockedTimer} seconds.
                   </div>
                 )}

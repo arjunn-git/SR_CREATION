@@ -106,7 +106,7 @@ export default function CartPage() {
                       key={item.id}
                       className="p-5 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div className="h-20 w-20 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center shrink-0 overflow-hidden relative">
                           <ProductImage src={itemImage} alt="" className="h-full w-full object-cover" />
                         </div>
@@ -117,7 +117,7 @@ export default function CartPage() {
                               Option: {item.variantName}
                             </span>
                           )}
-                          <div className="font-mono text-[11px] text-[#6B5B5E]">
+                          <div className="font-mono text-[11px] text-[#6B5B5E] break-all">
                             SKU: {item.sku}
                           </div>
                         </div>
@@ -159,8 +159,8 @@ export default function CartPage() {
                         {/* Remove */}
                         <button
                           onClick={() => removeItem(item.id)}
-                          className="text-[#6B5B5E] hover:text-red-400 p-1 transition-colors"
-                          title="Remove item"
+                          className="text-[#6B5B5E] hover:text-rose-800 min-h-9 min-w-9 inline-grid place-items-center transition-colors"
+                          aria-label={`Remove ${item.productName}`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

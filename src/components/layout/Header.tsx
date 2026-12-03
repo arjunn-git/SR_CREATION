@@ -253,9 +253,9 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             title="Saved Essentials"
             className="hidden xs:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF] border border-transparent hover:border-[#E8E0D5] transition-all"
           >
-            <Heart className={`h-4 w-4 sm:h-5 sm:w-5 ${wishlistCount > 0 ? "text-red-400" : ""}`} />
+            <Heart className={`h-4 w-4 sm:h-5 sm:w-5 ${wishlistCount > 0 ? "text-rose-800" : ""}`} />
             {wishlistCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-[#1F1215]">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#711e34] text-[10px] font-bold text-white">
                 {wishlistCount}
               </span>
             )}
@@ -268,7 +268,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                 type="button"
                 onClick={() => setProfileMenuOpen((prev) => !prev)}
                 aria-expanded={profileMenuOpen}
-                aria-haspopup="menu"
+                aria-controls={profileMenuOpen ? "store-account-links" : undefined}
                 aria-label="User account menu"
                 className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-[#FFFFFF]/50 border border-transparent hover:border-[#E8E0D5]/80 text-[#1F1215] hover:text-[#7C1D32] text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-[#7C1D32]/50"
               >
@@ -286,8 +286,8 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
               {/* Premium Dropdown Menu */}
               {profileMenuOpen && (
                 <div
-                  role="menu"
-                  aria-orientation="vertical"
+                  id="store-account-links"
+                  role="navigation"
                   aria-label="My account"
                   className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl bg-[#FAF7F2]/98 backdrop-blur-2xl border border-[#E8E0D5] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 focus:outline-none"
                 >
@@ -306,10 +306,9 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                   </div>
 
                   {/* Navigation Menu Options */}
-                  <div className="space-y-0.5" role="none">
+                  <div className="space-y-0.5">
                     <Link
                       href="/account"
-                      role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
                       className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#1F1215] hover:text-[#7C1D32] hover:bg-[#FFFFFF]/60 transition-colors focus:outline-none focus:bg-[#FFFFFF]/60 focus:text-[#7C1D32]"
                     >
@@ -319,7 +318,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
                     <Link
                       href="/orders"
-                      role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
                       className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#1F1215] hover:text-[#7C1D32] hover:bg-[#FFFFFF]/60 transition-colors focus:outline-none focus:bg-[#FFFFFF]/60 focus:text-[#7C1D32]"
                     >
@@ -329,7 +327,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
                     <Link
                       href="/account/addresses"
-                      role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
                       className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#1F1215] hover:text-[#7C1D32] hover:bg-[#FFFFFF]/60 transition-colors focus:outline-none focus:bg-[#FFFFFF]/60 focus:text-[#7C1D32]"
                     >
@@ -339,7 +336,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
                     <Link
                       href="/account?tab=settings"
-                      role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
                       className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-[#1F1215] hover:text-[#7C1D32] hover:bg-[#FFFFFF]/60 transition-colors focus:outline-none focus:bg-[#FFFFFF]/60 focus:text-[#7C1D32]"
                     >
@@ -350,11 +346,10 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                     {isAdmin && (
                       <Link
                         href="/admin-portal/dashboard"
-                        role="menuitem"
-                        onClick={() => setProfileMenuOpen(false)}
-                        className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-950/20 transition-colors focus:outline-none focus:bg-amber-950/20"
+                          onClick={() => setProfileMenuOpen(false)}
+                        className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-amber-900 hover:text-amber-950 hover:bg-amber-100 transition-colors focus:outline-none focus:bg-amber-100"
                       >
-                        <Shield className="h-4 w-4 text-amber-400 group-hover:text-amber-300 transition-colors shrink-0" />
+                        <Shield className="h-4 w-4 text-amber-800 group-hover:text-amber-900 transition-colors shrink-0" />
                         <span>Admin Portal</span>
                       </Link>
                     )}
@@ -366,14 +361,13 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                   {/* Sign Out Action */}
                   <button
                     type="button"
-                    role="menuitem"
                     onClick={() => {
                       setProfileMenuOpen(false);
                       handleSignOut();
                     }}
-                    className="group w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-rose-300 hover:text-rose-200 hover:bg-rose-950/30 transition-colors text-left focus:outline-none focus:bg-rose-950/30"
+                    className="group w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-rose-900 hover:text-rose-950 hover:bg-rose-100 transition-colors text-left focus:outline-none focus:bg-rose-100"
                   >
-                    <LogOut className="h-4 w-4 text-rose-400 group-hover:text-rose-300 transition-colors shrink-0" />
+                    <LogOut className="h-4 w-4 text-rose-800 group-hover:text-rose-900 transition-colors shrink-0" />
                     <span>Sign Out</span>
                   </button>
                 </div>
@@ -409,7 +403,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
       {/* Mobile Navigation Drawer / Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#FAF7F2] border-t border-[#E8E0D5] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="atelier-mobile-menu lg:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#FAF7F2] border-t border-[#E8E0D5] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex-1 overflow-y-auto p-4 space-y-6">
             {/* Quick Search Bar */}
             <div>
@@ -489,7 +483,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Heart className="h-4 w-4 text-red-400" />
+                  <Heart className="h-4 w-4 text-rose-800" />
                   <span>My Wishlist</span>
                 </div>
                 {wishlistCount > 0 ? (
@@ -601,9 +595,9 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                       <Link
                         href="/admin-portal/dashboard"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-950/20 transition-colors"
+                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-amber-900 hover:text-amber-950 hover:bg-amber-100 transition-colors"
                       >
-                        <Shield className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                        <Shield className="h-3.5 w-3.5 text-amber-800 shrink-0" />
                         <span>Admin Portal</span>
                       </Link>
                     )}
@@ -616,9 +610,9 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                         setMobileMenuOpen(false);
                         handleSignOut();
                       }}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-rose-300 hover:text-rose-200 hover:bg-rose-950/30 transition-colors text-left"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-rose-900 hover:text-rose-950 hover:bg-rose-100 transition-colors text-left"
                     >
-                      <LogOut className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                      <LogOut className="h-3.5 w-3.5 text-rose-800 shrink-0" />
                       <span>Sign Out</span>
                     </button>
                   </div>

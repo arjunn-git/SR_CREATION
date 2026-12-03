@@ -215,26 +215,26 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
         return <ShoppingBag className="h-4 w-4 text-[#7C1D32]" />;
       case "ORDER_CANCELLED":
       case "ORDER_REFUNDED":
-        return <AlertTriangle className="h-4 w-4 text-amber-400" />;
+        return <AlertTriangle className="h-4 w-4 text-amber-800" />;
       case "PAYMENT_SUCCESS":
-        return <CheckCircle2 className="h-4 w-4 text-emerald-400" />;
+        return <CheckCircle2 className="h-4 w-4 text-emerald-800" />;
       case "PAYMENT_FAILED":
-        return <CreditCard className="h-4 w-4 text-rose-400" />;
+        return <CreditCard className="h-4 w-4 text-rose-800" />;
       case "CART_ADD":
       case "CART_REMOVE":
       case "CART_UPDATED":
       case "CART_CLEARED":
-        return <ShoppingCart className="h-4 w-4 text-amber-400" />;
+        return <ShoppingCart className="h-4 w-4 text-amber-800" />;
       case "MARKET_SWITCH":
-        return <Globe className="h-4 w-4 text-sky-400" />;
+        return <Globe className="h-4 w-4 text-sky-800" />;
       case "CUSTOMER_LOGIN":
       case "CUSTOMER_SIGNUP":
       case "CUSTOMER_LOGOUT":
         return <User className="h-4 w-4 text-indigo-400" />;
       case "SUPPORT_INQUIRY":
-        return <Headphones className="h-4 w-4 text-emerald-400" />;
+        return <Headphones className="h-4 w-4 text-emerald-800" />;
       case "PRODUCT_VIEW":
-        return <Eye className="h-4 w-4 text-sky-300" />;
+        return <Eye className="h-4 w-4 text-sky-800" />;
       case "SEARCH_QUERY":
         return <Search className="h-4 w-4 text-[#6B5B5E]" />;
       case "AI_ASSISTANT_QUERY":
@@ -260,7 +260,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
   };
 
   return (
-    <div className={`rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 p-5 sm:p-6 space-y-5 shadow-xl ${className}`}>
+    <div className={`owner-panel p-5 sm:p-6 space-y-5 ${className}`}>
       {/* Top Status Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5]/60 pb-4">
         <div className="space-y-1">
@@ -284,7 +284,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             <h3 className="text-base font-bold text-[#1F1215] tracking-tight flex items-center gap-2">
               <span>Dynamic User Activity Stream</span>
               {newEventsCount > 0 && (
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
                   <span>+{newEventsCount} new</span>
                 </span>
@@ -316,27 +316,27 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
             onClick={togglePolling}
             className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors ${
               connectionState === "connected"
-                ? "bg-emerald-950/30 border-emerald-800/40 text-emerald-300 hover:bg-emerald-950/50"
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100"
                 : connectionState === "reconnecting"
-                ? "bg-amber-950/30 border-amber-800/40 text-amber-300"
+                ? "bg-amber-50 border-amber-200 text-amber-800"
                 : connectionState === "error"
-                ? "bg-rose-950/30 border-rose-800/40 text-rose-300 hover:bg-rose-950/50"
+                ? "bg-rose-50 border-rose-200 text-rose-800 hover:bg-rose-100"
                 : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215]"
             }`}
           >
             {connectionState === "connected" ? (
               <>
-                <Radio className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <Radio className="h-3.5 w-3.5 text-emerald-800 shrink-0" />
                 <span>Live Sync Active (4s)</span>
               </>
             ) : connectionState === "reconnecting" ? (
               <>
-                <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-400 shrink-0" />
+                <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-800 shrink-0" />
                 <span>Reconnecting...</span>
               </>
             ) : connectionState === "error" ? (
               <>
-                <WifiOff className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                <WifiOff className="h-3.5 w-3.5 text-rose-800 shrink-0" />
                 <span>Connection Lost (Retry)</span>
               </>
             ) : (
@@ -411,22 +411,22 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
       </div>
 
       {/* Activity Timeline List */}
-      <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+      <div tabIndex={0} role="region" aria-label="Recent activity" className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
         {loading ? (
           <div className="py-12 text-center text-xs text-[#6B5B5E] flex flex-col items-center justify-center gap-3">
             <RefreshCw className="h-5 w-5 animate-spin text-[#7C1D32]" />
             <span>Connecting to live store event stream...</span>
           </div>
         ) : connectionState === "error" && activities.length === 0 ? (
-          <div className="py-10 text-center text-xs bg-rose-950/20 rounded-xl border border-rose-500/30 p-6 space-y-3">
-            <WifiOff className="h-7 w-7 text-rose-400 mx-auto" />
+          <div className="py-10 text-center text-xs bg-rose-50 rounded-xl border border-rose-500/30 p-6 space-y-3">
+            <WifiOff className="h-7 w-7 text-rose-800 mx-auto" />
             <div className="font-semibold text-[#1F1215]">Activity Stream Connection Lost</div>
-            <p className="text-rose-200/70 max-w-sm mx-auto">
+            <p className="text-rose-800 max-w-sm mx-auto">
               Unable to reach the live activity endpoint. Check your admin authorization or server connection.
             </p>
             <button
               onClick={() => fetchActivities(true)}
-              className="px-4 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 font-medium"
+              className="px-4 py-1.5 rounded-lg bg-rose-500/20 text-rose-800 border border-rose-500/40 hover:bg-rose-500/30 font-medium"
             >
               Reconnect Now
             </button>
@@ -479,7 +479,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                       setTestingEvent(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#461224] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   <span>{testingEvent ? "Emitting..." : "Test Market Switch Event (IN ⇄ GB)"}</span>
@@ -517,8 +517,8 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                       <span
                         className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
                           act.market === "GB"
-                            ? "bg-sky-950/40 text-sky-300 border-sky-800/50"
-                            : "bg-emerald-950/40 text-emerald-300 border-emerald-800/50"
+                            ? "bg-sky-50 text-sky-800 border-sky-200"
+                            : "bg-emerald-50 text-emerald-800 border-emerald-200"
                         }`}
                       >
                         {act.market === "GB" ? "UK (£ GBP)" : "India (₹ INR)"}
@@ -533,7 +533,7 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                         </span>
                       )}
                       {Boolean(act.details?.totalAmount) && (
-                        <span className="font-medium text-emerald-400">
+                        <span className="font-medium text-emerald-800">
                           {act.currency === "INR"
                             ? `₹${Number(act.details?.totalAmount).toLocaleString("en-IN")}`
                             : `£${Number(act.details?.totalAmount).toFixed(2)}`}
@@ -545,12 +545,12 @@ export function LiveActivityMonitor({ onOrderClick, className = "" }: LiveActivi
                         </span>
                       )}
                       {Boolean(act.details?.trackingNumber) && (
-                        <span className="text-[10px] font-mono text-sky-300 bg-sky-950/40 px-1.5 py-0.5 rounded border border-sky-800/50">
+                        <span className="text-[10px] font-mono text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
                           Tracking: {String(act.details?.trackingNumber)}
                         </span>
                       )}
                       {Boolean(act.details?.feedback) && (
-                        <span className="text-[10px] font-mono text-cyan-300 bg-cyan-950/40 px-1.5 py-0.5 rounded border border-cyan-800/50">
+                        <span className="text-[10px] font-mono text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
                           Feedback: {String(act.details?.feedback)}
                         </span>
                       )}

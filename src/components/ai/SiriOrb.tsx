@@ -48,7 +48,14 @@ export function SiriOrb({
       onClick={onClick}
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={`Shri Radha Creation AI Siri Orb (${state})`}
+      aria-label={interactive ? `Shopping assistant audio (${state})` : undefined}
+      aria-hidden={interactive ? undefined : true}
+      onKeyDown={interactive ? (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick?.();
+        }
+      } : undefined}
       className={`relative inline-flex items-center justify-center shrink-0 select-none group transition-transform duration-300 ${
         interactive ? "cursor-pointer hover:scale-105 active:scale-95" : ""
       } ${className}`}

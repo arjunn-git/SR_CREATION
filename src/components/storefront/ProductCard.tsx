@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, CheckCircle2, AlertCircle, XCircle, Sparkles, Heart } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 import { ProductImage } from "./ProductImage";
 import { PriceDisplay } from "./PriceDisplay";
 import { useWishlist } from "@/lib/context/WishlistContext";
@@ -17,219 +15,42 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const router = useRouter();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const rafId = useRef<number | null>(null);
   const { isInWishlist, toggleWishlist } = useWishlist();
-  const isFav = isInWishlist(product.id);
-  const productUrl = `/products/${product.slug}`;
-
-  // Compute overall inventory from variants or product
-  const totalStock = product.variants?.reduce((sum, v) => sum + v.inventory_count, 0) ?? 10;
-  const isOutOfStock = totalStock <= 0;
-  const isLowStock = totalStock > 0 && totalStock <= 5;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Subtle luxury 3D tilt: max 8 degrees
-    const rotateX = ((y - centerY) / centerY) * -8;
-    const rotateY = ((x - centerX) / centerX) * 8;
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
-
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    rafId.current = requestAnimationFrame(() => {
-      if (cardRef.current) {
-        cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`;
-        cardRef.current.style.setProperty("--glare-x", `${glareX.toFixed(1)}%`);
-        cardRef.current.style.setProperty("--glare-y", `${glareY.toFixed(1)}%`);
-        cardRef.current.style.setProperty("--glare-op", "0.22");
-      }
-    });
-  };
-
-  const handleMouseEnter = () => {
-    router.prefetch(productUrl);
-    if (cardRef.current) {
-      cardRef.current.style.transition = "transform 0.1s ease-out";
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    if (cardRef.current) {
-      cardRef.current.style.transition = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
-      cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-      cardRef.current.style.setProperty("--glare-op", "0");
-    }
-  };
-
-  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Prevent card navigation if the user clicked inside the wishlist button or other interactive controls
-    const target = e.target as HTMLElement;
-    if (target.closest("button") || target.closest("[data-no-card-redirect]")) {
-      return;
-    }
-    router.push(productUrl);
-  };
+  const saved = isInWishlist(product.id);
+  const options = product.variants?.length ?? 0;
+  const stock = product.variants?.reduce((sum, variant) => sum + variant.inventory_count, 0) ?? 10;
+  const stockStatus = stock <= 0 ? "out" : stock <= 5 ? "low" : "in";
+  const stockText = stockStatus === "out" ? "Out of stock" : stockStatus === "low" ? `Only ${stock} left` : "In stock";
 
   return (
-    <div
-      ref={cardRef}
-      onClick={handleCardClick}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transformStyle: "preserve-3d",
-      }}
-      className="group relative flex flex-col rounded-2xl bg-[#FFFFFF]/50 border border-[#E8E0D5] hover:border-[#7C1D32]/80 overflow-hidden shadow-md hover:shadow-2xl hover:shadow-[#7C1D32]/10 will-change-transform cursor-pointer select-none"
-    >
-      {/* 3D Dynamic Holographic Specular Glare */}
-      <div
-        className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300 rounded-2xl"
-        style={{
-          background:
-            "radial-gradient(circle 350px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(125, 211, 252, var(--glare-op, 0)) 0%, transparent 80%)",
-        }}
-      />
-
-      {/* Product Image Stage with 3D Depth */}
-      <div
-        style={{ transformStyle: "preserve-3d" }}
-        className="relative aspect-square w-full bg-[#FAF7F2] flex items-center justify-center p-6 overflow-hidden border-b border-[#E8E0D5]"
-      >
-        {/* Subtle geometric backdrop */}
-        <div className="absolute inset-0 bg-radial from-[#FFFFFF]/60 via-transparent to-transparent opacity-60 group-hover:scale-115 transition-transform duration-700 pointer-events-none"></div>
-
-        {/* Product Image Stage with 3D Depth */}
-        <Link
-          href={productUrl}
-          prefetch={true}
-          className="relative z-10 flex h-full w-full items-center justify-center p-2 group-hover:scale-105 motion-safe:transition-transform"
-          tabIndex={-1}
-          aria-hidden="true"
+    <article className="catalog-card">
+      <div className="catalog-card-photo">
+        <ProductImage src={product.images?.[0]} alt="" className="catalog-card-image" />
+        <span className="catalog-card-stock" data-stock={stockStatus}>{stockText}</span>
+        <button
+          type="button"
+          className="catalog-card-wishlist"
+          aria-label={`${saved ? "Remove from" : "Save to"} wishlist: ${product.name}`}
+          aria-pressed={saved}
+          onClick={() => toggleWishlist({ id: product.id, name: product.name })}
         >
-          <ProductImage
-            src={product.images?.[0]}
-            alt=""
-            className="h-full w-full rounded-xl border border-[#E8E0D5]/60 object-cover"
-          />
-        </Link>
-
-        {/* Featured or Test Data badge (3D Popped) */}
-        {product.is_test_data ? (
-          <div
-            className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-950/90 text-amber-300 border border-amber-800 text-xs sm:text-[10px] font-mono font-bold tracking-wider shadow-md flex items-center gap-1 group-hover:scale-105 transition-transform duration-200 pointer-events-none"
-          >
-            <span>UK TEST DATA</span>
-          </div>
-        ) : product.is_featured ? (
-          <div
-            className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#7C1D32] text-[#FAF7F2] text-xs sm:text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 group-hover:scale-105 transition-transform duration-200 pointer-events-none"
-          >
-            <Sparkles className="h-3 w-3" />
-            <span>Featured</span>
-          </div>
-        ) : null}
-
-        {/* Stock status badge */}
-        <div
-          className="absolute top-3 right-3 group-hover:scale-105 transition-transform duration-200 pointer-events-none"
-        >
-          {isOutOfStock ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-[10px] font-medium bg-red-950/80 text-red-400 border border-red-800">
-              <XCircle className="h-3 w-3" /> Out of stock
-            </span>
-          ) : isLowStock ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-[10px] font-medium bg-amber-950/80 text-amber-300 border border-amber-800">
-              <AlertCircle className="h-3 w-3" /> Only {totalStock} left
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-[10px] font-medium bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5]">
-              <CheckCircle2 className="h-3 w-3" /> In Stock
-            </span>
-          )}
+          <Heart aria-hidden="true" />
+        </button>
+      </div>
+      <div className="catalog-card-copy">
+        <div className="catalog-card-tags">
+          {product.category && <span>{product.category.name}</span>}
+          {product.is_test_data && <span className="catalog-card-test">Test product</span>}
+        </div>
+        <h3><Link href={`/products/${product.slug}`} className="catalog-card-link">{product.name}</Link></h3>
+        <p>{product.description}</p>
+        {options > 1 && <p className="catalog-card-options">{options} options</p>}
+        <div className="catalog-card-prices">
+          <PriceDisplay priceInr={product.price_inr} priceGbp={product.price_gbp}
+            compareAtPriceInr={product.compare_at_price_inr} compareAtPriceGbp={product.compare_at_price_gbp} size="md" />
+          <ArrowUpRight className="catalog-card-arrow" aria-hidden="true" />
         </div>
       </div>
-
-      {/* Content details with 3D Depth */}
-      <div
-        className="flex flex-col flex-1 p-5 group-hover:translate-y-[-2px] transition-transform duration-200"
-      >
-        {/* Category tag */}
-        {product.category && (
-          <span className="text-xs sm:text-[11px] font-semibold uppercase tracking-wider text-[#7C1D32] mb-1 font-mono">
-            {product.category.name}
-          </span>
-        )}
-
-        {/* Title */}
-        <h3 className="text-base sm:text-base font-bold text-[#1F1215] group-hover:text-[#7C1D32] transition-colors line-clamp-1">
-          <Link href={productUrl} prefetch={true} className="focus:outline-none hover:underline">
-            {product.name}
-          </Link>
-        </h3>
-
-        {/* Description snippet */}
-        <p className="text-sm sm:text-xs text-[#6B5B5E] mt-2 line-clamp-2 leading-relaxed">
-          {product.description}
-        </p>
-
-        {/* Variants count hint */}
-        {product.variants && product.variants.length > 1 && (
-          <div className="text-[11px] text-[#6B5B5E] mt-3 font-mono">
-            {product.variants.length} options available
-          </div>
-        )}
-
-        {/* Price & action footer */}
-        <div className="mt-auto pt-4 border-t border-[#E8E0D5]/60 flex items-center justify-between">
-          <PriceDisplay
-            priceInr={product.price_inr}
-            priceGbp={product.price_gbp}
-            compareAtPriceInr={product.compare_at_price_inr}
-            compareAtPriceGbp={product.compare_at_price_gbp}
-            size="md"
-          />
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleWishlist({ id: product.id, name: product.name });
-              }}
-              data-no-card-redirect="true"
-              aria-label={isFav ? "Remove from wishlist" : "Save to wishlist"}
-              title={isFav ? "In Wishlist (Click to remove)" : "Save to Wishlist"}
-              className={`relative z-20 flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
-                isFav
-                  ? "bg-red-950/80 border-red-500 text-red-400 shadow-md shadow-red-500/20"
-                  : "bg-[#FFFFFF] border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] hover:border-[#7C1D32]"
-              }`}
-            >
-              <Heart className={`h-4 w-4 ${isFav ? "fill-red-400 text-red-400 scale-110" : ""}`} />
-            </button>
-
-            <Link
-              href={productUrl}
-              prefetch={true}
-              aria-label={`View ${product.name} details`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] group-hover:bg-[#7C1D32] group-hover:text-[#FAF7F2] group-hover:rotate-12 transition-all shadow-sm focus:outline-none focus:ring-1 focus:ring-[#7C1D32]"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+    </article>
   );
 }

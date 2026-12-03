@@ -105,43 +105,25 @@ export default async function AdminPortalDashboard() {
         </p>
       )}
 
-      {/* Page Title & Status Header */}
-      <div className="border-b border-[#E8E0D5]/60 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="owner-overview">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#7C1D32] mb-1 font-medium tracking-wide">
-            <Activity className="h-3.5 w-3.5 shrink-0" />
-            <span>Operations &amp; Telemetry Command Center</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1F1215] tracking-tight">
-            Store Overview &amp; Control
-          </h1>
-          <p className="text-xs text-[#6B5B5E] mt-0.5">
-            Real-time financial settlements, active fulfillment pipelines, and genuine multi-market telemetry.
-          </p>
+          <h1>Store overview</h1>
+          <p>Review sales, check orders and manage your catalogue.</p>
         </div>
-
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Link
-            href="/admin-portal/orders"
-            className="px-3.5 py-2 rounded-xl bg-[#FFFFFF]/40 hover:bg-[#FFFFFF] text-[#1F1215] hover:text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32]/40 text-xs font-medium transition-colors shadow-sm flex items-center gap-2"
-          >
-            <ShoppingBag className="h-3.5 w-3.5 text-[#7C1D32]" />
-            <span>Orders Queue ({liveOrders.length})</span>
+        <div className="owner-overview-actions">
+          <Link href="/admin-portal/orders" className="delivery-outline">
+            <ShoppingBag className="size-4" aria-hidden="true" /> View orders
           </Link>
-          <Link
-            href="/admin-portal/products/new"
-            className="px-3.5 py-2 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-semibold text-xs transition-colors shadow-sm flex items-center gap-2"
-          >
-            <Package className="h-3.5 w-3.5" />
-            <span>Add New Product</span>
+          <Link href="/admin-portal/products/new" className="atelier-button">
+            <Package className="size-4" aria-hidden="true" /> Add product
           </Link>
         </div>
       </div>
 
       {/* Key Financial & Operational Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-3 sm:gap-4">
         {/* Metric 1: India Revenue */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-3 shadow-lg">
+        <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
             <span className="font-medium">Gross Volume (India)</span>
             <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-[#7C1D32]">
@@ -153,7 +135,7 @@ export default async function AdminPortalDashboard() {
           </div>
           <div className="text-xs text-[#6B5B5E]">
             {inrCompletedOrders.length > 0 ? (
-              <span className="text-emerald-400 font-medium">
+              <span className="text-emerald-800 font-medium">
                 {inrCompletedOrders.length} settled transaction{inrCompletedOrders.length > 1 ? "s" : ""}
               </span>
             ) : (
@@ -163,7 +145,7 @@ export default async function AdminPortalDashboard() {
         </div>
 
         {/* Metric 2: UK Revenue */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-3 shadow-lg">
+        <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
             <span className="font-medium">Gross Volume (UK)</span>
             <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-[#7C1D32]">
@@ -175,7 +157,7 @@ export default async function AdminPortalDashboard() {
           </div>
           <div className="text-xs text-[#6B5B5E]">
             {gbpCompletedOrders.length > 0 ? (
-              <span className="text-emerald-400 font-medium">
+              <span className="text-emerald-800 font-medium">
                 {gbpCompletedOrders.length} settled transaction{gbpCompletedOrders.length > 1 ? "s" : ""}
               </span>
             ) : (
@@ -185,10 +167,10 @@ export default async function AdminPortalDashboard() {
         </div>
 
         {/* Metric 3: Pending Fulfillment */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-3 shadow-lg">
+        <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
             <span className="font-medium">Pending Fulfillment</span>
-            <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-amber-400">
+            <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-amber-800">
               <Package className="h-3.5 w-3.5" />
             </div>
           </div>
@@ -197,9 +179,9 @@ export default async function AdminPortalDashboard() {
           </div>
           <div className="text-xs">
             {pendingFulfillmentCount === 0 ? (
-              <span className="text-emerald-400 font-medium">All customer orders fulfilled</span>
+              <span className="text-emerald-800 font-medium">All customer orders fulfilled</span>
             ) : (
-              <span className="text-amber-300 font-medium">
+              <span className="text-amber-800 font-medium">
                 {pendingFulfillmentCount} order{pendingFulfillmentCount > 1 ? "s" : ""} awaiting dispatch
               </span>
             )}
@@ -209,7 +191,7 @@ export default async function AdminPortalDashboard() {
         {/* Metric 4: Active Registered Accounts */}
         <Link
           href="/admin-portal/customers"
-          className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] hover:bg-[#FFFFFF]/20 border border-[#E8E0D5]/80 hover:border-[#7C1D32]/50 space-y-3 shadow-lg transition-all group block"
+          className="p-5 sm:p-6 rounded-2xl bg-[#fffdf9] hover:bg-[#FFFFFF]/20 border border-[#E8E0D5]/80 hover:border-[#7C1D32]/50 space-y-3 shadow-lg transition-all group block"
         >
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
             <span className="font-medium">Active Customers</span>
@@ -230,28 +212,149 @@ export default async function AdminPortalDashboard() {
         </Link>
       </div>
 
-      {/* AI Assistant Telemetry & Operational Intelligence */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-4 shadow-xl">
+      {/* Orders Table */}
+      <div className="p-5 sm:p-6 owner-panel space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-[#1F1215] tracking-tight">Recent orders</h2>
+            <p className="text-xs text-[#6B5B5E]">
+              Real-time transaction queue synchronized with Razorpay (India) and Stripe (UK) webhooks.
+            </p>
+          </div>
+
+          <Link
+            href="/admin-portal/orders"
+            className="px-3.5 py-1.5 rounded-lg bg-[#FFFFFF]/50 hover:bg-[#FFFFFF] text-[#1F1215] hover:text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32]/40 font-medium text-xs transition-colors w-fit"
+          >
+            Manage All Orders ({liveOrders.length})
+          </Link>
+        </div>
+
+        {liveOrders.length === 0 ? (
+          <div className="py-12 text-center space-y-3 bg-[#FAF7F2]/60 rounded-xl border border-[#E8E0D5]/60">
+            <Package className="h-9 w-9 mx-auto text-[#7C1D32]/50" />
+            <div className="text-sm font-semibold text-[#1F1215]">No Customer Orders Recorded Yet</div>
+            <p className="text-xs text-[#6B5B5E] max-w-md mx-auto">
+              New orders appear here after checkout saves them to the store database.
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table role="table" aria-label="Recent orders" className="owner-responsive-table w-full text-left text-xs">
+              <thead role="rowgroup">
+                <tr role="row" className="border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
+                  <th role="columnheader" className="pb-3 font-semibold">Order Ref</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Customer</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Market</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Amount</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Fulfillment</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Payment</th>
+                  <th role="columnheader" className="pb-3 font-semibold">Date</th>
+                  <th role="columnheader" className="pb-3 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup" className="divide-y divide-[#E8E0D5]/40">
+                {liveOrders.slice(0, 10).map((order) => {
+                  const customerDisplay =
+                    (typeof order.shipping_address === "object" && order.shipping_address !== null && order.shipping_address?.recipientName) ||
+                    order.customer?.full_name ||
+                    order.customer_email ||
+                    "Customer";
+
+                  return (
+                    <tr role="row" key={order.id || order.order_number} className="hover:bg-[#FFFFFF]/20 transition-colors">
+                      <td role="cell" className="py-3.5 font-mono font-medium text-[#7C1D32]">
+                        {order.order_number}
+                      </td>
+                      <td role="cell" className="py-3.5 font-medium text-[#1F1215]"><span className="owner-mobile-label" aria-hidden="true">Customer</span><div className="owner-cell-value">{customerDisplay}</div></td>
+                      <td role="cell" className="py-3.5 text-[#6B5B5E]"><span className="owner-mobile-label" aria-hidden="true">Market</span><div className="owner-cell-value">
+                        {order.currency === "INR" ? "India (₹)" : "UK (£)"}
+                      </div></td>
+                      <td role="cell" className="py-3.5 font-semibold text-[#1F1215]"><span className="owner-mobile-label" aria-hidden="true">Amount</span><div className="owner-cell-value">
+                        {order.currency === "INR"
+                          ? `₹${Number(order.total_amount || 0).toLocaleString("en-IN")}`
+                          : `£${Number(order.total_amount || 0).toFixed(2)}`}
+                      </div></td>
+                      <td role="cell" className="py-3.5"><span className="owner-mobile-label" aria-hidden="true">Fulfilment</span><div className="owner-cell-value">
+                        {order.status === "delivered" ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Delivered
+                          </span>
+                        ) : order.status === "shipped" ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-50 text-sky-800 border border-sky-200">
+                            In Transit
+                          </span>
+                        ) : order.status === "cancelled" ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-rose-50 text-rose-800 border border-rose-200">
+                            Cancelled
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                            {order.status?.replace("_", " ") || "Processing"}
+                          </span>
+                        )}
+                      </div></td>
+                      <td role="cell" className="py-3.5"><span className="owner-mobile-label" aria-hidden="true">Payment</span><div className="owner-cell-value">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase ${
+                            order.payment_status === "succeeded"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              : "bg-amber-50 text-amber-800 border border-amber-200"
+                          }`}
+                        >
+                          {order.payment_status || "Pending"}
+                        </span>
+                      </div></td>
+                      <td role="cell" className="py-3.5 text-[#6B5B5E]" suppressHydrationWarning><span className="owner-mobile-label" aria-hidden="true">Date</span><div className="owner-cell-value">
+                        {order.created_at
+                          ? new Date(order.created_at).toLocaleDateString("en-GB", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            })
+                          : "Just now"}
+                      </div></td>
+                      <td role="cell" className="py-3.5 text-right">
+                        <Link
+                          href="/admin-portal/orders"
+                          className="px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] hover:border-[#7C1D32]/50 text-[#1F1215] font-medium text-xs transition-colors inline-block"
+                        >
+                          Manage
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Catalog & Inventory Operations */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        {/* AI Assistant Telemetry & Operational Intelligence */}
+      <div className="p-5 sm:p-6 owner-panel space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8E0D5]/60 pb-3">
           <div className="flex items-center gap-2.5">
             <div className="h-8 w-8 rounded-xl bg-[#FFFFFF] border border-[#7C1D32]/40 text-[#7C1D32] flex items-center justify-center">
               <CreepyAttractiveBotIcon size="sm" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-[#1F1215] tracking-tight flex items-center gap-2">
+              <h2 className="text-sm font-bold text-[#1F1215] tracking-tight flex flex-wrap items-center gap-2">
                 <span>Shopping assistant activity</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#7C1D32]/30 text-[#7C1D32]">
                   {aiSummary.activeProvider.toUpperCase()}
                 </span>
               </h2>
               <p className="text-xs text-[#6B5B5E]">
-                Full conversational transcripts, prompts, user IPs, recommended products, and feedback audit trail.
+                See assistant usage and product enquiries.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs">
             <span className="text-[#6B5B5E]">Provider Status:</span>
-            <span className="text-emerald-400 font-medium flex items-center gap-1.5">
+            <span className="text-emerald-800 font-medium flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {aiSummary.isLlmConfigured ? "Live LLM Engine" : "Curated Semantic Engine"}
             </span>
@@ -287,132 +390,11 @@ export default async function AdminPortalDashboard() {
       {/* Real-time User AI Conversation & Prompt Inspector */}
       <ClientAiConversationInspector />
 
-      {/* Orders Table */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-5 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-[#1F1215] tracking-tight">Live Orders Queue</h2>
-            <p className="text-xs text-[#6B5B5E]">
-              Real-time transaction queue synchronized with Razorpay (India) and Stripe (UK) webhooks.
-            </p>
-          </div>
-
-          <Link
-            href="/admin-portal/orders"
-            className="px-3.5 py-1.5 rounded-lg bg-[#FFFFFF]/50 hover:bg-[#FFFFFF] text-[#1F1215] hover:text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32]/40 font-medium text-xs transition-colors w-fit"
-          >
-            Manage All Orders ({liveOrders.length})
-          </Link>
-        </div>
-
-        {liveOrders.length === 0 ? (
-          <div className="py-12 text-center space-y-3 bg-[#FAF7F2]/60 rounded-xl border border-[#E8E0D5]/60">
-            <Package className="h-9 w-9 mx-auto text-[#7C1D32]/50" />
-            <div className="text-sm font-semibold text-[#1F1215]">No Customer Orders Recorded Yet</div>
-            <p className="text-xs text-[#6B5B5E] max-w-md mx-auto">
-              New orders appear here after checkout saves them to the store database.
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
-                  <th className="pb-3 font-semibold">Order Ref</th>
-                  <th className="pb-3 font-semibold">Customer</th>
-                  <th className="pb-3 font-semibold">Market</th>
-                  <th className="pb-3 font-semibold">Amount</th>
-                  <th className="pb-3 font-semibold">Fulfillment</th>
-                  <th className="pb-3 font-semibold">Payment</th>
-                  <th className="pb-3 font-semibold">Date</th>
-                  <th className="pb-3 text-right font-semibold">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E8E0D5]/40">
-                {liveOrders.slice(0, 10).map((order) => {
-                  const customerDisplay =
-                    (typeof order.shipping_address === "object" && order.shipping_address !== null && order.shipping_address?.recipientName) ||
-                    order.customer?.full_name ||
-                    order.customer_email ||
-                    "Customer";
-
-                  return (
-                    <tr key={order.id || order.order_number} className="hover:bg-[#FFFFFF]/20 transition-colors">
-                      <td className="py-3.5 font-mono font-medium text-[#7C1D32]">
-                        {order.order_number}
-                      </td>
-                      <td className="py-3.5 font-medium text-[#1F1215]">{customerDisplay}</td>
-                      <td className="py-3.5 text-[#6B5B5E]">
-                        {order.currency === "INR" ? "India (₹)" : "UK (£)"}
-                      </td>
-                      <td className="py-3.5 font-semibold text-[#1F1215]">
-                        {order.currency === "INR"
-                          ? `₹${Number(order.total_amount || 0).toLocaleString("en-IN")}`
-                          : `£${Number(order.total_amount || 0).toFixed(2)}`}
-                      </td>
-                      <td className="py-3.5">
-                        {order.status === "delivered" ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950/40 text-emerald-300 border border-emerald-800/50">
-                            Delivered
-                          </span>
-                        ) : order.status === "shipped" ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-950/40 text-sky-300 border border-sky-800/50">
-                            In Transit
-                          </span>
-                        ) : order.status === "cancelled" ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-rose-950/40 text-rose-300 border border-rose-800/50">
-                            Cancelled
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/40 text-amber-300 border border-amber-800/50">
-                            {order.status?.replace("_", " ") || "Processing"}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3.5">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase ${
-                            order.payment_status === "succeeded"
-                              ? "bg-emerald-950/40 text-emerald-300 border border-emerald-800/50"
-                              : "bg-amber-950/40 text-amber-300 border border-amber-800/50"
-                          }`}
-                        >
-                          {order.payment_status || "Pending"}
-                        </span>
-                      </td>
-                      <td className="py-3.5 text-[#6B5B5E]" suppressHydrationWarning>
-                        {order.created_at
-                          ? new Date(order.created_at).toLocaleDateString("en-GB", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })
-                          : "Just now"}
-                      </td>
-                      <td className="py-3.5 text-right">
-                        <Link
-                          href="/admin-portal/orders"
-                          className="px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] hover:border-[#7C1D32]/50 text-[#1F1215] font-medium text-xs transition-colors inline-block"
-                        >
-                          Manage
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* Catalog & Inventory Operations */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-        {/* Inventory low-stock monitor */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-4 shadow-xl">
+      {/* Inventory low-stock monitor */}
+        <div className="p-5 sm:p-6 owner-panel space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-[#1F1215] flex items-center gap-2 tracking-tight">
-              <AlertTriangle className="h-4 w-4 text-amber-400" />
+              <AlertTriangle className="h-4 w-4 text-amber-800" />
               <span>Inventory &amp; Low-Stock Monitor</span>
             </h2>
             <Link
@@ -458,9 +440,9 @@ export default async function AdminPortalDashboard() {
                     <span
                       className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium ${
                         availableUnits <= 0
-                          ? "bg-rose-950/40 text-rose-300 border-rose-800/50"
+                          ? "bg-rose-50 text-rose-800 border-rose-200"
                           : availableUnits <= 5
-                          ? "bg-amber-950/40 text-amber-300 border-amber-800/50"
+                          ? "bg-amber-50 text-amber-800 border-amber-200"
                           : "bg-[#FFFFFF]/50 text-[#7C1D32] border-[#E8E0D5]"
                       }`}
                     >
@@ -480,7 +462,7 @@ export default async function AdminPortalDashboard() {
         </div>
 
         {/* Audit Logs */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-4 shadow-xl">
+        <div className="p-5 sm:p-6 owner-panel space-y-4">
           <h2 className="text-base font-bold text-[#1F1215] flex items-center gap-2 tracking-tight">
             <ShieldAlert className="h-4 w-4 text-[#7C1D32]" />
             <span>Security &amp; Operations Audit Log</span>

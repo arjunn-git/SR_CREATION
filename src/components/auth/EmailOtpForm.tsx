@@ -177,7 +177,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-8 rounded-2xl bg-[#FFFFFF]/50 border border-[#E8E0D5] shadow-2xl backdrop-blur-sm">
+    <div className="w-full max-w-md mx-auto p-5 sm:p-8 rounded-2xl bg-[#fffdf9] border border-[#E8E0D5] shadow-2xl backdrop-blur-sm">
       {/* Step 1: Email Form */}
       {step === "input" ? (
         <form onSubmit={handleSendCode} className="space-y-6">

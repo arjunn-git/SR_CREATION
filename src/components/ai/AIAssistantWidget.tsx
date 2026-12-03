@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,8 +21,6 @@ import {
   ExternalLink,
   ChevronRight,
   MessageCircle,
-  Camera,
-  Phone,
   User,
   Sparkles,
   ArrowRight,
@@ -717,10 +717,10 @@ export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instag
       {!isOpen && (
         <nav className="store-contact-dock" aria-label="Contact Shri Radha Creation">
           <a href={storeWhatsAppUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
-            <Phone className="size-4" aria-hidden="true" /><span>WhatsApp</span>
+            <Image src="/brand/whatsapp.svg" width={20} height={20} alt="" /><span>WhatsApp</span>
           </a>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-instagram" aria-label="Shri Radha Creation on Instagram" title="Instagram">
-            <Camera className="size-5" aria-hidden="true" /><span>Instagram</span>
+            <Image src="/brand/instagram.svg" width={20} height={20} alt="" /><span>Instagram</span>
           </a>
           {sessionId && (
             <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }}
@@ -738,8 +738,8 @@ export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instag
           aria-label="Shri Radha Creation AI Concierge"
           className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#faf7f1] border shadow-[0_18px_55px_rgba(45,25,32,0.24)] overflow-hidden ${
             isMinimized
-              ? "bottom-5 right-5 sm:bottom-6 sm:right-6 w-auto min-w-[280px] max-w-sm rounded-2xl border-[#00F0FF]/50 shadow-[0_0_25px_rgba(0,240,255,0.25)] animate-ai-glow"
-              : "inset-x-0 bottom-0 sm:inset-x-auto sm:right-6 sm:bottom-6 w-full sm:w-[420px] h-[92vh] sm:h-[600px] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#e2d4c6]"
+              ? "bottom-5 right-5 sm:bottom-6 sm:right-6 w-[min(380px,calc(100vw-2.5rem))] rounded-2xl border-[#dac9bd]"
+              : "inset-x-0 bottom-0 sm:inset-x-auto sm:right-6 sm:bottom-6 w-full sm:w-[420px] h-[92dvh] sm:h-[600px] sm:max-h-[85dvh] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#e2d4c6]"
           }`}
         >
           {/* Header */}
@@ -899,7 +899,7 @@ export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instag
                     }`}
                   >
                     {/* Role Header & Timestamp */}
-                    <div className="flex items-center gap-1.5 text-xs sm:text-[10px] text-[#6B5B5E]/70 mb-1 px-1">
+                    <div className="flex items-center gap-1.5 text-xs sm:text-[10px] text-[#66545a] mb-1 px-1">
                       {msg.role === "assistant" ? (
                         <>
                           <SiriOrb size="xs" state="idle" />
@@ -1146,7 +1146,7 @@ export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instag
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-xs sm:text-[10px] text-[#6B5B5E]/70 pt-1.5 px-1">
+                <div className="flex items-center justify-between text-xs sm:text-[10px] text-[#66545a] pt-1.5 px-1">
                   <span>Voice or text • Enter to send</span>
                   <span>{input.length}/1000</span>
                 </div>

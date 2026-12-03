@@ -6,6 +6,11 @@
   --atelier-wine: #711e34;
   --atelier-wine-dark: #461224;
   --atelier-line: #e2d4c6;
+  --atelier-line-strong: #bca899;
+  --atelier-surface: #fffdf9;
+  --atelier-success: #13583c;
+  --atelier-warning: #754600;
+  --atelier-danger: #9f2144;
   --atelier-serif: var(--font-atelier), Georgia, serif;
   --atelier-gutter: clamp(1.25rem, 5.3vw, 5.25rem);
 }
@@ -827,3 +832,126 @@ html:has(.atelier-cart-drawer[open]) {
 :is(.delivery-fields, .account-delivery-panel) :is(.text-amber-300, .text-amber-400) { color: #754600; }
 .delivery-fields .bg-emerald-950\/30 { background: #e7f4ea; }
 .delivery-fields .bg-amber-950\/30 { background: #fff3dd; }
+
+/* Product cards keep the action and stock state in separate columns. */
+.catalog-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--atelier-line);
+  border-radius: .9rem;
+  background: var(--atelier-surface);
+  box-shadow: 0 2px 8px rgb(45 25 32 / 7%);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.catalog-card-photo {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1 / 1.06;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .3rem;
+  overflow: hidden;
+  padding: clamp(.35rem, 1.3vw, .75rem);
+  border-radius: .85rem .85rem 0 0;
+  background: var(--atelier-cream);
+}
+
+.catalog-card-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.catalog-card-stock {
+  position: relative;
+  justify-self: start;
+  align-self: start;
+  margin-top: .52rem;
+  border-radius: 99rem;
+  background: var(--atelier-surface);
+  color: var(--atelier-success);
+  padding: .28rem .55rem;
+  font-size: .6875rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.catalog-card-stock[data-stock="low"] { color: var(--atelier-warning); }
+.catalog-card-stock[data-stock="out"] { color: var(--atelier-danger); }
+
+.catalog-card-wishlist {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--atelier-line);
+  border-radius: 50%;
+  background: var(--atelier-surface);
+  color: var(--atelier-wine);
+  cursor: pointer;
+}
+.catalog-card-wishlist svg, .catalog-card-arrow { width: 1.05rem; height: 1.05rem; }
+.catalog-card-wishlist:hover { color: var(--atelier-wine-dark); background: var(--atelier-cream); }
+.catalog-card-wishlist[aria-pressed="true"] svg { fill: currentColor; }
+
+.catalog-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 0;
+  padding: clamp(.6rem, 2.1vw, 1.1rem);
+}
+.catalog-card-tags { display: flex; flex-wrap: wrap; gap: .2rem .5rem; color: var(--atelier-wine); font-size: .67rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.catalog-card-test { color: var(--atelier-warning); }
+.catalog-card-copy h3 { color: var(--atelier-ink); font-size: clamp(.88rem, 1.7vw, 1.08rem); font-weight: 700; line-height: 1.28; overflow-wrap: anywhere; }
+.catalog-card-copy p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .8rem; color: var(--atelier-muted); }
+.catalog-card-copy .catalog-card-options { font-size: .725rem; }
+.catalog-card-link::after { position: absolute; z-index: 1; inset: 0; border-radius: .9rem; content: ""; }
+.catalog-card-link:focus-visible::after { outline: 2px solid var(--atelier-wine); outline-offset: 2px; }
+.catalog-card-prices { display: flex; align-items: flex-start; justify-content: space-between; gap: .35rem; margin-top: auto; padding-top: .45rem; }
+.catalog-card-prices > div { gap: .2rem .45rem; }
+.catalog-card-prices > div > span:last-child { white-space: nowrap; }
+.catalog-card-arrow { flex: none; margin-top: .25rem; color: var(--atelier-wine); }
+@media (hover: hover) and (pointer: fine) {
+  .catalog-card:hover { border-color: var(--atelier-wine); box-shadow: 0 8px 24px rgb(45 25 32 / 12%); }
+  .catalog-card:hover .catalog-card-image { transform: scale(1.025); }
+  .catalog-card-link:hover { color: var(--atelier-wine); }
+}
+@media (max-width: 390px) {
+  .catalog-card-stock { padding-inline: .38rem; }
+  .atelier-product-grid { gap: .65rem; }
+}
+
+.social-auth-button { display: flex; width: 100%; min-height: 2.85rem; padding: .6rem .9rem; align-items: center; justify-content: center; gap: .65rem; border: 1px solid var(--atelier-line-strong); border-radius: .75rem; background: var(--atelier-surface); color: var(--atelier-ink); font-size: .875rem; font-weight: 650; transition: color 150ms ease, background 150ms ease, border-color 150ms ease; }
+.social-auth-apple { background: var(--atelier-ink); color: white; border-color: var(--atelier-ink); }
+.social-auth-button:hover:not(:disabled) { background: var(--atelier-cream); color: var(--atelier-ink); border-color: var(--atelier-wine); }
+.social-auth-apple:hover:not(:disabled) { background: var(--atelier-wine-dark); color: white; }
+.social-auth-button:disabled { opacity: .65; cursor: wait; }
+
+@media (max-width: 720px) {
+  .atelier-footer-bottom { padding-bottom: max(3.7rem, calc(2.5rem + env(safe-area-inset-bottom))); }
+}
+.store-contact-action img { flex: none; }
+.atelier-store-intro + .atelier-instagram img { flex: none; }
+@media (max-width: 26rem) {
+  .atelier-header-row { gap: .3rem; }
+  .atelier-header-row > div:last-child { gap: .15rem; }
+  .atelier-header-row button[aria-label="User account menu"] { padding-inline: .45rem; }
+}
+@media (pointer: coarse) {
+  main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+    font-size: max(1rem, 1em);
+  }
+  .atelier-mobile-menu a { min-height: 2.75rem; }
+}

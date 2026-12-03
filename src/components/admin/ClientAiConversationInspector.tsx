@@ -82,7 +82,7 @@ export function ClientAiConversationInspector() {
   });
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-4 shadow-xl">
+    <div className="p-5 sm:p-6 owner-panel space-y-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5]/60 pb-4">
         <div className="flex items-center gap-3">
@@ -170,8 +170,8 @@ export function ClientAiConversationInspector() {
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       item.market === "GB"
-                        ? "bg-sky-950/40 text-sky-300 border-sky-800/50"
-                        : "bg-emerald-950/40 text-emerald-300 border-emerald-800/50"
+                        ? "bg-sky-50 text-sky-800 border-sky-200"
+                        : "bg-emerald-50 text-emerald-800 border-emerald-200"
                     }`}
                   >
                     {item.market === "GB" ? "🇬🇧 UK (£)" : "🇮🇳 India (₹)"}
@@ -213,8 +213,8 @@ export function ClientAiConversationInspector() {
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1 ${
                       item.feedback === "helpful"
-                        ? "bg-emerald-950/40 text-emerald-300 border border-emerald-800"
-                        : "bg-rose-950/40 text-rose-300 border border-rose-800"
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        : "bg-rose-50 text-rose-800 border border-rose-200"
                     }`}
                   >
                     {item.feedback === "helpful" ? <ThumbsUp className="h-2.5 w-2.5" /> : <ThumbsDown className="h-2.5 w-2.5" />}
@@ -232,7 +232,7 @@ export function ClientAiConversationInspector() {
       {/* Detailed Modal Inspector */}
       {activeModalItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FAF7F2]/80 backdrop-blur-md">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#0C131C] border border-[#E8E0D5] p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+          <div className="w-full max-w-2xl rounded-2xl bg-[#fffdf9] border border-[#E8E0D5] p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-3">
               <div className="flex items-center gap-2.5">
                 <CreepyAttractiveBotIcon size="sm" />
@@ -264,7 +264,7 @@ export function ClientAiConversationInspector() {
               </div>
               <div className="p-2 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]/60">
                 <span className="text-[#6B5B5E] block text-[10px]">Storefront Market</span>
-                <strong className="text-emerald-400 block">
+                <strong className="text-emerald-800 block">
                   {activeModalItem.market === "GB" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}
                 </strong>
               </div>
@@ -299,7 +299,7 @@ export function ClientAiConversationInspector() {
             {/* Products Recommended */}
             {activeModalItem.productsRecommended && activeModalItem.productsRecommended.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-xs font-bold text-emerald-400">Products Recommended in Chat:</div>
+                <div className="text-xs font-bold text-emerald-800">Products Recommended in Chat:</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {activeModalItem.productsRecommended.map((p) => (
                     <div
