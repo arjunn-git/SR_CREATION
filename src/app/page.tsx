@@ -14,7 +14,7 @@ import {
   Sparkles,
   CheckCircle2,
   MapPin,
-  Instagram,
+  ExternalLink,
   Scissors,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -212,7 +212,7 @@ export default async function Home() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[#F59E0B] font-semibold hover:underline"
                     >
-                      <Instagram className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                       <span>@shriradhacreation0907</span>
                     </a>
                   </div>
