@@ -1,4 +1,7 @@
 import { randomBytes } from "node:crypto";
+import { MARKETS_CONFIG } from "@/lib/config/market";
+import { storeUrl } from "@/lib/config/store-brand";
+import { getPaymentAvailability } from "./payment-availability";
 import { getDiscountAmount } from "@/lib/config/promotions";
 import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import type { Product, ProductVariant } from "@/lib/types/database";
@@ -22,6 +25,7 @@ export interface CheckoutPayload {
   countryCode: "IN" | "GB";
   paymentProvider: "razorpay" | "stripe";
   promoCode?: string;
+  expectedTotal?: number;
 }
 
 export interface OrderResult {
@@ -49,12 +53,11 @@ export async function processCheckout(
 
   const market = payload.market === "GB" ? "GB" : "IN";
   const currency = market === "IN" ? "INR" : "GBP";
-  const provider = market === "IN" ? "razorpay" : "stripe";
+  const { provider, available } = getPaymentAvailability(market);
   const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
   const razorpaySecret = process.env.RAZORPAY_KEY_SECRET;
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
-  const configured = (value?: string) => !!value && !/placeholder|^your-/.test(value);
-  if (provider === "razorpay" ? !configured(razorpayKeyId) || !configured(razorpaySecret) : !configured(stripeSecret) || !configured(process.env.STRIPE_WEBHOOK_SECRET)) {
+  if (!available) {
     return { success: false, error: "Online payments are temporarily unavailable. Contact the store to place an order." };
   }
 
@@ -91,10 +94,14 @@ export async function processCheckout(
   }
 
   const subtotal = Math.round(items.reduce((sum, item) => sum + item.total_price, 0) * 100) / 100;
-  const shipping = subtotal >= (market === "IN" ? 5000 : 50) ? 0 : market === "IN" ? 250 : 5;
+  const { freeShippingThreshold, standardFee } = MARKETS_CONFIG[market].shipping;
+  const shipping = subtotal >= freeShippingThreshold ? 0 : standardFee;
   const discount = getDiscountAmount(subtotal, payload.promoCode);
   const total = Math.round((subtotal - discount + shipping) * 100) / 100;
   if (total <= 0) return { success: false, error: "This cart could not be priced for online payment." };
+  if (payload.expectedTotal !== undefined && Math.round(payload.expectedTotal * 100) !== Math.round(total * 100)) {
+    return { success: false, error: "Your cart total has changed. Review the current prices before starting payment." };
+  }
   const orderNumber = `OS-${new Date().getUTCFullYear()}-${market}-${randomBytes(6).toString("hex").toUpperCase()}`;
   const accessToken = randomBytes(24).toString("hex");
   const order = {
@@ -126,7 +133,7 @@ export async function processCheckout(
       if (!response.ok) throw new Error("Razorpay did not create an order.");
       gatewayId = (await response.json()).id;
     } else {
-      const site = process.env.NEXT_PUBLIC_SITE_URL || "https://one-store-gray.vercel.app";
+      const site = storeUrl;
       const form = new URLSearchParams({
         mode: "payment", "payment_method_types[]": "card", customer_email: customer.email, client_reference_id: orderNumber,
         success_url: `${site}/checkout/success?orderNumber=${orderNumber}&token=${accessToken}`, cancel_url: `${site}/cart`,

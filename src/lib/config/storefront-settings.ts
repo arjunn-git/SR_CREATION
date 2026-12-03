@@ -1,3 +1,4 @@
+import { storeInstagramUrl } from "./store-brand";
 import { z } from "zod";
 
 const outlet = z.object({
@@ -12,6 +13,7 @@ export const storefrontSettingsSchema = z.object({
   introduction: z.string().trim().min(1).max(300),
   announcement: z.string().trim().max(120),
   instagramUrl: z.url({ protocol: /^https$/, hostname: /^(www\.)?instagram\.com$/ }),
+  faviconUrl: z.union([z.literal(""), z.url({ protocol: /^https$/ }).max(500)]).default(""),
   outlets: z.tuple([outlet, outlet]),
 });
 
@@ -22,7 +24,8 @@ export const defaultStorefrontSettings: StorefrontSettings = {
   heroAccent: "Made to celebrate.",
   introduction: "Festive lehengas, everyday styles and custom uniforms from Shri Radha Creation.",
   announcement: "School & college uniform enquiries",
-  instagramUrl: "https://www.instagram.com/shriradhacreation0907/",
+  instagramUrl: storeInstagramUrl,
+  faviconUrl: "",
   outlets: [
     { name: "Sanjay Place", address: "Sanjay Place, Agra, Uttar Pradesh", query: "S R Creation Sanjay Place Agra" },
     { name: "Raja Ki Mandi", address: "TRUPRINT, 29/08, Raja Ki Mandi, Agra", query: "TRUPRINT 29/08 Raja Ki Mandi Agra" },

@@ -287,11 +287,12 @@ export async function getCustomerAddresses(customerId: string): Promise<AddressR
         .from("addresses")
         .select("*")
         .eq("customer_id", customerId)
-        .order("is_default", { ascending: false })
+        .order("is_default", { ascending: false, nullsFirst: false })
+        .order("updated_at", { ascending: false, nullsFirst: false })
         .order("created_at", { ascending: false });
 
       if (!error && data) {
-        return data as AddressRecord[];
+        return (data as AddressRecord[]).map((address, index) => ({ ...address, is_default: index === 0 }));
       }
     } catch {}
   }

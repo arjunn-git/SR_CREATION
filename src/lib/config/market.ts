@@ -47,8 +47,8 @@ export const MARKETS_CONFIG: Record<MarketCode, MarketConfig> = {
     locale: "en-IN",
     phoneCode: "+91",
     shipping: {
-      freeShippingThreshold: 1999, // Free shipping on orders over ₹1,999
-      standardFee: 149,
+      freeShippingThreshold: 5000,
+      standardFee: 250,
       expressFee: 299,
       carrierName: "Blue Dart / Delhivery Express",
       estimatedDeliveryDays: "2 to 4 business days",
@@ -75,8 +75,8 @@ export const MARKETS_CONFIG: Record<MarketCode, MarketConfig> = {
     locale: "en-GB",
     phoneCode: "+44",
     shipping: {
-      freeShippingThreshold: 50, // Free shipping on orders over £50
-      standardFee: 4.99,
+      freeShippingThreshold: 50,
+      standardFee: 5,
       expressFee: 8.99,
       carrierName: "Royal Mail Tracked 24/48",
       estimatedDeliveryDays: "2 to 3 business days",

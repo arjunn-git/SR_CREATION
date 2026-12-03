@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useMarket } from "./MarketContext";
 import { FALLBACK_PRODUCTS } from "@/lib/services/products";
+import { MARKETS_CONFIG } from "@/lib/config/market";
 import { catalogImageSource } from "@/lib/config/catalog-images";
 import { getDiscountAmount, getPromotion } from "@/lib/config/promotions";
 import { getOrCreateAnonymousSessionId, getClientActor } from "@/lib/services/session";
@@ -335,10 +336,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return sum + unitPrice * item.quantity;
   }, 0);
 
-  // Free shipping thresholds: India orders > ₹5,000 free; UK orders > £50 free
-  const freeShippingThreshold = market === "IN" ? 5000 : 50;
-  const standardShipping = market === "IN" ? 250 : 5;
-  const shippingFee = subtotal >= freeShippingThreshold || items.length === 0 ? 0 : standardShipping;
+  const { freeShippingThreshold, standardFee } = MARKETS_CONFIG[market].shipping;
+  const shippingFee = subtotal >= freeShippingThreshold || items.length === 0 ? 0 : standardFee;
   const appliedPromo = items.length > 0 ? getPromotion(promotionCode) : null;
   const discountAmount = getDiscountAmount(subtotal, appliedPromo?.code);
   const total = Math.max(0, subtotal - discountAmount + shippingFee);

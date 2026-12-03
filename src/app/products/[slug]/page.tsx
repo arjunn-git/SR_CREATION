@@ -1,4 +1,9 @@
-import { catalogImageSource } from "@/lib/config/catalog-images";
+import { catalogImageSource, isCatalogReferenceImage } from "@/lib/config/catalog-images";
+import { storeName, storeUrl } from "@/lib/config/store-brand";
+import { productSearchTitle, storefrontPageMetadata, structuredData } from "@/lib/config/storefront-seo";
+import { getPaymentAvailability } from "@/lib/services/payment-availability";
+import { cookies } from "next/headers";
+import { z } from "zod";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductDetailView } from "@/components/storefront/ProductDetailView";
@@ -13,8 +18,6 @@ interface ProductPageProps {
   }>;
 }
 
-const baseUrl = "https://one-store-gray.vercel.app";
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
@@ -25,44 +28,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const primaryImage = catalogImageSource(product.images?.[0]) || "/images/atelier/social.jpg";
-  const title = `${product.seo_title || product.name} — Dual Market (INR ₹ & GBP £)`;
-  const description =
-    product.seo_description ||
-    product.description ||
-    `Order ${product.name} at Shri Radha Creation. Available in India (₹${product.price_inr.toLocaleString("en-IN")}) and the UK (£${product.price_gbp.toFixed(2)}) with express tracked delivery.`;
-
+  const image = catalogImageSource(product.images?.[0]);
   return {
-    title,
-    description,
-    alternates: {
-      canonical: `${baseUrl}/products/${slug}`,
-      languages: {
-        "en-IN": `${baseUrl}/products/${slug}?country=IN`,
-        "en-GB": `${baseUrl}/products/${slug}?country=UK`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${baseUrl}/products/${slug}`,
-      type: "website",
-      siteName: "Shri Radha Creation",
-      images: [
-        {
-          url: primaryImage,
-          width: 1200,
-          height: 630,
-          alt: product.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [primaryImage],
-    },
+    ...storefrontPageMetadata({
+      path: `/products/${slug}`,
+      title: productSearchTitle(product.seo_title || product.name) || product.name,
+      description: product.seo_description?.trim() || product.description?.trim() ||
+        `Explore ${product.name} from ${storeName} in Agra.`,
+      image, imageAlt: product.name, icon: "/favicons/product-detail.svg",
+    }),
+    ...(product.is_test_data ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -78,53 +53,45 @@ export default async function ProductPage({ params }: ProductPageProps) {
     (p) => p.id !== product.id
   );
 
+  const market = (await cookies()).get("one_store_market")?.value === "GB" ? "GB" : "IN";
+  const variant = product.variants?.[0];
+  const price = market === "IN"
+    ? product.price_inr + (variant?.price_inr_adjustment ?? 0)
+    : product.price_gbp + (variant?.price_gbp_adjustment ?? 0);
+  const images = (product.images ?? []).flatMap((src: string) => {
+    const image = catalogImageSource(src);
+    if (!image || isCatalogReferenceImage(src)) return [];
+    try {
+      const url = new URL(image, storeUrl);
+      return url.protocol === "https:" ? [url.href] : [];
+    } catch {
+      return [];
+    }
+  });
+  const offer = images.length > 0 && variant && price > 0 &&
+    z.uuid().safeParse(product.id).success && getPaymentAvailability(market).available &&
+    (market === "IN" ? product.available_in_in !== false : product.available_in_gb !== false)
+    ? {
+        "@type": "Offer",
+        priceCurrency: market === "IN" ? "INR" : "GBP",
+        price: price.toFixed(2),
+        itemCondition: "https://schema.org/NewCondition",
+        availability: variant.inventory_count > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        url: `${storeUrl}/products/${slug}`,
+        seller: { "@id": `${storeUrl}/#organization` },
+      }
+    : undefined;
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: (product.images || []).flatMap((src: string) => {
-      const source = catalogImageSource(src);
-      return source ? [source.startsWith("/") ? `${baseUrl}${source}` : source] : [];
-    }),
+    url: `${storeUrl}/products/${slug}`,
+    image: images.length ? images : undefined,
     description: product.description,
-    sku: product.sku,
-    brand: {
-      "@type": "Brand",
-      name: "Shri Radha Creation",
-    },
-    offers: [
-      {
-        "@type": "Offer",
-        priceCurrency: "INR",
-        price: product.price_inr,
-        itemCondition: "https://schema.org/NewCondition",
-        availability: "https://schema.org/InStock",
-        url: `${baseUrl}/products/${slug}?country=IN`,
-        seller: {
-          "@type": "Organization",
-          name: "Shri Radha Creation India",
-        },
-      },
-      {
-        "@type": "Offer",
-        priceCurrency: "GBP",
-        price: product.price_gbp,
-        itemCondition: "https://schema.org/NewCondition",
-        availability: "https://schema.org/InStock",
-        url: `${baseUrl}/products/${slug}?country=UK`,
-        seller: {
-          "@type": "Organization",
-          name: "Shri Radha Creation UK",
-        },
-      },
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "128",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    sku: variant?.sku || product.sku,
+    brand: { "@type": "Brand", name: storeName },
+    offers: offer,
   };
 
   const breadcrumbsJsonLd = {
@@ -135,13 +102,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: baseUrl,
+        item: storeUrl,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Products",
-        item: `${baseUrl}/products`,
+        item: `${storeUrl}/products`,
       },
       ...(product.category
         ? [
@@ -149,13 +116,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
               "@type": "ListItem",
               position: 3,
               name: product.category.name,
-              item: `${baseUrl}/categories/${product.category.slug}`,
+              item: `${storeUrl}/categories/${product.category.slug}`,
             },
             {
               "@type": "ListItem",
               position: 4,
               name: product.name,
-              item: `${baseUrl}/products/${slug}`,
+              item: `${storeUrl}/products/${slug}`,
             },
           ]
         : [
@@ -163,7 +130,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               "@type": "ListItem",
               position: 3,
               name: product.name,
-              item: `${baseUrl}/products/${slug}`,
+              item: `${storeUrl}/products/${slug}`,
             },
           ]),
     ],
@@ -171,13 +138,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+      {offer && !product.is_test_data && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(productJsonLd) }} />
+      )}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: structuredData(breadcrumbsJsonLd) }}
       />
       <Header />
 

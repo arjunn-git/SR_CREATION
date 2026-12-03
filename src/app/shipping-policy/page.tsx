@@ -79,12 +79,12 @@ export default function ShippingPolicyPage() {
             <h2 className="text-lg font-bold text-[#1F1215]">2. Shipping Rates &amp; Free Delivery Thresholds</h2>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong className="text-[#1F1215]">India (INR):</strong> Orders over ₹5,000 qualify
+                <strong className="text-[#1F1215]">India (INR):</strong> Orders of ₹5,000 or more qualify
                 for complimentary Air Express delivery. Standard delivery is ₹250 for orders below
                 the threshold.
               </li>
               <li>
-                <strong className="text-[#1F1215]">United Kingdom (GBP):</strong> Orders over £50
+                <strong className="text-[#1F1215]">United Kingdom (GBP):</strong> Orders of £50 or more
                 qualify for complimentary Royal Mail Tracked delivery. Standard delivery is £5.00 for
                 orders below the threshold.
               </li>

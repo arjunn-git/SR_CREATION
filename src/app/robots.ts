@@ -1,26 +1,13 @@
 import type { MetadataRoute } from "next";
+import { storeUrl } from "@/lib/config/store-brand";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://one-store-gray.vercel.app";
-
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/admin",
-          "/admin/*",
-          "/api/*",
-          "/checkout",
-          "/checkout/*",
-          "/account",
-          "/account/*",
-          "/auth/*",
-        ],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/api/", "/auth/", "/account", "/checkout", "/orders", "/cart", "/wishlist"],
+    },
+    sitemap: `${storeUrl}/sitemap.xml`,
   };
 }

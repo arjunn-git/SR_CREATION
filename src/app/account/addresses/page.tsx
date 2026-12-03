@@ -1,539 +1,167 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { MapPin, Plus, Pencil, Trash2, Check } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import Link from "next/link";
-import {
-  MapPin,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  Home,
-  Briefcase,
-  Building,
-  ArrowLeft,
-  X,
-  AlertCircle,
-  Globe,
-} from "lucide-react";
-import { validatePostalCode, validatePhoneNumber } from "@/lib/services/profile-validation";
-import { CustomDropdown } from "@/components/account/CustomDropdown";
-import { RealTimeMapLocator, type ResolvedLocationData } from "@/components/account/RealTimeMapLocator";
-
-interface SavedAddress {
-  id: string;
-  label?: string | null;
-  recipient_name: string;
-  phone: string;
-  line1: string;
-  line2?: string | null;
-  city: string;
-  state_or_province: string;
-  postal_code: string;
-  country_code: "IN" | "GB";
-  is_default: boolean;
-}
+import { DeliveryAddressFields } from "@/components/account/DeliveryAddressFields";
+import { blankAddress, deliveryAddressError, type DeliveryAddress, type SavedDeliveryAddress } from "@/lib/config/delivery-address";
+import { useMarket } from "@/lib/context/MarketContext";
 
 export default function AddressesPage() {
-  const [addresses, setAddresses] = useState<SavedAddress[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const { market } = useMarket();
+  const router = useRouter();
+  const editor = useRef<HTMLHeadingElement>(null);
+  const [addresses, setAddresses] = useState<SavedDeliveryAddress[]>([]);
+  const [address, setAddress] = useState<DeliveryAddress>(() => blankAddress(market));
+  const [editing, setEditing] = useState<string | "new" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
 
-  const [newAddr, setNewAddr] = useState({
-    label: "Home",
-    recipient_name: "",
-    phone: "",
-    line1: "",
-    line2: "",
-    city: "",
-    state_or_province: "",
-    postal_code: "",
-    country_code: "IN" as "IN" | "GB",
-    is_default: false,
-  });
-
-  const [addrCoordinates, setAddrCoordinates] = useState<{ lat: number; lon: number } | null>(null);
-
-  const handleLocationResolved = (data: ResolvedLocationData) => {
-    setAddrCoordinates(data.coordinates);
-    setNewAddr((prev) => ({
-      ...prev,
-      line1: data.street || (data.displayName ? data.displayName.split(",")[0] : prev.line1),
-      line2: data.locality || prev.line2,
-      city: data.city || prev.city,
-      state_or_province: data.state || prev.state_or_province,
-      postal_code: data.postalCode || prev.postal_code,
-      country_code: data.country || prev.country_code,
-    }));
-  };
-
-  const handleCloseAddForm = () => {
-    setShowAddForm(false);
-    setErrorMsg(null);
-    setNewAddr({
-      label: "Home",
-      recipient_name: "",
-      phone: "",
-      line1: "",
-      line2: "",
-      city: "",
-      state_or_province: "",
-      postal_code: "",
-      country_code: "IN",
-      is_default: false,
-    });
-  };
-
-  const fetchAddresses = async () => {
-    setIsLoading(true);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError("");
     try {
-      const res = await fetch("/api/account/addresses");
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setAddresses(data.addresses || []);
+      const response = await fetch("/api/account/addresses", { cache: "no-store" });
+      if (response.status === 401) {
+        router.replace("/login?next=/account/addresses");
+        return;
       }
-    } catch {
-      // Ignore
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load your addresses.");
+      setAddresses(data.addresses);
+      setReady(true);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not load your addresses.");
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
+  }, [router]);
+
+  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { if (editing) editor.current?.focus(); }, [editing]);
+
+  const startEdit = (entry?: SavedDeliveryAddress) => {
+    setAddress(entry ?? { ...blankAddress(market), is_default: addresses.length === 0 });
+    setEditing(entry?.id ?? "new");
+    setNotice("");
+    setError("");
   };
 
-  useEffect(() => {
-    fetchAddresses();
-  }, []);
-
-  const handleSetDefault = async (id: string) => {
+  async function change(method: "POST" | "PUT" | "DELETE", body: Partial<SavedDeliveryAddress>, message: string) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
     try {
-      const res = await fetch("/api/account/addresses", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, is_default: true }),
+      const url = method === "DELETE" ? `/api/account/addresses?id=${encodeURIComponent(body.id || "")}` : "/api/account/addresses";
+      const response = await fetch(url, {
+        method, ...(method === "DELETE" ? {} : {
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+        }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setAddresses((prev) =>
-          prev.map((a) => ({
-            ...a,
-            is_default: a.id === id,
-          }))
-        );
-      }
-    } catch {
-      // Ignore
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    try {
-      const res = await fetch(`/api/account/addresses?id=${id}`, {
-        method: "DELETE",
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setAddresses((prev) => prev.filter((a) => a.id !== id));
-      }
-    } catch {
-      // Ignore
-    }
-  };
-
-  const handleAddSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-
-    const country = newAddr.country_code;
-    if (!validatePhoneNumber(newAddr.phone, country)) {
-      setErrorMsg(
-        country === "IN"
-          ? "Please enter a valid 10-digit Indian mobile number."
-          : "Please enter a valid UK mobile number."
-      );
-      return;
-    }
-
-    if (!validatePostalCode(newAddr.postal_code, country)) {
-      setErrorMsg(
-        country === "IN"
-          ? "Please enter a valid 6-digit Indian PIN code."
-          : "Please enter a valid UK postcode (e.g. SW1A 1AA)."
-      );
-      return;
-    }
-
-    setIsSaving(true);
-    try {
-      const res = await fetch("/api/account/addresses", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newAddr),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to save address");
-      }
-
-      setAddresses((prev) => {
-        const updated = newAddr.is_default
-          ? prev.map((a) => ({ ...a, is_default: false }))
-          : prev;
-        return [data.address, ...updated];
-      });
-
-      setShowAddForm(false);
-      setNewAddr({
-        label: "Home",
-        recipient_name: "",
-        phone: "",
-        line1: "",
-        line2: "",
-        city: "",
-        state_or_province: "",
-        postal_code: "",
-        country_code: "IN",
-        is_default: false,
-      });
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error saving address";
-      setErrorMsg(msg);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not update the address.");
+      setAddresses(data.addresses);
+      setNotice(message);
+      setEditing(null);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not update the address.");
     } finally {
-      setIsSaving(false);
+      setBusy(false);
     }
-  };
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const message = deliveryAddressError(address);
+    if (message) return setError(message);
+    if (!editing) return;
+    void change(editing === "new" ? "POST" : "PUT", { ...address, id: editing === "new" ? undefined : editing }, "Address saved.");
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+    <>
       <Header />
-
-      <main className="flex-1 py-12 px-4 md:px-8 max-w-5xl mx-auto w-full space-y-8">
-        <div className="flex items-center gap-2 text-xs text-[#6B5B5E]">
-          <Link href="/account" className="hover:text-[#1F1215] flex items-center gap-1">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Account
-          </Link>
-          <span>/</span>
-          <span className="text-[#1F1215]">Delivery Address Book</span>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <main className="delivery-shell grow">
+        <div className="delivery-heading">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#1F1215] tracking-tight">Saved Addresses</h1>
-            <p className="text-xs text-[#6B5B5E] mt-1">
-              Store multiple verified delivery addresses for express dual-market checkout in India &amp; the UK.
-            </p>
+            <Link className="atelier-text-link" href="/account">My account</Link>
+            <h1 className="atelier-display">Saved addresses</h1>
+            <p>Manage the addresses you use for delivery.</p>
           </div>
-
-          {!showAddForm && (
-            <button
-              onClick={() => setShowAddForm(true)}
-              className="px-4 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center gap-2 shadow-lg shadow-[#7C1D32]/10"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Add New Address</span>
-            </button>
-          )}
+          {ready && <button type="button" onClick={() => startEdit()} disabled={busy} className="atelier-button">
+            <Plus className="size-4" aria-hidden="true" /> Add address
+          </button>}
         </div>
 
-        {showAddForm && (
-          <form
-            onSubmit={handleAddSubmit}
-            className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-[#1F1215]">Add Delivery Address</h2>
-              <button
-                type="button"
-                onClick={handleCloseAddForm}
-                className="text-[#6B5B5E] hover:text-[#1F1215] p-1"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+        {notice && <p className="delivery-message" role="status">{notice}</p>}
+        {!editing && error && <p className="delivery-message delivery-error" role="alert">{error}</p>}
 
-            {errorMsg && (
-              <div className="p-3 rounded-xl bg-red-950/50 border border-red-800 text-xs text-red-300 flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
-                <span>{errorMsg}</span>
-              </div>
-            )}
-
-            {/* Real-Time Map & GPS Locator */}
-            <RealTimeMapLocator
-              country={newAddr.country_code}
-              activeCoordinates={addrCoordinates}
-              onLocationResolved={handleLocationResolved}
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <CustomDropdown
-                id="new-addr-label"
-                label="Address Label"
-                value={newAddr.label}
-                onChange={(val) => setNewAddr({ ...newAddr, label: val })}
-                options={[
-                  {
-                    value: "Home",
-                    label: "Home",
-                    subtitle: "Primary residence / Personal",
-                    icon: <Home className="h-3.5 w-3.5 text-[#7C1D32]" />,
-                  },
-                  {
-                    value: "Work",
-                    label: "Work / Office",
-                    subtitle: "Corporate / Business hours delivery",
-                    icon: <Briefcase className="h-3.5 w-3.5 text-[#7C1D32]" />,
-                  },
-                  {
-                    value: "Other",
-                    label: "Other",
-                    subtitle: "Alternate location",
-                    icon: <Building className="h-3.5 w-3.5 text-[#7C1D32]" />,
-                  },
-                ]}
-                placeholder="Select address label"
-              />
-
-              <CustomDropdown
-                id="new-addr-country"
-                label="Country / Market"
-                value={newAddr.country_code}
-                onChange={(val) =>
-                  setNewAddr({ ...newAddr, country_code: val as "IN" | "GB" })
-                }
-                options={[
-                  {
-                    value: "IN",
-                    label: "India",
-                    subtitle: "₹ INR • Express domestic delivery",
-                    badge: "₹ INR",
-                    icon: <Globe className="h-3.5 w-3.5 text-[#7C1D32]" />,
-                  },
-                  {
-                    value: "GB",
-                    label: "United Kingdom",
-                    subtitle: "£ GBP • Royal Mail Tracked dispatch",
-                    badge: "£ GBP",
-                    icon: <Globe className="h-3.5 w-3.5 text-[#7C1D32]" />,
-                  },
-                ]}
-                placeholder="Select destination country"
-              />
-
-              <div>
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  Recipient Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newAddr.recipient_name}
-                  onChange={(e) => setNewAddr({ ...newAddr, recipient_name: e.target.value })}
-                  placeholder="Full recipient name"
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  Mobile Phone Number
-                </label>
-                <input
-                  type="tel"
-                  required
-                  value={newAddr.phone}
-                  onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                  placeholder={newAddr.country_code === "IN" ? "+91 98765 43210" : "+44 7911 123456"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  Street Address (Line 1: Apartment, Flat, House No &amp; Street)
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newAddr.line1}
-                  onChange={(e) => setNewAddr({ ...newAddr, line1: e.target.value })}
-                  placeholder="Flat 402, Skyline Residency, Bandra West"
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  Locality / Landmark (Line 2 - Optional)
-                </label>
-                <input
-                  type="text"
-                  value={newAddr.line2 || ""}
-                  onChange={(e) => setNewAddr({ ...newAddr, line2: e.target.value })}
-                  placeholder="Near Linking Road / Landmark"
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  City / Town
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newAddr.city}
-                  onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                  placeholder={newAddr.country_code === "IN" ? "Mumbai" : "London"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  State / Province
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newAddr.state_or_province}
-                  onChange={(e) => setNewAddr({ ...newAddr, state_or_province: e.target.value })}
-                  placeholder={newAddr.country_code === "IN" ? "Maharashtra" : "Greater London"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
-                  {newAddr.country_code === "IN" ? "PIN Code (6 Digits)" : "Postcode (UK format)"}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newAddr.postal_code}
-                  onChange={(e) => setNewAddr({ ...newAddr, postal_code: e.target.value })}
-                  placeholder={newAddr.country_code === "IN" ? "400050" : "SW1A 1AA"}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-
-              <div className="flex items-center pt-5">
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#6B5B5E]">
-                  <input
-                    type="checkbox"
-                    checked={newAddr.is_default}
-                    onChange={(e) => setNewAddr({ ...newAddr, is_default: e.target.checked })}
-                    className="h-4 w-4 rounded border-[#E8E0D5] bg-[#FAF7F2] text-[#7C1D32]"
-                  />
-                  <span>Set as primary default address</span>
-                </label>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-3 pt-3">
-              <button
-                type="button"
-                onClick={handleCloseAddForm}
-                className="px-4 py-2 rounded-xl bg-[#FAF7F2] text-[#6B5B5E] hover:text-[#1F1215] text-xs font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={isSaving}
-                className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] text-xs font-bold transition-all disabled:opacity-50"
-              >
-                {isSaving ? "Saving..." : "Save Address"}
-              </button>
+        {editing && (
+          <form onSubmit={submit} className="delivery-card delivery-editor">
+            <h2 ref={editor} tabIndex={-1}>{editing === "new" ? "Add a delivery address" : "Edit delivery address"}</h2>
+            {error && <p className="delivery-message delivery-error" role="alert">{error}</p>}
+            <DeliveryAddressFields address={address} setAddress={setAddress} addressBook disabled={busy} />
+            <label className="delivery-check">
+              <input type="checkbox" checked={address.is_default} disabled={busy || addresses.length === 0 || editing === addresses[0]?.id}
+                onChange={(event) => setAddress((current) => ({ ...current, is_default: event.target.checked }))} />
+              Use as my default address
+            </label>
+            <div className="atelier-actions">
+              <button type="submit" disabled={busy} className="atelier-button">{busy ? "Saving…" : "Save address"}</button>
+              <button type="button" disabled={busy} className="atelier-text-link" onClick={() => { setEditing(null); setError(""); }}>Cancel</button>
             </div>
           </form>
         )}
 
-        {isLoading ? (
-          <div className="py-20 text-center text-xs text-[#6B5B5E]">Loading address book...</div>
-        ) : addresses.length === 0 ? (
-          <div className="p-12 rounded-2xl bg-[#FFFFFF]/20 border border-dashed border-[#E8E0D5] text-center space-y-3">
-            <MapPin className="h-10 w-10 text-[#6B5B5E] mx-auto opacity-40" />
-            <h3 className="text-base font-bold text-[#1F1215]">No saved addresses found</h3>
-            <p className="text-xs text-[#6B5B5E] max-w-sm mx-auto">
-              You haven&apos;t saved any delivery addresses yet. Add one to enable 100% profile completion and express checkout.
-            </p>
-            <button
-              onClick={() => setShowAddForm(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs"
-            >
-              Add First Address
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {addresses.map((addr) => (
-              <div
-                key={addr.id}
-                className={`p-5 rounded-2xl border transition-all space-y-3 relative ${
-                  addr.is_default
-                    ? "bg-[#FFFFFF]/50 border-[#7C1D32]/50 shadow-md shadow-[#7C1D32]/5"
-                    : "bg-[#FFFFFF]/20 border-[#E8E0D5] hover:border-[#E8E0D5]/80"
-                }`}
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#7C1D32]">
-                      {addr.label === "Work" ? (
-                        <Briefcase className="h-3.5 w-3.5" />
-                      ) : (
-                        <Home className="h-3.5 w-3.5" />
-                      )}
-                    </span>
-                    <span className="text-xs font-bold text-[#1F1215]">{addr.label || "Home"}</span>
-                    {addr.is_default && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#7C1D32]/20 text-[#7C1D32] border border-[#7C1D32]/40">
-                        Default Address
-                      </span>
-                    )}
-                  </div>
-
-                  <button
-                    onClick={() => handleDelete(addr.id)}
-                    className="text-red-400 hover:text-red-300 text-xs p-1"
-                    title="Delete address"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+        {loading ? <p role="status">Loading saved addresses…</p> : !ready ? (
+          <button className="atelier-text-link" onClick={() => void load()}>Try again</button>
+        ) : addresses.length ? (
+          <ul className="delivery-address-grid" aria-label="Your delivery addresses">
+            {addresses.map((entry) => (
+              <li key={entry.id} className="delivery-card">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="flex items-center gap-2"><MapPin className="size-5 text-[#711e34]" aria-hidden="true" />{entry.label}</h2>
+                  {entry.is_default && <span className="delivery-badge"><Check className="size-3.5" aria-hidden="true" /> Default</span>}
                 </div>
-
-                <div className="text-xs space-y-1 text-[#6B5B5E]">
-                  <div className="font-semibold text-[#1F1215]">{addr.recipient_name}</div>
-                  <div>{addr.line1}</div>
-                  {addr.line2 && <div>{addr.line2}</div>}
-                  <div>
-                    {addr.city}, {addr.state_or_province} - {addr.postal_code}
-                  </div>
-                  <div className="text-[#1F1215] mt-1 font-mono">{addr.phone}</div>
-                  <div className="text-[10px] text-[#7C1D32]">
-                    {addr.country_code === "GB" ? "United Kingdom (£)" : "India (₹)"}
-                  </div>
+                <address className="delivery-address-lines">
+                  <strong>{entry.recipient_name}</strong><br />
+                  {entry.line1}{entry.line2 ? `, ${entry.line2}` : ""}<br />
+                  {entry.city}, {entry.state_or_province} {entry.postal_code}<br />
+                  {entry.country_code === "GB" ? "United Kingdom" : "India"} · {entry.phone}
+                </address>
+                <div className="delivery-card-actions">
+                  <button type="button" disabled={busy} onClick={() => startEdit(entry)} className="delivery-outline"
+                    aria-label={`Edit ${entry.label} address for ${entry.recipient_name}`}><Pencil className="size-4" aria-hidden="true" /> Edit</button>
+                  {!entry.is_default && <button type="button" disabled={busy} className="atelier-text-link"
+                    onClick={() => void change("PUT", { id: entry.id, is_default: true }, "Default delivery address updated.")}>Make default</button>}
+                  <button type="button" disabled={busy} className="delivery-outline"
+                    aria-label={`Remove ${entry.label} address for ${entry.recipient_name}`}
+                    onClick={() => {
+                      if (window.confirm(`Remove the saved ${entry.label.toLowerCase()} address for ${entry.recipient_name}?`)) {
+                        void change("DELETE", { id: entry.id }, "Address removed.");
+                      }
+                    }}><Trash2 className="size-4" aria-hidden="true" /> Remove</button>
                 </div>
-
-                {!addr.is_default && (
-                  <div className="pt-2 border-t border-[#E8E0D5]/60">
-                    <button
-                      onClick={() => handleSetDefault(addr.id)}
-                      className="text-[11px] text-[#7C1D32] hover:text-[#1F1215] font-semibold"
-                    >
-                      Set as primary default address
-                    </button>
-                  </div>
-                )}
-              </div>
+              </li>
             ))}
+          </ul>
+        ) : !editing && (
+          <div className="delivery-card delivery-empty">
+            <MapPin className="size-7 text-[#711e34]" aria-hidden="true" />
+            <h2>No saved addresses yet</h2>
+            <p>Add an address to fill in your delivery details faster at checkout.</p>
+            <button type="button" className="atelier-text-link" onClick={() => startEdit()}>Add your first address</button>
           </div>
         )}
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

@@ -773,7 +773,7 @@ export function UserProfileClient({
             <p className="text-xs text-[#6B5B5E]">
               {completion.isComplete
                 ? "Your customer profile is 100% verified. You have full access to express checkout, dual-market shipping, and saved orders."
-                : `100% complete profile is mandatory before placing orders or initiating payments. Missing: ${completion.missingFields.join(", ")}.`}
+                : `Complete your saved profile to fill delivery details faster. Missing: ${completion.missingFields.join(", ")}.`}
             </p>
           </div>
 
@@ -870,17 +870,11 @@ export function UserProfileClient({
           <span>My Orders ({initialOrders.length})</span>
         </button>
 
-        <button
-          onClick={() => setActiveTab("addresses")}
-          className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-            activeTab === "addresses"
-              ? "bg-[#7C1D32] text-[#FAF7F2] shadow-sm"
-              : "text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]"
-          }`}
-        >
-          <MapPin className="h-4 w-4" />
+        <Link href="/account/addresses"
+          className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-[#6B5B5E] hover:text-[#1F1215] hover:bg-white transition-all">
+          <MapPin className="h-4 w-4" aria-hidden="true" />
           <span>Saved Addresses ({addresses.length})</span>
-        </button>
+        </Link>
 
         <button
           onClick={() => setActiveTab("settings")}
@@ -1335,18 +1329,16 @@ export function UserProfileClient({
       {activeTab === "settings" && (
         <form
           onSubmit={handleSaveProfile}
-          className="p-8 rounded-2xl bg-[#FFFFFF]/30 border border-[#E8E0D5] space-y-6"
+          className="account-delivery-panel rounded-2xl border space-y-6"
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-[#1F1215]">Mandatory Customer Profile Details</h2>
+              <h2 className="text-lg font-bold text-[#1F1215]">Profile and delivery details</h2>
               <p className="text-xs text-[#6B5B5E]">
-                Your profile information is permanently linked to your verified account and pre-filled during checkout.
+                Keep your contact details up to date. Saved addresses can be selected during checkout.
               </p>
             </div>
-            <div className="font-mono text-xs text-[#7C1D32] px-3 py-1 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]">
-              Completion: {completion.percentage}%
-            </div>
+            <Link href="/account/addresses" className="atelier-text-link">Manage saved addresses</Link>
           </div>
 
           {profileSuccessMsg && (
@@ -1377,7 +1369,7 @@ export function UserProfileClient({
             {/* Full Legal Name */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+                <label htmlFor="profile-name" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Full Legal Name *
                 </label>
                 {fullName.trim().length >= 3 && (
@@ -1387,7 +1379,7 @@ export function UserProfileClient({
                 )}
               </div>
               <div className="relative">
-                <input
+                <input id="profile-name"
                   type="text"
                   required
                   value={fullName}
@@ -1402,7 +1394,7 @@ export function UserProfileClient({
             {/* Email (Readonly) */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+                <label htmlFor="profile-email" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Email Address (Verified) *
                 </label>
                 <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">
@@ -1410,7 +1402,7 @@ export function UserProfileClient({
                 </span>
               </div>
               <div className="relative">
-                <input
+                <input id="profile-email"
                   type="email"
                   disabled
                   value={profile.email || ""}
@@ -1466,7 +1458,7 @@ export function UserProfileClient({
             {/* Contact Mobile Phone Number */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+                <label htmlFor="profile-phone" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Mobile Phone Number *
                 </label>
                 {validatePhoneNumber(phone, country === "GB" ? "GB" : "IN") && (
@@ -1476,7 +1468,7 @@ export function UserProfileClient({
                 )}
               </div>
               <div className="relative">
-                <input
+                <input id="profile-phone"
                   type="tel"
                   required
                   value={phone}
@@ -1489,20 +1481,23 @@ export function UserProfileClient({
             </div>
 
             {/* Real-Time Map Data & GPS Locator */}
-            <div className="sm:col-span-2">
-              <RealTimeMapLocator
-                country={country as "IN" | "GB"}
-                activeCoordinates={profileCoordinates}
-                onLocationResolved={handleProfileLocationResolved}
-              />
-            </div>
+            <details className="account-location sm:col-span-2">
+              <summary>Use my location</summary>
+              <div className="mt-3">
+                <RealTimeMapLocator
+                  country={country as "IN" | "GB"}
+                  activeCoordinates={profileCoordinates}
+                  onLocationResolved={handleProfileLocationResolved}
+                />
+              </div>
+            </details>
 
             {/* Apartment / Flat / Unit / House */}
             <div className="space-y-1.5">
-              <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+              <label htmlFor="profile-apartment" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                 Apartment, Flat, Unit, or House No.
               </label>
-              <input
+              <input id="profile-apartment"
                 type="text"
                 value={apartmentUnit}
                 onChange={(e) => setApartmentUnit(e.target.value)}
@@ -1547,7 +1542,7 @@ export function UserProfileClient({
             {/* City or Town */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+                <label htmlFor="profile-city" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   City or Town *
                 </label>
                 {city && (
@@ -1556,7 +1551,7 @@ export function UserProfileClient({
                   </span>
                 )}
               </div>
-              <input
+              <input id="profile-city"
                 type="text"
                 required
                 value={city}
@@ -1572,7 +1567,7 @@ export function UserProfileClient({
             {/* State, Province, or Region */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+                <label htmlFor="profile-region" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   State, Province, or Region *
                 </label>
                 {stateOrProvince && (
@@ -1581,7 +1576,7 @@ export function UserProfileClient({
                   </span>
                 )}
               </div>
-              <input
+              <input id="profile-region"
                 type="text"
                 required
                 value={stateOrProvince}
@@ -1596,10 +1591,10 @@ export function UserProfileClient({
 
             {/* Delivery Instructions */}
             <div className="space-y-1.5">
-              <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
+              <label htmlFor="profile-note" className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                 Delivery Instructions (Optional)
               </label>
-              <input
+              <input id="profile-note"
                 type="text"
                 value={deliveryInstructions}
                 onChange={(e) => setDeliveryInstructions(e.target.value)}
@@ -1634,7 +1629,7 @@ export function UserProfileClient({
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all disabled:opacity-50 shadow-md shadow-[#7C1D32]/10"
             >
               <Save className="h-4 w-4" />
-              <span>{isSavingProfile ? "Saving Profile..." : "Permanently Save Profile"}</span>
+              <span>{isSavingProfile ? "Saving Profile..." : "Save profile"}</span>
             </button>
           </div>
         </form>

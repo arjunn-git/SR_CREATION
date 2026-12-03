@@ -1,8 +1,9 @@
+import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isLiveSupabaseConfigured } from "@/lib/services/auth";
 import { defaultStorefrontSettings, storefrontSettingsSchema } from "@/lib/config/storefront-settings";
 
-export async function getStorefrontSettings() {
+export const getStorefrontSettings = cache(async () => {
   if (isLiveSupabaseConfigured()) {
     try {
       const { data, error } = await createPublicClient().from("storefront_settings").select("content").eq("id", 1).maybeSingle();
@@ -15,4 +16,4 @@ export async function getStorefrontSettings() {
     }
   }
   return defaultStorefrontSettings;
-}
+});

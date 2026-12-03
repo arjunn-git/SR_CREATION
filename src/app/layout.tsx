@@ -1,5 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { storeName, storeUrl, storeInstagramUrl, storePhone } from "@/lib/config/store-brand";
+import { structuredData } from "@/lib/config/storefront-seo";
 import "./globals.css";
 import "./storefront.css";
 
@@ -23,11 +26,10 @@ const atelier = Playfair_Display({
   display: "swap",
 });
 
-const baseUrl = "https://one-store-gray.vercel.app";
 const description = "Shop festive lehengas, party wear, casual outfits and custom uniforms from Shri Radha Creation in Agra.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(storeUrl),
   title: {
     default: "Shri Radha Creation | Fashion & Uniforms in Agra",
     template: "%s | Shri Radha Creation",
@@ -36,8 +38,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: baseUrl,
-    siteName: "Shri Radha Creation",
+    url: storeUrl,
+    siteName: storeName,
     title: "Shri Radha Creation | Fashion & Uniforms in Agra",
     description,
     images: [{ url: "/images/atelier/social.jpg", width: 1200, height: 630, alt: "Gold embroidery on a burgundy lehenga" }],
@@ -51,24 +53,24 @@ const rootStructuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${baseUrl}/#organization`,
-      name: "Shri Radha Creation",
+      "@id": `${storeUrl}/#organization`,
+      name: storeName,
       alternateName: "S R Creation",
-      url: baseUrl,
-      sameAs: ["https://www.instagram.com/shriradhacreation0907/"],
+      url: storeUrl,
+      sameAs: [storeInstagramUrl],
       contactPoint: {
         "@type": "ContactPoint",
-        email: "onestore.auth@gmail.com",
+        telephone: storePhone,
         contactType: "Customer Support",
         availableLanguage: ["English", "Hindi"],
       },
     },
     {
       "@type": "WebSite",
-      "@id": `${baseUrl}/#website`,
-      url: baseUrl,
-      name: "Shri Radha Creation",
-      publisher: { "@id": `${baseUrl}/#organization` },
+      "@id": `${storeUrl}/#website`,
+      url: storeUrl,
+      name: storeName,
+      publisher: { "@id": `${storeUrl}/#organization` },
     },
   ],
 };
@@ -77,8 +79,7 @@ import { MarketProvider } from "@/lib/context/MarketContext";
 import { CartProvider } from "@/lib/context/CartContext";
 import { WishlistProvider } from "@/lib/context/WishlistContext";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { DynamicFaviconManager } from "@/components/layout/DynamicFaviconManager";
-import { AIAssistantWidget } from "@/components/ai/AIAssistantWidget";
+import { StorefrontSupport } from "@/components/layout/StorefrontSupport";
 
 export default function RootLayout({
   children,
@@ -90,15 +91,14 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#1F1215] selection:bg-[#7C1D32] selection:text-[#FAF7F2]">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: structuredData(rootStructuredData) }}
         />
         <GoogleAnalytics />
-        <DynamicFaviconManager />
         <MarketProvider>
           <CartProvider>
             <WishlistProvider>
               {children}
-              <AIAssistantWidget />
+              <Suspense fallback={null}><StorefrontSupport /></Suspense>
             </WishlistProvider>
           </CartProvider>
         </MarketProvider>

@@ -11,7 +11,8 @@ import {
 } from "@/lib/services/server-auth";
 import { UserProfileClient, ProfileData, OrderItem, AddressItem } from "@/components/account/UserProfileClient";
 
-export default async function AccountPage() {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  if ((await searchParams).tab === "addresses") redirect("/account/addresses");
   const session = await resolveServerSession();
 
   // If unauthenticated, redirect to login

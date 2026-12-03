@@ -1,82 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import {
-  getFaviconTypeForPath,
-  getFaviconUrlForPath,
-  getFaviconDataUriForPath,
-} from "@/lib/services/favicon";
+import { getFaviconUrlForPath } from "@/lib/services/favicon";
 
-/**
- * DynamicFaviconManager
- * Synchronizes the active browser tab favicon with the current route.
- * Works seamlessly on client-side SPA navigation without full page reloads,
- * direct URL navigations, and back/forward browser history traversal.
- * Uses inline SVG data URIs and stable link element mutation to guarantee
- * instant, zero-latency tab icon repainting across Chrome, Edge, Safari, and Firefox.
- */
-export function DynamicFaviconManager() {
+export function DynamicFaviconManager({ customIcon }: { customIcon?: string }) {
   const pathname = usePathname();
-  const currentFaviconRef = useRef<string | null>(null);
+  const icon = customIcon && !pathname?.startsWith("/admin") ? customIcon : getFaviconUrlForPath(pathname || "/");
 
   useEffect(() => {
-    if (!pathname || typeof document === "undefined") return;
-
-    const faviconType = getFaviconTypeForPath(pathname);
-
-    // Skip redundant DOM manipulation if route category has not changed
-    if (currentFaviconRef.current === faviconType) {
-      return;
-    }
-    currentFaviconRef.current = faviconType;
-
-    try {
-      const head = document.head || document.getElementsByTagName("head")[0];
-      if (!head) return;
-
-      const dataUri = getFaviconDataUriForPath(pathname);
-      const fileUrl = getFaviconUrlForPath(pathname);
-      const effectiveHref = dataUri || `${fileUrl}?v=${Date.now()}`;
-
-      // 1. Primary SVG Favicon (stable element with direct href mutation)
-      let linkIcon = document.getElementById("dynamic-favicon") as HTMLLinkElement | null;
-      if (!linkIcon) {
-        linkIcon = document.createElement("link");
-        linkIcon.id = "dynamic-favicon";
-        linkIcon.rel = "icon";
-        linkIcon.type = "image/svg+xml";
-        head.appendChild(linkIcon);
-      }
-      linkIcon.href = effectiveHref;
-
-      // 2. Shortcut Icon (for Chromium & Edge backward compatibility)
-      let linkShortcut = document.getElementById("dynamic-shortcut-icon") as HTMLLinkElement | null;
-      if (!linkShortcut) {
-        linkShortcut = document.createElement("link");
-        linkShortcut.id = "dynamic-shortcut-icon";
-        linkShortcut.rel = "shortcut icon";
-        linkShortcut.type = "image/svg+xml";
-        head.appendChild(linkShortcut);
-      }
-      linkShortcut.href = effectiveHref;
-
-      // 3. Apple Touch Icon
-      let linkApple = document.getElementById("dynamic-apple-icon") as HTMLLinkElement | null;
-      if (!linkApple) {
-        linkApple = document.createElement("link");
-        linkApple.id = "dynamic-apple-icon";
-        linkApple.rel = "apple-touch-icon";
-        head.appendChild(linkApple);
-      }
-      linkApple.href = effectiveHref;
-
-      // Keep route icons last without removing links that Next.js manages.
-      head.append(linkIcon, linkShortcut, linkApple);
-    } catch (err) {
-      console.warn("Could not dynamically update browser tab favicon:", err);
-    }
-  }, [pathname]);
+    const link = document.createElement("link");
+    link.id = "dynamic-favicon";
+    link.rel = "icon";
+    if (icon.startsWith("/favicons/")) link.type = "image/svg+xml";
+    link.href = icon;
+    document.head.append(link);
+    // A page-specific metadata response can finish after the navigation.
+    const observer = new MutationObserver(() => {
+      const icons = document.head.querySelectorAll('link[rel="icon"]');
+      if (icons[icons.length - 1] !== link) document.head.append(link);
+    });
+    observer.observe(document.head, { childList: true });
+    return () => { observer.disconnect(); link.remove(); };
+  }, [icon]);
 
   return null;
 }

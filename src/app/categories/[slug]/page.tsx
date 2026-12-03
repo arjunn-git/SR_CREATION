@@ -1,3 +1,5 @@
+import { storeName, storeUrl } from "@/lib/config/store-brand";
+import { storefrontPageMetadata, structuredData } from "@/lib/config/storefront-seo";
 import { catalogImageSource } from "@/lib/config/catalog-images";
 import { cookies } from "next/headers";
 import { Header } from "@/components/layout/Header";
@@ -15,8 +17,6 @@ interface CategoryPageProps {
   }>;
 }
 
-const baseUrl = "https://one-store-gray.vercel.app";
-
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
@@ -27,41 +27,14 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     };
   }
 
-  const title = `${category.name} — Curated Collection | Shri Radha Creation`;
-  const description =
-    category.description ||
-    `Shop ${category.name} from Shri Radha Creation in Agra.`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${baseUrl}/categories/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${baseUrl}/categories/${slug}`,
-      type: "website",
-      siteName: "Shri Radha Creation",
-      images: [
-        {
-          url:
-            catalogImageSource(category.image_url) ||
-            "/images/atelier/social.jpg",
-          width: 1200,
-          height: 630,
-          alt: category.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [catalogImageSource(category.image_url) || "/images/atelier/social.jpg"],
-    },
-  };
+  return storefrontPageMetadata({
+    path: `/categories/${slug}`,
+    title: category.name,
+    description: category.description?.trim() || `Shop ${category.name} from ${storeName} in Agra.`,
+    image: catalogImageSource(category.image_url),
+    imageAlt: category.name,
+    icon: "/favicons/collections.svg",
+  });
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -83,13 +56,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     "@type": "CollectionPage",
     name: category.name,
     description: category.description,
-    url: `${baseUrl}/categories/${slug}`,
+    url: `${storeUrl}/categories/${slug}`,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: products.map((prod, idx) => ({
+      itemListElement: products.filter((product) => !product.is_test_data).map((prod, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        url: `${baseUrl}/products/${prod.slug}`,
+        url: `${storeUrl}/products/${prod.slug}`,
         name: prod.name,
       })),
     },
@@ -103,19 +76,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: baseUrl,
+        item: storeUrl,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Categories",
-        item: `${baseUrl}/categories`,
+        item: `${storeUrl}/categories`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: category.name,
-        item: `${baseUrl}/categories/${slug}`,
+        item: `${storeUrl}/categories/${slug}`,
       },
     ],
   };
@@ -124,11 +97,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: structuredData(categoryJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: structuredData(breadcrumbsJsonLd) }}
       />
       <Header />
 

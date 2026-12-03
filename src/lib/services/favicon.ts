@@ -6,6 +6,10 @@
 export type FaviconType =
   | "home"
   | "products"
+  | "collections"
+  | "offers"
+  | "addresses"
+  | "payment-status"
   | "product-detail"
   | "search"
   | "cart"
@@ -32,6 +36,10 @@ export interface FaviconConfig {
 export const FAVICON_MAP: Record<FaviconType, FaviconConfig> = {
   home: { type: "home", path: "/favicons/home.svg", label: "SHRI RADHA CREATION" },
   products: { type: "products", path: "/favicons/products.svg", label: "Products" },
+  collections: { type: "collections", path: "/favicons/collections.svg", label: "Collections" },
+  offers: { type: "offers", path: "/favicons/offers.svg", label: "Offers" },
+  addresses: { type: "addresses", path: "/favicons/addresses.svg", label: "Saved addresses" },
+  "payment-status": { type: "payment-status", path: "/favicons/payment-status.svg", label: "Payment status" },
   "product-detail": { type: "product-detail", path: "/favicons/product-detail.svg", label: "Product Overview" },
   search: { type: "search", path: "/favicons/search.svg", label: "Search" },
   cart: { type: "cart", path: "/favicons/cart.svg", label: "Cart" },
@@ -64,7 +72,7 @@ export function getFaviconTypeForPath(rawPathname: string): FaviconType {
   if (cleanPath.startsWith("/admin-portal/orders") || cleanPath.startsWith("/admin/orders")) {
     return "admin-orders";
   }
-  if (cleanPath.startsWith("/admin-portal/products") || cleanPath.startsWith("/admin/products")) {
+  if (cleanPath.startsWith("/admin-portal/products") || cleanPath.startsWith("/admin/products") || cleanPath.startsWith("/admin-portal/categories")) {
     return "admin-products";
   }
   if (cleanPath.startsWith("/admin-portal/inventory") || cleanPath.startsWith("/admin/inventory")) {
@@ -98,8 +106,9 @@ export function getFaviconTypeForPath(rawPathname: string): FaviconType {
     return "product-detail";
   }
   if (cleanPath.startsWith("/categories")) {
-    return "products";
+    return "collections";
   }
+  if (cleanPath === "/offers") return "offers";
 
   // Search
   if (cleanPath === "/search" || cleanPath.startsWith("/search/")) {
@@ -110,6 +119,7 @@ export function getFaviconTypeForPath(rawPathname: string): FaviconType {
   if (cleanPath === "/cart") {
     return "cart";
   }
+  if (cleanPath === "/checkout/success") return "payment-status";
   if (cleanPath === "/checkout" || cleanPath.startsWith("/checkout/")) {
     return "checkout";
   }
@@ -125,7 +135,8 @@ export function getFaviconTypeForPath(rawPathname: string): FaviconType {
   }
 
   // Customer Profile & Account
-  if (cleanPath === "/account" || cleanPath === "/account/addresses" || cleanPath.startsWith("/account/profile")) {
+  if (cleanPath === "/account/addresses") return "addresses";
+  if (cleanPath === "/account" || cleanPath.startsWith("/account/profile")) {
     return "profile";
   }
 
@@ -153,22 +164,6 @@ export function getFaviconTypeForPath(rawPathname: string): FaviconType {
   return "home";
 }
 
-import faviconData from "./favicon-data.json";
-
-export const FAVICON_DATA_URIS: Record<FaviconType, string> = faviconData as Record<FaviconType, string>;
-
-/**
- * Returns the absolute favicon SVG URL for a pathname
- */
 export function getFaviconUrlForPath(pathname: string): string {
-  const type = getFaviconTypeForPath(pathname);
-  return FAVICON_MAP[type]?.path || FAVICON_MAP.home.path;
-}
-
-/**
- * Returns the inline SVG data URI for a pathname (instant, zero-latency repaint)
- */
-export function getFaviconDataUriForPath(pathname: string): string {
-  const type = getFaviconTypeForPath(pathname);
-  return FAVICON_DATA_URIS[type] || FAVICON_DATA_URIS.home;
+  return FAVICON_MAP[getFaviconTypeForPath(pathname)].path;
 }

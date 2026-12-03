@@ -7,6 +7,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { AtelierMotion } from "@/components/storefront/AtelierMotion";
+import { storeName, storePhone, storeUrl } from "@/lib/config/store-brand";
+import { structuredData } from "@/lib/config/storefront-seo";
 import { getStorefrontSettings } from "@/lib/services/storefront-settings";
 import { getCategories, getProducts } from "@/lib/services/products";
 
@@ -33,8 +35,31 @@ export default async function Home() {
   ]);
   const categorySlugs = new Set(categories.map(({ slug }) => slug));
 
+  const storeLocations = {
+    "@context": "https://schema.org",
+    "@graph": settings.outlets.map(({ name, address, query }, index) => ({
+      "@type": "ClothingStore",
+      "@id": `${storeUrl}/#outlet-${index + 1}`,
+      name: `${storeName} – ${name}`,
+      url: `${storeUrl}/#stores`,
+      image: `${storeUrl}/images/atelier/social.jpg`,
+      telephone: storePhone,
+      parentOrganization: { "@id": `${storeUrl}/#organization` },
+      sameAs: settings.instagramUrl,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: address,
+        addressLocality: "Agra",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(storeLocations) }} />
       <Header announcement={settings.announcement} />
       <AtelierMotion>
         <section className="atelier-hero" aria-labelledby="atelier-title">

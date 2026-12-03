@@ -19,6 +19,8 @@ import {
   ExternalLink,
   ChevronRight,
   MessageCircle,
+  Camera,
+  Phone,
   User,
   Sparkles,
   ArrowRight,
@@ -32,12 +34,13 @@ import { SiriOrb, type OrbState } from "./SiriOrb";
 import { useMarket } from "@/lib/context/MarketContext";
 import { getOrCreateAnonymousSessionId } from "@/lib/services/session";
 import { AIProductCard } from "./AIProductCard";
+import { storeInstagramUrl, storeWhatsAppUrl } from "@/lib/config/store-brand";
 import { readTextLines } from "@/lib/services/text-stream";
 import type { AIChatMessage, AIChatResponse, AIChatStreamEvent } from "@/lib/types/ai";
 
 const STORAGE_KEY = "one_store_ai_chat_history";
 
-export function AIAssistantWidget() {
+export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instagramUrl?: string }) {
   const { market } = useMarket();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -711,19 +714,21 @@ export function AIAssistantWidget() {
         }
       `}</style>
 
-      {sessionId && !isOpen && (
-        <button
-          type="button"
-          onClick={() => {
-            setIsOpen(true);
-            setIsMinimized(false);
-          }}
-          aria-label="Open Shri Radha Creation AI Assistant"
-          className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#edbc88]/50 bg-[#461224] text-[#fff4e8] shadow-lg transition-colors hover:bg-[#711e34] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#711e34] sm:bottom-6 sm:right-6 sm:w-auto sm:px-4"
-        >
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          <span className="hidden text-sm font-medium sm:inline">Shopping assistant</span>
-        </button>
+      {!isOpen && (
+        <nav className="store-contact-dock" aria-label="Contact Shri Radha Creation">
+          <a href={storeWhatsAppUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
+            <Phone className="size-4" aria-hidden="true" /><span>WhatsApp</span>
+          </a>
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-instagram" aria-label="Shri Radha Creation on Instagram" title="Instagram">
+            <Camera className="size-5" aria-hidden="true" /><span>Instagram</span>
+          </a>
+          {sessionId && (
+            <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }}
+              aria-label="Open Shri Radha Creation AI Assistant" title="Shopping assistant" className="store-contact-action store-chat">
+              <MessageCircle className="size-5" aria-hidden="true" /><span>Shopping assistant</span>
+            </button>
+          )}
+        </nav>
       )}
 
       {/* 2. Glassmorphic Chat Window (Desktop Window & Mobile Bottom Sheet) */}
