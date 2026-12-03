@@ -590,14 +590,14 @@ export function AIAssistantWidget() {
 
       if (isBullet) {
         return (
-          <li key={idx} className="ml-4 list-disc text-sm sm:text-xs my-1 text-[#E2E8F0] leading-relaxed">
+          <li key={idx} className="ml-4 list-disc text-sm sm:text-xs my-1 text-[#46323a] leading-relaxed">
             {parsedContent}
           </li>
         );
       }
 
       return (
-        <p key={idx} className="text-sm sm:text-xs my-0.5 text-[#E2E8F0] leading-relaxed">
+        <p key={idx} className="text-sm sm:text-xs my-0.5 text-[#46323a] leading-relaxed">
           {parsedContent}
         </p>
       );
@@ -691,7 +691,7 @@ export function AIAssistantWidget() {
         }
       `}</style>
 
-      {!isOpen && (
+      {sessionId && !isOpen && (
         <button
           type="button"
           onClick={() => {
@@ -711,23 +711,23 @@ export function AIAssistantWidget() {
         <div
           role="dialog"
           aria-label="Shri Radha Creation AI Concierge"
-          className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#FAF7F2]/95 border shadow-[0_0_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden ${
+          className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#faf7f1] border shadow-[0_18px_55px_rgba(45,25,32,0.24)] overflow-hidden ${
             isMinimized
               ? "bottom-5 right-5 sm:bottom-6 sm:right-6 w-auto min-w-[280px] max-w-sm rounded-2xl border-[#00F0FF]/50 shadow-[0_0_25px_rgba(0,240,255,0.25)] animate-ai-glow"
-              : "inset-x-0 bottom-0 sm:inset-x-auto sm:right-6 sm:bottom-6 w-full sm:w-[420px] h-[92vh] sm:h-[600px] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#00F0FF]/30"
+              : "inset-x-0 bottom-0 sm:inset-x-auto sm:right-6 sm:bottom-6 w-full sm:w-[420px] h-[92vh] sm:h-[600px] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#e2d4c6]"
           }`}
         >
           {/* Header */}
           <div
             onClick={() => isMinimized && setIsMinimized(false)}
-            className={`flex items-center justify-between p-3.5 sm:p-4 bg-gradient-to-r from-[#FFFFFF]/80 via-[#0C131C] to-[#FAF7F2] shrink-0 ${
+            className={`flex items-center justify-between gap-2 p-3 sm:p-4 bg-[#f3e9dd] shrink-0 ${
               isMinimized
                 ? "cursor-pointer rounded-2xl"
                 : "border-b border-[#E8E0D5]/80 rounded-t-3xl sm:rounded-t-2xl"
             }`}
           >
-            <div className="flex items-center gap-3">
-              <div className="relative">
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="relative shrink-0">
                 <SiriOrb
                   size="sm"
                   state={currentOrbState}
@@ -740,15 +740,8 @@ export function AIAssistantWidget() {
                 />
               </div>
 
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-[#1F1215] tracking-tight whitespace-nowrap">
-                    Shri Radha Creation Concierge
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#00F0FF]/30 text-[10px] font-bold text-[#7C1D32] whitespace-nowrap">
-                    {market === "IN" ? "IN (₹)" : "UK (£)"}
-                  </span>
-                </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-[#2d1920]">Shopping assistant</p>
 
                 <div className="text-xs sm:text-[10px] font-semibold flex items-center gap-1.5 mt-0.5">
                   {isListening ? (
@@ -767,7 +760,7 @@ export function AIAssistantWidget() {
                       Speaking answer...
                     </span>
                   ) : (
-                    <span className="text-emerald-400 flex items-center gap-1">
+                    <span className="text-emerald-800 flex items-center gap-1">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       Online
                     </span>
@@ -777,7 +770,7 @@ export function AIAssistantWidget() {
             </div>
 
             {/* Header Action Controls */}
-            <div className="flex items-center gap-1.5 ml-3">
+            <div className="flex shrink-0 items-center gap-0.5 [&>button]:min-h-9 [&>button]:min-w-9 [&>button]:justify-center [&>button]:inline-flex [&>button]:items-center">
               {isMinimized ? (
                 /* Minimized state controls: click to expand / close */
                 <>
@@ -802,7 +795,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Close assistant"
-                    className="p-1.5 rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
+                    className="p-1.5 rounded-lg text-[#711e34] hover:bg-white transition-colors"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -860,7 +853,7 @@ export function AIAssistantWidget() {
                       setIsMinimized(false);
                     }}
                     title="Close assistant"
-                    className="p-1.5 rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-rose-950/40 hover:text-rose-300 transition-colors"
+                    className="p-1.5 rounded-lg text-[#711e34] hover:bg-white transition-colors"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -911,10 +904,10 @@ export function AIAssistantWidget() {
 
                     {/* Message Bubble */}
                     <div
-                      className={`max-w-[88%] p-3.5 rounded-2xl leading-relaxed shadow-lg ${
+                      className={`max-w-[90%] break-words p-3.5 rounded-2xl leading-relaxed ${
                         msg.role === "user"
-                          ? "bg-gradient-to-r from-[#00F0FF] to-[#0284C7] text-[#FAF7F2] font-medium rounded-tr-sm"
-                          : "bg-[#0C131C] border border-[#E8E0D5] text-[#1F1215] rounded-tl-sm space-y-2.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                          ? "bg-[#711e34] text-[#fff4e8] font-medium rounded-tr-sm"
+                          : "bg-white border border-[#e2d4c6] text-[#2d1920] rounded-tl-sm space-y-2.5"
                       }`}
                     >
                       {msg.role === "user" ? (
@@ -945,7 +938,7 @@ export function AIAssistantWidget() {
                       {msg.products && msg.products.length > 0 && (
                         <div className="space-y-2 pt-1">
                           <div className="text-xs sm:text-[10px] font-bold uppercase tracking-wider text-[#7C1D32] flex items-center justify-between">
-                            <span>Recommended Gear</span>
+                            <span>Recommended products</span>
                             <span className="text-[#6B5B5E] font-normal lowercase">in stock</span>
                           </div>
                           <div className="space-y-2">
@@ -1018,7 +1011,7 @@ export function AIAssistantWidget() {
                             type="button"
                             onClick={() => handleSendMessage(prompt.replace(/^[🔍⇄📦⚡]\s*/, ""))}
                             disabled={isLoading}
-                            className="text-xs sm:text-[11px] px-3.5 py-1.5 rounded-full bg-[#FFFFFF]/70 hover:bg-[#00F0FF] text-[#E2E8F0] hover:text-[#FAF7F2] border border-[#E8E0D5] hover:border-[#00F0FF] transition-all text-left flex items-center gap-1.5 shadow-sm font-medium"
+                            className="text-xs sm:text-[11px] px-3.5 py-1.5 rounded-full bg-white hover:bg-[#f3e9dd] text-[#711e34] border border-[#e2d4c6] hover:border-[#711e34] transition-all text-left flex items-center gap-1.5 shadow-sm font-medium"
                           >
                             <span>{prompt}</span>
                           </button>
@@ -1076,7 +1069,7 @@ export function AIAssistantWidget() {
               </div>
 
               {/* Input Bar (Panel 2 & 4 style) */}
-              <div className="p-3 border-t border-[#E8E0D5]/80 bg-[#0C131C]">
+              <div className="p-3 border-t border-[#e2d4c6] bg-[#f3e9dd]">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -1108,7 +1101,8 @@ export function AIAssistantWidget() {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={isListening ? "Listening... speak now..." : "Ask another question..."}
                     disabled={isLoading}
-                    className="flex-1 h-11 sm:h-10 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-sm sm:text-xs text-[#1F1215] placeholder-[#6B5B5E] placeholder:text-xs focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] disabled:opacity-50 transition-all"
+                    aria-label="Ask the shopping assistant"
+                    className="min-w-0 flex-1 h-11 sm:h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-sm sm:text-xs text-[#1F1215] placeholder-[#6B5B5E] placeholder:text-xs focus:outline-none focus:border-[#711e34] focus:ring-1 focus:ring-[#711e34] disabled:opacity-50 transition-all"
                   />
 
                   {/* Send Button */}
@@ -1116,7 +1110,7 @@ export function AIAssistantWidget() {
                     type="submit"
                     disabled={!input.trim() || isLoading}
                     aria-label="Send message"
-                    className="h-11 w-11 sm:h-10 sm:w-10 rounded-xl bg-[#00F0FF] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold flex items-center justify-center shrink-0 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-md shadow-[#00F0FF]/20"
+                    className="h-11 w-11 sm:h-10 sm:w-10 rounded-xl bg-[#711e34] hover:bg-[#461224] text-[#fff4e8] font-bold flex items-center justify-center shrink-0 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Send className="h-4 w-4" />
                   </button>
