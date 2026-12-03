@@ -95,13 +95,6 @@ export default async function Home() {
                   </p>
                 </div>
               </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#FFFFFF]">14-Day Risk-Free Returns</h3>
-                  <p className="text-xs text-[#D6B8C0] mt-0.5 leading-relaxed">
-                    Try your flagship gear at home. Enjoy zero-hassle doorstep pickup and prompt refund.
-                  </p>
-                </div>
-              </div>
 
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-[#F59E0B] shrink-0 mt-0.5" />
