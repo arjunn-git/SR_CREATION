@@ -36,7 +36,7 @@ export function PhoneOtpTab() {
   return (
     <form onSubmit={handleSendPhoneCode} className="space-y-4 pt-2">
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+        <label className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
           Mobile Number (India &amp; UK)
         </label>
         <div className="flex gap-2">
@@ -44,7 +44,7 @@ export function PhoneOtpTab() {
           <select
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value as "+91" | "+44")}
-            className="h-12 px-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-mono text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+            className="h-12 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
           >
             <option value="+91">🇮🇳 India (+91)</option>
             <option value="+44">🇬🇧 UK (+44)</option>
@@ -58,16 +58,16 @@ export function PhoneOtpTab() {
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               placeholder="98765 43210"
-              className="w-full h-12 pl-10 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-sm text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+              className="w-full h-12 pl-10 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-sm text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
             />
-            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
+            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B5B5E]" />
           </div>
         </div>
       </div>
 
       {statusMessage && (
-        <div className="p-3 rounded-lg bg-[#2B0B16] border border-[#4A1828] text-xs text-[#D6B8C0] flex items-start gap-2">
-          <ShieldAlert className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" />
+        <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E8E0D5] text-xs text-[#6B5B5E] flex items-start gap-2">
+          <ShieldAlert className="h-4 w-4 text-[#7C1D32] shrink-0 mt-0.5" />
           <span>{statusMessage}</span>
         </div>
       )}
@@ -75,7 +75,7 @@ export function PhoneOtpTab() {
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full h-12 rounded-xl bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] font-semibold text-xs hover:border-[#F59E0B] hover:text-[#FFFFFF] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full h-12 rounded-xl bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] font-semibold text-xs hover:border-[#7C1D32] hover:text-[#1F1215] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
       >
         {isLoading ? (
           <RefreshCw className="h-4 w-4 animate-spin" />
@@ -87,7 +87,7 @@ export function PhoneOtpTab() {
         )}
       </button>
 
-      <p className="text-[11px] text-[#D6B8C0] text-center leading-relaxed">
+      <p className="text-[11px] text-[#6B5B5E] text-center leading-relaxed">
         Standard carrier SMS charges may apply. SMS OTP requires a configured SMS provider (e.g. Twilio / MessageBird) in the Supabase dashboard.
       </p>
     </form>

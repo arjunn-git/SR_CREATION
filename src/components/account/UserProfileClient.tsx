@@ -664,21 +664,21 @@ export function UserProfileClient({
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       {/* 1. Welcoming Hero Banner */}
-      <div className="relative overflow-hidden p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#2B0B16]/70 via-[#2B0B16]/40 to-[#14060A] border border-[#4A1828] shadow-2xl backdrop-blur-md">
+      <div className="relative overflow-hidden p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFFFFF]/70 via-[#FFFFFF]/40 to-[#FAF7F2] border border-[#E8E0D5] shadow-2xl backdrop-blur-md">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center gap-5">
             <div
               className={`h-16 w-16 rounded-2xl ${
                 isAdmin
                   ? "bg-amber-950/40 border-amber-500/50 text-amber-300"
-                  : "bg-[#2B0B16] border-[#F59E0B]/50 text-[#F59E0B]"
+                  : "bg-[#FFFFFF] border-[#7C1D32]/50 text-[#7C1D32]"
               } border flex items-center justify-center font-bold text-2xl shadow-inner shrink-0`}
             >
               {isAdmin ? <Shield className="h-8 w-8 text-amber-400" /> : nameOrEmail.charAt(0).toUpperCase()}
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="text-xs text-[#F59E0B] font-semibold uppercase tracking-wider">
+                <span className="text-xs text-[#7C1D32] font-semibold uppercase tracking-wider">
                   {displayGreeting()},
                 </span>
                 {isAdmin ? (
@@ -691,7 +691,7 @@ export function UserProfileClient({
                       <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Verified Member
                     </span>
                     {completion.isComplete ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30">
                         <ShieldCheck className="h-3 w-3" /> Profile 100% Complete
                       </span>
                     ) : (
@@ -702,12 +702,12 @@ export function UserProfileClient({
                   </>
                 )}
               </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
+              <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
                 {isAdmin ? "Store Administrator" : (fullName || profile.email)}
               </h1>
-              <p className="text-xs text-[#D6B8C0] flex items-center gap-2 flex-wrap">
-                <span className="flex items-center gap-1 text-[#FFFFFF]">
-                  <Mail className="h-3.5 w-3.5 text-[#F59E0B]" /> {profile.email}
+              <p className="text-xs text-[#6B5B5E] flex items-center gap-2 flex-wrap">
+                <span className="flex items-center gap-1 text-[#1F1215]">
+                  <Mail className="h-3.5 w-3.5 text-[#7C1D32]" /> {profile.email}
                 </span>
                 <span>•</span>
                 <span>Dual-Market Member: India (₹) &amp; UK (£)</span>
@@ -728,7 +728,7 @@ export function UserProfileClient({
             {nextCheckout && (
               <Link
                 href={nextCheckout}
-                className="px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#FFFFFF] text-[#14060A] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#F59E0B]/10"
+                className="px-4 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#7C1D32]/10"
               >
                 <span>Continue to Checkout</span>
                 <ArrowRight className="h-4 w-4" />
@@ -737,7 +737,7 @@ export function UserProfileClient({
             <button
               type="button"
               onClick={handleSignOut}
-              className="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#14060A] hover:bg-red-950/50 text-[#D6B8C0] hover:text-red-300 border border-[#4A1828] hover:border-red-800/60 text-xs font-semibold flex items-center justify-center gap-2 transition-all"
+              className="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-red-950/50 text-[#6B5B5E] hover:text-red-300 border border-[#E8E0D5] hover:border-red-800/60 text-xs font-semibold flex items-center justify-center gap-2 transition-all"
             >
               <LogOut className="h-4 w-4" />
               <span>Log Out</span>
@@ -757,7 +757,7 @@ export function UserProfileClient({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1F1215]">
                 Profile Completion Status
               </span>
               <span
@@ -770,7 +770,7 @@ export function UserProfileClient({
                 {completion.percentage}% Complete
               </span>
             </div>
-            <p className="text-xs text-[#D6B8C0]">
+            <p className="text-xs text-[#6B5B5E]">
               {completion.isComplete
                 ? "Your customer profile is 100% verified. You have full access to express checkout, dual-market shipping, and saved orders."
                 : `100% complete profile is mandatory before placing orders or initiating payments. Missing: ${completion.missingFields.join(", ")}.`}
@@ -781,7 +781,7 @@ export function UserProfileClient({
             <button
               type="button"
               onClick={() => setActiveTab("settings")}
-              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#14060A] text-xs font-bold flex items-center gap-2 transition-all shrink-0"
+              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#FAF7F2] text-xs font-bold flex items-center gap-2 transition-all shrink-0"
             >
               <span>Complete Your Profile</span>
               <ArrowRight className="h-4 w-4" />
@@ -790,24 +790,24 @@ export function UserProfileClient({
         </div>
 
         {/* Progress Bar */}
-        <div className="mt-4 w-full h-2 rounded-full bg-[#14060A] border border-[#4A1828] overflow-hidden">
+        <div className="mt-4 w-full h-2 rounded-full bg-[#FAF7F2] border border-[#E8E0D5] overflow-hidden">
           <div
             className={`h-full transition-all duration-500 ${
-              completion.isComplete ? "bg-emerald-400" : "bg-gradient-to-r from-amber-500 to-[#F59E0B]"
+              completion.isComplete ? "bg-emerald-400" : "bg-gradient-to-r from-amber-500 to-[#7C1D32]"
             }`}
             style={{ width: `${completion.percentage}%` }}
           />
         </div>
 
         {/* Missing / Required Fields Checklist */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#4A1828]/60">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E8E0D5]/60">
           {completion.checklist.map((item) => (
             <div
               key={item.id}
               className={`p-2 rounded-lg text-[11px] flex items-center gap-2 border ${
                 item.completed
                   ? "bg-emerald-950/40 border-emerald-900/60 text-emerald-300"
-                  : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0]"
+                  : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
               }`}
             >
               {item.completed ? (
@@ -823,47 +823,47 @@ export function UserProfileClient({
 
       {/* 3. Key Metrics Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-[#2B0B16]/30 border border-[#4A1828] flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF]/30 border border-[#E8E0D5] flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#D6B8C0]">Total Orders</div>
-            <div className="text-2xl font-bold text-[#FFFFFF] mt-1">{initialOrders.length}</div>
+            <div className="text-xs text-[#6B5B5E]">Total Orders</div>
+            <div className="text-2xl font-bold text-[#1F1215] mt-1">{initialOrders.length}</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-[#2B0B16] text-[#F59E0B] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#FFFFFF] text-[#7C1D32] flex items-center justify-center">
             <Package className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#2B0B16]/30 border border-[#4A1828] flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF]/30 border border-[#E8E0D5] flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#D6B8C0]">Saved Addresses</div>
-            <div className="text-2xl font-bold text-[#FFFFFF] mt-1">{addresses.length}</div>
+            <div className="text-xs text-[#6B5B5E]">Saved Addresses</div>
+            <div className="text-2xl font-bold text-[#1F1215] mt-1">{addresses.length}</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-[#2B0B16] text-[#F59E0B] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#FFFFFF] text-[#7C1D32] flex items-center justify-center">
             <MapPin className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#2B0B16]/30 border border-[#4A1828] flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF]/30 border border-[#E8E0D5] flex items-center justify-between">
           <div>
-            <div className="text-xs text-[#D6B8C0]">Preferred Market</div>
-            <div className="text-sm font-bold text-[#F59E0B] mt-1">
+            <div className="text-xs text-[#6B5B5E]">Preferred Market</div>
+            <div className="text-sm font-bold text-[#7C1D32] mt-1">
               {country === "GB" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-[#2B0B16] text-[#F59E0B] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#FFFFFF] text-[#7C1D32] flex items-center justify-center">
             <Globe className="h-5 w-5" />
           </div>
         </div>
       </div>
 
       {/* 4. Tabbed Navigation */}
-      <div className="flex items-center gap-2 border-b border-[#4A1828] pb-4 overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-2 border-b border-[#E8E0D5] pb-4 overflow-x-auto scrollbar-none">
         <button
           onClick={() => setActiveTab("orders")}
           className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === "orders"
-              ? "bg-[#F59E0B] text-[#14060A] shadow-sm"
-              : "text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]"
+              ? "bg-[#7C1D32] text-[#FAF7F2] shadow-sm"
+              : "text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]"
           }`}
         >
           <Package className="h-4 w-4" />
@@ -874,8 +874,8 @@ export function UserProfileClient({
           onClick={() => setActiveTab("addresses")}
           className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === "addresses"
-              ? "bg-[#F59E0B] text-[#14060A] shadow-sm"
-              : "text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]"
+              ? "bg-[#7C1D32] text-[#FAF7F2] shadow-sm"
+              : "text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]"
           }`}
         >
           <MapPin className="h-4 w-4" />
@@ -886,8 +886,8 @@ export function UserProfileClient({
           onClick={() => setActiveTab("settings")}
           className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === "settings"
-              ? "bg-[#F59E0B] text-[#14060A] shadow-sm"
-              : "text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]"
+              ? "bg-[#7C1D32] text-[#FAF7F2] shadow-sm"
+              : "text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]"
           }`}
         >
           <User className="h-4 w-4" />
@@ -903,20 +903,20 @@ export function UserProfileClient({
       {activeTab === "orders" && (
         <div className="space-y-6">
           {initialOrders.length === 0 ? (
-            <div className="p-12 rounded-3xl bg-[#2B0B16]/20 border border-[#4A1828] text-center space-y-4">
-              <div className="h-16 w-16 mx-auto rounded-2xl bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] flex items-center justify-center">
+            <div className="p-12 rounded-3xl bg-[#FFFFFF]/20 border border-[#E8E0D5] text-center space-y-4">
+              <div className="h-16 w-16 mx-auto rounded-2xl bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] flex items-center justify-center">
                 <Package className="h-8 w-8" />
               </div>
               <div className="max-w-md mx-auto space-y-2">
-                <h3 className="text-lg font-bold text-[#FFFFFF]">No orders placed yet</h3>
-                <p className="text-xs text-[#D6B8C0] leading-relaxed">
+                <h3 className="text-lg font-bold text-[#1F1215]">No orders placed yet</h3>
+                <p className="text-xs text-[#6B5B5E] leading-relaxed">
                   You haven&apos;t made any purchases yet. Complete your profile to enable express checkout across India and the UK.
                 </p>
               </div>
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-lg shadow-[#F59E0B]/10"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-lg shadow-[#7C1D32]/10"
                 >
                   <span>Explore Catalogue</span>
                   <ArrowRight className="h-4 w-4" />
@@ -924,10 +924,10 @@ export function UserProfileClient({
               </div>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#4A1828] bg-[#2B0B16]/30">
+            <div className="overflow-x-auto rounded-2xl border border-[#E8E0D5] bg-[#FFFFFF]/30">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#4A1828] text-[#D6B8C0] bg-[#14060A]/40 uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-[#E8E0D5] text-[#6B5B5E] bg-[#FAF7F2]/40 uppercase tracking-wider text-[10px]">
                     <th className="py-3 px-4">Order ID</th>
                     <th className="py-3 px-4">Date</th>
                     <th className="py-3 px-4">Total</th>
@@ -935,20 +935,20 @@ export function UserProfileClient({
                     <th className="py-3 px-4">Fulfillment</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#4A1828]">
+                <tbody className="divide-y divide-[#E8E0D5]">
                   {initialOrders.map((ord) => (
-                    <tr key={ord.id} className="hover:bg-[#2B0B16]/50 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-semibold text-[#FFFFFF]">
+                    <tr key={ord.id} className="hover:bg-[#FFFFFF]/50 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-semibold text-[#1F1215]">
                         {ord.order_number}
                       </td>
-                      <td className="py-3.5 px-4 text-[#D6B8C0]">
+                      <td className="py-3.5 px-4 text-[#6B5B5E]">
                         {new Date(ord.created_at).toLocaleDateString("en-IN", {
                           year: "numeric",
                           month: "short",
                           day: "numeric",
                         })}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#F59E0B]">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#7C1D32]">
                         {ord.currency === "GBP" ? "£" : "₹"}
                         {Number(ord.total_amount).toLocaleString()}
                       </td>
@@ -964,7 +964,7 @@ export function UserProfileClient({
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5]">
                           {ord.status}
                         </span>
                       </td>
@@ -982,8 +982,8 @@ export function UserProfileClient({
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#FFFFFF]">Address Book</h2>
-              <p className="text-xs text-[#D6B8C0]">
+              <h2 className="text-lg font-bold text-[#1F1215]">Address Book</h2>
+              <p className="text-xs text-[#6B5B5E]">
                 Manage saved dispatch addresses for instant pre-fill during checkout.
               </p>
             </div>
@@ -991,7 +991,7 @@ export function UserProfileClient({
               <button
                 type="button"
                 onClick={handleOpenAddAddress}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add Address</span>
@@ -1002,16 +1002,16 @@ export function UserProfileClient({
           {isAddingAddress && (
             <form
               onSubmit={handleSaveAddress}
-              className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4"
+              className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#FFFFFF]">
+                <h3 className="text-sm font-bold text-[#1F1215]">
                   {editingAddressId ? "Edit Delivery Address" : "Add New Delivery Address"}
                 </h3>
                 <button
                   type="button"
                   onClick={handleCloseAddressModal}
-                  className="text-[#D6B8C0] hover:text-[#FFFFFF] p-1"
+                  className="text-[#6B5B5E] hover:text-[#1F1215] p-1"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1042,19 +1042,19 @@ export function UserProfileClient({
                       value: "Home",
                       label: "Home",
                       subtitle: "Primary residence / Personal",
-                      icon: <Home className="h-3.5 w-3.5 text-[#F59E0B]" />,
+                      icon: <Home className="h-3.5 w-3.5 text-[#7C1D32]" />,
                     },
                     {
                       value: "Work",
                       label: "Work / Office",
                       subtitle: "Corporate / Business hours delivery",
-                      icon: <Briefcase className="h-3.5 w-3.5 text-[#F59E0B]" />,
+                      icon: <Briefcase className="h-3.5 w-3.5 text-[#7C1D32]" />,
                     },
                     {
                       value: "Other",
                       label: "Other",
                       subtitle: "Alternate location",
-                      icon: <Building className="h-3.5 w-3.5 text-[#F59E0B]" />,
+                      icon: <Building className="h-3.5 w-3.5 text-[#7C1D32]" />,
                     },
                   ]}
                   placeholder="Select address label"
@@ -1074,21 +1074,21 @@ export function UserProfileClient({
                       label: "India",
                       subtitle: "₹ INR • Express domestic delivery",
                       badge: "₹ INR",
-                      icon: <Globe className="h-3.5 w-3.5 text-[#F59E0B]" />,
+                      icon: <Globe className="h-3.5 w-3.5 text-[#7C1D32]" />,
                     },
                     {
                       value: "GB",
                       label: "United Kingdom",
                       subtitle: "£ GBP • Royal Mail Tracked dispatch",
                       badge: "£ GBP",
-                      icon: <Globe className="h-3.5 w-3.5 text-[#F59E0B]" />,
+                      icon: <Globe className="h-3.5 w-3.5 text-[#7C1D32]" />,
                     },
                   ]}
                   placeholder="Select destination country"
                 />
 
                 <div>
-                  <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
+                  <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
                     Recipient Full Name
                   </label>
                   <input
@@ -1099,12 +1099,12 @@ export function UserProfileClient({
                       setAddressForm({ ...addressForm, recipient_name: e.target.value })
                     }
                     placeholder="Full recipient name"
-                    className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
+                  <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
                     Mobile Phone Number
                   </label>
                   <input
@@ -1115,7 +1115,7 @@ export function UserProfileClient({
                     placeholder={
                       addressForm.country_code === "IN" ? "+91 98765 43210" : "+44 7911 123456"
                     }
-                    className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
@@ -1138,7 +1138,7 @@ export function UserProfileClient({
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
+                  <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
                     Locality / Landmark (Line 2 - Optional)
                   </label>
                   <input
@@ -1146,7 +1146,7 @@ export function UserProfileClient({
                     value={addressForm.line2}
                     onChange={(e) => setAddressForm({ ...addressForm, line2: e.target.value })}
                     placeholder="Near Linking Road / Landmark"
-                    className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
@@ -1170,7 +1170,7 @@ export function UserProfileClient({
                 </div>
 
                 <div>
-                  <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
+                  <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
                     City / Town
                   </label>
                   <input
@@ -1182,12 +1182,12 @@ export function UserProfileClient({
                       setManuallyEditedAddressCity(true);
                     }}
                     placeholder={addressForm.country_code === "IN" ? "Mumbai" : "London"}
-                    className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[#D6B8C0] uppercase font-semibold text-[10px] block mb-1">
+                  <label className="text-[#6B5B5E] uppercase font-semibold text-[10px] block mb-1">
                     State / Province / Region
                   </label>
                   <input
@@ -1199,19 +1199,19 @@ export function UserProfileClient({
                       setManuallyEditedAddressState(true);
                     }}
                     placeholder={addressForm.country_code === "IN" ? "Maharashtra" : "Greater London"}
-                    className="w-full h-10 px-3 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
                 <div className="flex items-center pt-5">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-[#D6B8C0]">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-[#6B5B5E]">
                     <input
                       type="checkbox"
                       checked={addressForm.is_default}
                       onChange={(e) =>
                         setAddressForm({ ...addressForm, is_default: e.target.checked })
                       }
-                      className="h-4 w-4 rounded border-[#4A1828] bg-[#14060A] text-[#F59E0B]"
+                      className="h-4 w-4 rounded border-[#E8E0D5] bg-[#FAF7F2] text-[#7C1D32]"
                     />
                     <span>Set as primary default address</span>
                   </label>
@@ -1222,14 +1222,14 @@ export function UserProfileClient({
                 <button
                   type="button"
                   onClick={handleCloseAddressModal}
-                  className="px-4 py-2 rounded-xl bg-[#14060A] text-[#D6B8C0] hover:text-[#FFFFFF] text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-[#FAF7F2] text-[#6B5B5E] hover:text-[#1F1215] text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingAddress}
-                  className="px-5 py-2 rounded-xl bg-[#F59E0B] text-[#14060A] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
                 >
                   {isSavingAddress ? "Saving..." : editingAddressId ? "Update Address" : "Save Address"}
                 </button>
@@ -1238,16 +1238,16 @@ export function UserProfileClient({
           )}
 
           {addresses.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#2B0B16]/20 border border-dashed border-[#4A1828] text-center space-y-3">
-              <MapPin className="h-10 w-10 text-[#D6B8C0] mx-auto opacity-40" />
-              <h3 className="text-sm font-bold text-[#FFFFFF]">No saved addresses found</h3>
-              <p className="text-xs text-[#D6B8C0] max-w-sm mx-auto">
+            <div className="p-8 rounded-2xl bg-[#FFFFFF]/20 border border-dashed border-[#E8E0D5] text-center space-y-3">
+              <MapPin className="h-10 w-10 text-[#6B5B5E] mx-auto opacity-40" />
+              <h3 className="text-sm font-bold text-[#1F1215]">No saved addresses found</h3>
+              <p className="text-xs text-[#6B5B5E] max-w-sm mx-auto">
                 Save your home or work delivery address for automatic prefill during checkout.
               </p>
               <button
                 type="button"
                 onClick={handleOpenAddAddress}
-                className="px-4 py-2 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-xs"
+                className="px-4 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs"
               >
                 Add Your First Address
               </button>
@@ -1259,22 +1259,22 @@ export function UserProfileClient({
                   key={addr.id}
                   className={`p-5 rounded-2xl border transition-all space-y-3 relative ${
                     addr.is_default
-                      ? "bg-[#2B0B16]/50 border-[#F59E0B]/50 shadow-md shadow-[#F59E0B]/5"
-                      : "bg-[#2B0B16]/20 border-[#4A1828] hover:border-[#4A1828]/80"
+                      ? "bg-[#FFFFFF]/50 border-[#7C1D32]/50 shadow-md shadow-[#7C1D32]/5"
+                      : "bg-[#FFFFFF]/20 border-[#E8E0D5] hover:border-[#E8E0D5]/80"
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="p-1.5 rounded-lg bg-[#14060A] border border-[#4A1828] text-[#F59E0B]">
+                      <span className="p-1.5 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] text-[#7C1D32]">
                         {addr.label === "Work" ? (
                           <Briefcase className="h-3.5 w-3.5" />
                         ) : (
                           <Home className="h-3.5 w-3.5" />
                         )}
                       </span>
-                      <span className="text-xs font-bold text-[#FFFFFF]">{addr.label || "Home"}</span>
+                      <span className="text-xs font-bold text-[#1F1215]">{addr.label || "Home"}</span>
                       {addr.is_default && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#7C1D32]/20 text-[#7C1D32] border border-[#7C1D32]/40">
                           Default
                         </span>
                       )}
@@ -1284,7 +1284,7 @@ export function UserProfileClient({
                       <button
                         type="button"
                         onClick={() => handleOpenEditAddress(addr)}
-                        className="text-[#D6B8C0] hover:text-[#F59E0B] text-xs p-1"
+                        className="text-[#6B5B5E] hover:text-[#7C1D32] text-xs p-1"
                         title="Edit address"
                       >
                         <Edit2 className="h-3.5 w-3.5" />
@@ -1300,25 +1300,25 @@ export function UserProfileClient({
                     </div>
                   </div>
 
-                  <div className="text-xs space-y-1 text-[#D6B8C0]">
-                    <div className="font-semibold text-[#FFFFFF]">{addr.recipient_name}</div>
+                  <div className="text-xs space-y-1 text-[#6B5B5E]">
+                    <div className="font-semibold text-[#1F1215]">{addr.recipient_name}</div>
                     <div>{addr.line1}</div>
                     {addr.line2 && <div>{addr.line2}</div>}
                     <div>
                       {addr.city}, {addr.state_or_province} - {addr.postal_code}
                     </div>
-                    <div className="text-[#FFFFFF] mt-1 font-mono">{addr.phone}</div>
-                    <div className="text-[10px] text-[#F59E0B]">
+                    <div className="text-[#1F1215] mt-1 font-mono">{addr.phone}</div>
+                    <div className="text-[10px] text-[#7C1D32]">
                       {addr.country_code === "GB" ? "United Kingdom (£)" : "India (₹)"}
                     </div>
                   </div>
 
                   {!addr.is_default && (
-                    <div className="pt-2 border-t border-[#4A1828]/60">
+                    <div className="pt-2 border-t border-[#E8E0D5]/60">
                       <button
                         type="button"
                         onClick={() => handleSetDefaultAddress(addr.id)}
-                        className="text-[11px] text-[#F59E0B] hover:text-[#FFFFFF] font-semibold"
+                        className="text-[11px] text-[#7C1D32] hover:text-[#1F1215] font-semibold"
                       >
                         Set as default delivery address
                       </button>
@@ -1335,16 +1335,16 @@ export function UserProfileClient({
       {activeTab === "settings" && (
         <form
           onSubmit={handleSaveProfile}
-          className="p-8 rounded-2xl bg-[#2B0B16]/30 border border-[#4A1828] space-y-6"
+          className="p-8 rounded-2xl bg-[#FFFFFF]/30 border border-[#E8E0D5] space-y-6"
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-[#FFFFFF]">Mandatory Customer Profile Details</h2>
-              <p className="text-xs text-[#D6B8C0]">
+              <h2 className="text-lg font-bold text-[#1F1215]">Mandatory Customer Profile Details</h2>
+              <p className="text-xs text-[#6B5B5E]">
                 Your profile information is permanently linked to your verified account and pre-filled during checkout.
               </p>
             </div>
-            <div className="font-mono text-xs text-[#F59E0B] px-3 py-1 rounded-lg bg-[#14060A] border border-[#4A1828]">
+            <div className="font-mono text-xs text-[#7C1D32] px-3 py-1 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]">
               Completion: {completion.percentage}%
             </div>
           </div>
@@ -1358,7 +1358,7 @@ export function UserProfileClient({
               {nextCheckout && (
                 <Link
                   href={nextCheckout}
-                  className="px-3 py-1 rounded-lg bg-emerald-400 text-[#14060A] font-bold text-xs"
+                  className="px-3 py-1 rounded-lg bg-emerald-400 text-[#FAF7F2] font-bold text-xs"
                 >
                   Return to Checkout &rarr;
                 </Link>
@@ -1377,7 +1377,7 @@ export function UserProfileClient({
             {/* Full Legal Name */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Full Legal Name *
                 </label>
                 {fullName.trim().length >= 3 && (
@@ -1393,16 +1393,16 @@ export function UserProfileClient({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Alex Sharma"
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B5B5E]" />
               </div>
             </div>
 
             {/* Email (Readonly) */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Email Address (Verified) *
                 </label>
                 <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">
@@ -1414,9 +1414,9 @@ export function UserProfileClient({
                   type="email"
                   disabled
                   value={profile.email || ""}
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#14060A]/60 border border-[#4A1828] text-[#D6B8C0] cursor-not-allowed"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#FAF7F2]/60 border border-[#E8E0D5] text-[#6B5B5E] cursor-not-allowed"
                 />
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B5B5E]" />
               </div>
             </div>
 
@@ -1433,14 +1433,14 @@ export function UserProfileClient({
                   label: "India",
                   subtitle: "₹ INR • Razorpay & Express Domestic Dispatch",
                   badge: "₹ INR",
-                  icon: <Globe className="h-4 w-4 text-[#F59E0B]" />,
+                  icon: <Globe className="h-4 w-4 text-[#7C1D32]" />,
                 },
                 {
                   value: "GB",
                   label: "United Kingdom",
                   subtitle: "£ GBP • Stripe & Royal Mail Tracked",
                   badge: "£ GBP",
-                  icon: <Globe className="h-4 w-4 text-[#F59E0B]" />,
+                  icon: <Globe className="h-4 w-4 text-[#7C1D32]" />,
                 },
               ]}
               leftIcon={<Globe className="h-4 w-4" />}
@@ -1448,15 +1448,15 @@ export function UserProfileClient({
 
             {/* Market Switching Notification */}
             {marketSwitchNotice && (
-              <div className="sm:col-span-2 p-3 rounded-xl bg-[#2B0B16]/60 border border-[#F59E0B]/40 text-xs text-[#F59E0B] flex items-center justify-between gap-3 animate-in fade-in duration-200">
+              <div className="sm:col-span-2 p-3 rounded-xl bg-[#FFFFFF]/60 border border-[#7C1D32]/40 text-xs text-[#7C1D32] flex items-center justify-between gap-3 animate-in fade-in duration-200">
                 <div className="flex items-center gap-2.5">
-                  <Globe className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                  <Globe className="h-4 w-4 shrink-0 text-[#7C1D32]" />
                   <span>{marketSwitchNotice}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMarketSwitchNotice(null)}
-                  className="text-[#D6B8C0] hover:text-[#FFFFFF] p-1"
+                  className="text-[#6B5B5E] hover:text-[#1F1215] p-1"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -1466,7 +1466,7 @@ export function UserProfileClient({
             {/* Contact Mobile Phone Number */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   Mobile Phone Number *
                 </label>
                 {validatePhoneNumber(phone, country === "GB" ? "GB" : "IN") && (
@@ -1482,9 +1482,9 @@ export function UserProfileClient({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={country === "IN" ? "+91 98765 43210" : "+44 7911 123456"}
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
-                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
+                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B5B5E]" />
               </div>
             </div>
 
@@ -1499,7 +1499,7 @@ export function UserProfileClient({
 
             {/* Apartment / Flat / Unit / House */}
             <div className="space-y-1.5">
-              <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+              <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                 Apartment, Flat, Unit, or House No.
               </label>
               <input
@@ -1507,7 +1507,7 @@ export function UserProfileClient({
                 value={apartmentUnit}
                 onChange={(e) => setApartmentUnit(e.target.value)}
                 placeholder="e.g. Flat 402, Building 3"
-                className="w-full h-11 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
@@ -1547,11 +1547,11 @@ export function UserProfileClient({
             {/* City or Town */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   City or Town *
                 </label>
                 {city && (
-                  <span className="text-[10px] text-[#F59E0B]">
+                  <span className="text-[10px] text-[#7C1D32]">
                     {manuallyEditedCity ? "Customized" : "Auto-filled"}
                   </span>
                 )}
@@ -1565,18 +1565,18 @@ export function UserProfileClient({
                   setManuallyEditedCity(true);
                 }}
                 placeholder={country === "IN" ? "e.g. Mumbai" : "e.g. London"}
-                className="w-full h-11 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             {/* State, Province, or Region */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+                <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                   State, Province, or Region *
                 </label>
                 {stateOrProvince && (
-                  <span className="text-[10px] text-[#F59E0B]">
+                  <span className="text-[10px] text-[#7C1D32]">
                     {manuallyEditedState ? "Customized" : "Auto-filled"}
                   </span>
                 )}
@@ -1590,13 +1590,13 @@ export function UserProfileClient({
                   setManuallyEditedState(true);
                 }}
                 placeholder={country === "IN" ? "e.g. Maharashtra" : "e.g. Greater London"}
-                className="w-full h-11 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             {/* Delivery Instructions */}
             <div className="space-y-1.5">
-              <label className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]">
+              <label className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]">
                 Delivery Instructions (Optional)
               </label>
               <input
@@ -1604,19 +1604,19 @@ export function UserProfileClient({
                 value={deliveryInstructions}
                 onChange={(e) => setDeliveryInstructions(e.target.value)}
                 placeholder="e.g. Leave with building security if unavailable"
-                className="w-full h-11 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
           </div>
 
           {/* Marketing consent */}
           <div className="pt-2">
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#D6B8C0]">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#6B5B5E]">
               <input
                 type="checkbox"
                 checked={marketingConsent}
                 onChange={(e) => setMarketingConsent(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#4A1828] bg-[#14060A] text-[#F59E0B] focus:ring-0"
+                className="mt-0.5 h-4 w-4 rounded border-[#E8E0D5] bg-[#FAF7F2] text-[#7C1D32] focus:ring-0"
               />
               <span>
                 Receive notifications regarding exclusive flagship releases and dual-market promotions.
@@ -1624,14 +1624,14 @@ export function UserProfileClient({
             </label>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#4A1828]/60">
-            <span className="text-xs text-[#D6B8C0]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E8E0D5]/60">
+            <span className="text-xs text-[#6B5B5E]">
               * All marked fields are mandatory for express shipping compliance.
             </span>
             <button
               type="submit"
               disabled={isSavingProfile}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#F59E0B] text-[#14060A] font-bold text-xs hover:bg-[#FFFFFF] transition-all disabled:opacity-50 shadow-md shadow-[#F59E0B]/10"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all disabled:opacity-50 shadow-md shadow-[#7C1D32]/10"
             >
               <Save className="h-4 w-4" />
               <span>{isSavingProfile ? "Saving Profile..." : "Permanently Save Profile"}</span>

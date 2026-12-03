@@ -120,16 +120,16 @@ export default function AdminPortalProductsPage() {
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
       {/* Header & New Product CTA */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5] pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#F59E0B] font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs text-[#7C1D32] font-semibold uppercase tracking-wider mb-1">
             <Package className="h-4 w-4" />
             <span>Shri Radha Creation Catalog Engine</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
             Product Catalog Management
           </h1>
-          <p className="text-xs text-[#D6B8C0] mt-1">
+          <p className="text-xs text-[#6B5B5E] mt-1">
             Manage luxury inventory across India (₹) and the UK Flagship (£), configure variants, and control regional catalog publication.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function AdminPortalProductsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin-portal/products/new"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#FFFFFF] text-[#14060A] text-xs font-semibold transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] text-xs font-semibold transition-colors shadow-sm"
           >
             <PlusCircle className="h-4 w-4" />
             <span>Create New Product</span>
@@ -146,18 +146,18 @@ export default function AdminPortalProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#4A1828]/80 shadow-lg">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 shadow-lg">
         {/* Status and Market filters */}
         <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-          <div className="flex items-center gap-1 bg-[#14060A] p-1 rounded-xl border border-[#4A1828]">
+          <div className="flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#E8E0D5]">
             {["all", "active", "draft", "archived"].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
                   statusFilter === st
-                    ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
-                    : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                    ? "bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shadow-sm font-semibold"
+                    : "text-[#6B5B5E] hover:text-[#1F1215]"
                 }`}
               >
                 {st}
@@ -165,15 +165,15 @@ export default function AdminPortalProductsPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-[#14060A] p-1 rounded-xl border border-[#4A1828]">
+          <div className="flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#E8E0D5]">
             {(["all", "IN", "GB"] as const).map((m) => (
               <button
                 key={m}
                 onClick={() => setMarketFilter(m)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium uppercase transition-colors ${
                   marketFilter === m
-                    ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
-                    : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                    ? "bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shadow-sm font-semibold"
+                    : "text-[#6B5B5E] hover:text-[#1F1215]"
                 }`}
               >
                 {m === "all" ? "All Markets" : m === "IN" ? "🇮🇳 India (₹)" : "🇬🇧 UK (£)"}
@@ -184,22 +184,22 @@ export default function AdminPortalProductsPage() {
 
         {/* Search */}
         <form onSubmit={handleSearchSubmit} className="relative w-full lg:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#D6B8C0]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6B5B5E]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, SKU, or tag..."
-            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder:text-[#D6B8C0]/60 focus:outline-none focus:border-[#F59E0B]/60 focus:ring-1 focus:ring-[#F59E0B]/30"
+            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]/60 focus:ring-1 focus:ring-[#7C1D32]/30"
           />
         </form>
       </div>
 
       {/* Products Table */}
-      <div className="rounded-2xl border border-[#4A1828]/80 bg-[#0C131C] overflow-hidden shadow-xl">
+      <div className="rounded-2xl border border-[#E8E0D5]/80 bg-[#0C131C] overflow-hidden shadow-xl">
         {loading ? (
-          <div className="p-16 text-center text-xs text-[#D6B8C0]">
-            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#F59E0B]" />
+          <div className="p-16 text-center text-xs text-[#6B5B5E]">
+            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#7C1D32]" />
             Loading catalog database...
           </div>
         ) : error ? (
@@ -210,7 +210,7 @@ export default function AdminPortalProductsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#14060A] border-b border-[#4A1828]/60 text-[#D6B8C0] text-[11px] uppercase tracking-wider font-semibold">
+              <thead className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Product Info</th>
                   <th className="py-3.5 px-4">SKU / ID</th>
@@ -221,10 +221,10 @@ export default function AdminPortalProductsPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#4A1828]/60">
+              <tbody className="divide-y divide-[#E8E0D5]/60">
                 {products.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#D6B8C0]">
+                    <td colSpan={7} className="py-12 text-center text-[#6B5B5E]">
                       No products match your selected filters.
                     </td>
                   </tr>
@@ -236,10 +236,10 @@ export default function AdminPortalProductsPage() {
                         : 0;
 
                     return (
-                      <tr key={p.id} className="hover:bg-[#2B0B16]/30 transition-colors">
+                      <tr key={p.id} className="hover:bg-[#FFFFFF]/30 transition-colors">
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="h-12 w-12 rounded-xl bg-[#2B0B16] border border-[#4A1828] overflow-hidden shrink-0 flex items-center justify-center">
+                            <div className="h-12 w-12 rounded-xl bg-[#FFFFFF] border border-[#E8E0D5] overflow-hidden shrink-0 flex items-center justify-center">
                               {p.images && p.images[0] ? (
                                 <img
                                   src={p.images[0]}
@@ -247,11 +247,11 @@ export default function AdminPortalProductsPage() {
                                   className="h-full w-full object-cover"
                                 />
                               ) : (
-                                <Package className="h-5 w-5 text-[#D6B8C0]" />
+                                <Package className="h-5 w-5 text-[#6B5B5E]" />
                               )}
                             </div>
                             <div>
-                              <div className="font-bold text-[#FFFFFF] text-sm flex items-center gap-2">
+                              <div className="font-bold text-[#1F1215] text-sm flex items-center gap-2">
                                 <span>{p.name}</span>
                                 {p.is_test_data && (
                                   <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-950/80 text-amber-300 border border-amber-800">
@@ -259,29 +259,29 @@ export default function AdminPortalProductsPage() {
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[#D6B8C0] mt-0.5">
+                              <div className="text-[11px] text-[#6B5B5E] mt-0.5">
                                 {p.category?.name || "Luxury Essentials"}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-4 px-4 font-mono text-[#F59E0B]">{p.sku}</td>
+                        <td className="py-4 px-4 font-mono text-[#7C1D32]">{p.sku}</td>
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-1.5">
                             {p.available_in_in && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828]">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5]">
                                 IN (₹)
                               </span>
                             )}
                             {p.available_in_gb && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#2B0B16] text-emerald-400 border border-[#4A1828]">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFFFFF] text-emerald-400 border border-[#E8E0D5]">
                                 GB (£)
                               </span>
                             )}
                           </div>
                         </td>
                         <td className="py-4 px-4">
-                          <div className="font-bold text-[#FFFFFF]">
+                          <div className="font-bold text-[#1F1215]">
                             ₹{Number(p.price_inr).toLocaleString("en-IN")}
                           </div>
                           <div className="text-[11px] text-emerald-400 font-semibold">
@@ -291,7 +291,7 @@ export default function AdminPortalProductsPage() {
                         <td className="py-4 px-4">
                           <span
                             className={`font-mono font-bold ${
-                              totalInventory <= 5 ? "text-amber-400" : "text-[#FFFFFF]"
+                              totalInventory <= 5 ? "text-amber-400" : "text-[#1F1215]"
                             }`}
                           >
                             {totalInventory} units
@@ -316,14 +316,14 @@ export default function AdminPortalProductsPage() {
                               href={`/products/${p.slug}`}
                               target="_blank"
                               title="View on Live Storefront"
-                              className="p-1.5 rounded-lg bg-[#14060A] hover:bg-[#2B0B16] border border-[#4A1828] text-[#D6B8C0] hover:text-[#F59E0B] transition-all"
+                              className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#7C1D32] transition-all"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
                             </Link>
                             <Link
                               href={`/admin-portal/products/${p.id}/edit`}
                               title="Edit Product"
-                              className="p-1.5 rounded-lg bg-[#14060A] hover:bg-[#2B0B16] border border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF] transition-all"
+                              className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] transition-all"
                             >
                               <Edit className="h-3.5 w-3.5" />
                             </Link>
@@ -333,8 +333,8 @@ export default function AdminPortalProductsPage() {
                               title={p.status === "active" ? "Archive Product" : "Publish Product"}
                               className={`p-1.5 rounded-lg border text-xs transition-all ${
                                 p.status === "active"
-                                  ? "bg-[#14060A] border-[#4A1828] text-[#D6B8C0] hover:text-amber-400 hover:border-amber-400"
-                                  : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0] hover:text-emerald-400 hover:border-emerald-400"
+                                  ? "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E] hover:text-amber-400 hover:border-amber-400"
+                                  : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E] hover:text-emerald-400 hover:border-emerald-400"
                               }`}
                             >
                               <Archive className="h-3.5 w-3.5" />
@@ -343,7 +343,7 @@ export default function AdminPortalProductsPage() {
                               type="button"
                               onClick={() => handleDeleteProduct(p.id, p.name)}
                               title="Permanently Delete Product"
-                              className="p-1.5 rounded-lg bg-[#14060A] hover:bg-red-950/70 border border-[#4A1828] hover:border-red-600 text-[#D6B8C0] hover:text-red-400 transition-all"
+                              className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-red-950/70 border border-[#E8E0D5] hover:border-red-600 text-[#6B5B5E] hover:text-red-400 transition-all"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>

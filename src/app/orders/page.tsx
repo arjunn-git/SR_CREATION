@@ -40,26 +40,26 @@ export default async function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <Header />
 
       <main className="flex-1 py-12 px-4 md:px-8">
         <div className="max-w-6xl mx-auto space-y-8">
           {/* Header */}
-          <div className="border-b border-[#4A1828] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="border-b border-[#E8E0D5] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs text-[#F59E0B] mb-1 font-semibold uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs text-[#7C1D32] mb-1 font-semibold uppercase tracking-wider">
                 <Package className="h-3.5 w-3.5" />
                 <span>Dual-Market Order Tracking</span>
               </div>
-              <h1 className="text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
+              <h1 className="text-3xl font-extrabold text-[#1F1215] tracking-tight">
                 Order History &amp; Status
               </h1>
             </div>
 
             <Link
               href="/account"
-              className="text-xs text-[#D6B8C0] hover:text-[#FFFFFF] flex items-center gap-1.5 transition-colors"
+              className="text-xs text-[#6B5B5E] hover:text-[#1F1215] flex items-center gap-1.5 transition-colors"
             >
               ← Back to Account
             </Link>

@@ -183,16 +183,16 @@ export default function AdminPortalOrdersPage() {
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5] pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#F59E0B] font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs text-[#7C1D32] font-semibold uppercase tracking-wider mb-1">
             <ShoppingBag className="h-4 w-4" />
             <span>Shri Radha Creation Orders Stream</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
             Order Fulfillment &amp; Dispatch Console
           </h1>
-          <p className="text-xs text-[#D6B8C0] mt-1">
+          <p className="text-xs text-[#6B5B5E] mt-1">
             Track customer checkout orders, manage dispatch transitions, and view real-time customer activity stream.
           </p>
         </div>
@@ -204,7 +204,7 @@ export default function AdminPortalOrdersPage() {
             className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
               isLiveSync
                 ? "bg-emerald-950/40 border-emerald-500/50 text-emerald-300"
-                : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0]"
+                : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
             <span className="relative flex h-2 w-2">
@@ -222,9 +222,9 @@ export default function AdminPortalOrdersPage() {
 
           <button
             onClick={() => fetchOrders(false)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2B0B16] hover:bg-[#F59E0B] hover:text-[#14060A] text-[#FFFFFF] border border-[#4A1828] text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#7C1D32] hover:text-[#FAF7F2] text-[#1F1215] border border-[#E8E0D5] text-xs font-semibold transition-all"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-[#F59E0B]" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-[#7C1D32]" : ""}`} />
             <span>Refresh Orders</span>
           </button>
         </div>
@@ -245,7 +245,7 @@ export default function AdminPortalOrdersPage() {
       />
 
       {/* Filters and search */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#4A1828]/80 shadow-lg">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 shadow-lg">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none">
           {["all", "pending_payment", "processing", "shipped", "delivered", "cancelled"].map(
             (status) => (
@@ -254,8 +254,8 @@ export default function AdminPortalOrdersPage() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize whitespace-nowrap transition-colors ${
                   statusFilter === status
-                    ? "bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shadow-sm font-semibold"
-                    : "bg-[#14060A]/70 border border-[#4A1828]/80 text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]/40"
+                    ? "bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shadow-sm font-semibold"
+                    : "bg-[#FAF7F2]/70 border border-[#E8E0D5]/80 text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]/40"
                 }`}
               >
                 {status.replace("_", " ")}
@@ -265,22 +265,22 @@ export default function AdminPortalOrdersPage() {
         </div>
 
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#D6B8C0]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6B5B5E]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by order #, name, email..."
-            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder:text-[#D6B8C0]/60 focus:outline-none focus:border-[#F59E0B]/60 focus:ring-1 focus:ring-[#F59E0B]/30"
+            className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]/60 focus:ring-1 focus:ring-[#7C1D32]/30"
           />
         </form>
       </div>
 
       {/* Orders Table */}
-      <div className="rounded-2xl border border-[#4A1828]/80 bg-[#0C131C] overflow-hidden shadow-xl">
+      <div className="rounded-2xl border border-[#E8E0D5]/80 bg-[#0C131C] overflow-hidden shadow-xl">
         {loading ? (
-          <div className="p-16 text-center text-xs text-[#D6B8C0]">
-            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#F59E0B]" />
+          <div className="p-16 text-center text-xs text-[#6B5B5E]">
+            <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#7C1D32]" />
             Fetching real-time orders...
           </div>
         ) : error ? (
@@ -289,15 +289,15 @@ export default function AdminPortalOrdersPage() {
             {error}
           </div>
         ) : orders.length === 0 ? (
-          <div className="p-16 text-center text-xs text-[#D6B8C0] space-y-2">
-            <ShoppingBag className="h-8 w-8 mx-auto text-[#4A1828]" />
-            <div className="font-semibold text-[#FFFFFF]">No orders found</div>
+          <div className="p-16 text-center text-xs text-[#6B5B5E] space-y-2">
+            <ShoppingBag className="h-8 w-8 mx-auto text-[#E8E0D5]" />
+            <div className="font-semibold text-[#1F1215]">No orders found</div>
             <div>Try adjusting your search criteria or wait for live customer transactions.</div>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#14060A] border-b border-[#4A1828]/60 text-[#D6B8C0] text-[11px] uppercase tracking-wider font-semibold">
+              <thead className="bg-[#FAF7F2] border-b border-[#E8E0D5]/60 text-[#6B5B5E] text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Order Ref</th>
                   <th className="py-3 px-4 font-semibold">Customer Details</th>
@@ -310,7 +310,7 @@ export default function AdminPortalOrdersPage() {
                   <th className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#4A1828]/40">
+              <tbody className="divide-y divide-[#E8E0D5]/40">
                 {orders.map((ord) => {
                   const customerName =
                     ord.shipping_address?.recipientName ||
@@ -321,33 +321,33 @@ export default function AdminPortalOrdersPage() {
                   const customerEmail = ord.customer_email || ord.customer?.email || "";
 
                   return (
-                    <tr key={ord.id} className="hover:bg-[#2B0B16]/20 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-medium text-[#F59E0B]">
+                    <tr key={ord.id} className="hover:bg-[#FFFFFF]/20 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-medium text-[#7C1D32]">
                         {ord.order_number}
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#FFFFFF]">{customerName}</div>
+                        <div className="font-medium text-[#1F1215]">{customerName}</div>
                         {customerEmail && (
-                          <div className="text-[11px] text-[#D6B8C0]">{customerEmail}</div>
+                          <div className="text-[11px] text-[#6B5B5E]">{customerEmail}</div>
                         )}
                         {ord.shipping_address?.phone && (
-                          <div className="text-[10px] text-[#D6B8C0]/80">
+                          <div className="text-[10px] text-[#6B5B5E]/80">
                             {ord.shipping_address.phone}
                           </div>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-[#D6B8C0]">
+                      <td className="py-3.5 px-4 text-[#6B5B5E]">
                         {ord.currency === "GBP" ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-[#FFFFFF]">
+                          <span className="inline-flex items-center gap-1 font-medium text-[#1F1215]">
                             🇬🇧 UK (£)
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 font-medium text-[#FFFFFF]">
+                          <span className="inline-flex items-center gap-1 font-medium text-[#1F1215]">
                             🇮🇳 India (₹)
                           </span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-[#D6B8C0]">
+                      <td className="py-3.5 px-4 text-[#6B5B5E]">
                         {ord.items && ord.items.length > 0 ? (
                           <span>
                             {ord.items.length} item{ord.items.length > 1 ? "s" : ""}
@@ -356,7 +356,7 @@ export default function AdminPortalOrdersPage() {
                           <span>1 item</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-[#FFFFFF]">
+                      <td className="py-3.5 px-4 font-semibold text-[#1F1215]">
                         {ord.currency === "INR"
                           ? `₹${Number(ord.total_amount).toLocaleString("en-IN")}`
                           : `£${Number(ord.total_amount).toFixed(2)}`}
@@ -389,14 +389,14 @@ export default function AdminPortalOrdersPage() {
                           {ord.status.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-[#D6B8C0] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-[#6B5B5E] whitespace-nowrap">
                         {ord.created_at ? new Date(ord.created_at).toLocaleDateString() : "—"}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <button
                           type="button"
                           onClick={() => openOrderModal(ord)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#14060A] hover:bg-[#2B0B16] text-[#FFFFFF] hover:text-[#F59E0B] border border-[#4A1828] hover:border-[#F59E0B]/50 text-xs font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] text-[#1F1215] hover:text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32]/50 text-xs font-medium transition-colors"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>Dispatch</span>
@@ -414,18 +414,18 @@ export default function AdminPortalOrdersPage() {
       {/* Dispatch & Inspection Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#14060A] border border-[#4A1828] p-6 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
-            <div className="flex items-center justify-between border-b border-[#4A1828] pb-4">
+          <div className="w-full max-w-2xl rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] p-6 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-4">
               <div>
-                <div className="text-xs text-[#F59E0B] font-semibold">Order Fulfillment Manager</div>
-                <div className="text-lg font-bold text-[#FFFFFF] font-mono">
+                <div className="text-xs text-[#7C1D32] font-semibold">Order Fulfillment Manager</div>
+                <div className="text-lg font-bold text-[#1F1215] font-mono">
                   {selectedOrder.order_number}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="p-1 rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] bg-[#2B0B16]"
+                className="p-1 rounded-lg text-[#6B5B5E] hover:text-[#1F1215] bg-[#FFFFFF]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -440,37 +440,37 @@ export default function AdminPortalOrdersPage() {
 
             {/* Customer & Address Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl bg-[#2B0B16]/30 border border-[#4A1828] space-y-1.5">
-                <div className="font-semibold text-[#F59E0B] uppercase tracking-wider text-[10px]">
+              <div className="p-4 rounded-xl bg-[#FFFFFF]/30 border border-[#E8E0D5] space-y-1.5">
+                <div className="font-semibold text-[#7C1D32] uppercase tracking-wider text-[10px]">
                   Customer Contact
                 </div>
-                <div className="font-bold text-[#FFFFFF]">
+                <div className="font-bold text-[#1F1215]">
                   {selectedOrder.shipping_address?.recipientName ||
                     selectedOrder.customer?.full_name ||
                     "Customer"}
                 </div>
-                <div className="text-[#D6B8C0]">
+                <div className="text-[#6B5B5E]">
                   {selectedOrder.customer_email || selectedOrder.customer?.email}
                 </div>
-                <div className="text-[#D6B8C0]">{selectedOrder.shipping_address?.phone || "—"}</div>
+                <div className="text-[#6B5B5E]">{selectedOrder.shipping_address?.phone || "—"}</div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#2B0B16]/30 border border-[#4A1828] space-y-1.5">
-                <div className="font-semibold text-[#F59E0B] uppercase tracking-wider text-[10px]">
+              <div className="p-4 rounded-xl bg-[#FFFFFF]/30 border border-[#E8E0D5] space-y-1.5">
+                <div className="font-semibold text-[#7C1D32] uppercase tracking-wider text-[10px]">
                   Delivery Address
                 </div>
-                <div className="text-[#FFFFFF]">
+                <div className="text-[#1F1215]">
                   {selectedOrder.shipping_address?.line1}
                   {selectedOrder.shipping_address?.line2
                     ? `, ${selectedOrder.shipping_address.line2}`
                     : ""}
                 </div>
-                <div className="text-[#D6B8C0]">
+                <div className="text-[#6B5B5E]">
                   {selectedOrder.shipping_address?.city},{" "}
                   {selectedOrder.shipping_address?.stateOrProvince}{" "}
                   {selectedOrder.shipping_address?.postalCode}
                 </div>
-                <div className="text-[#F59E0B] font-semibold">
+                <div className="text-[#7C1D32] font-semibold">
                   {selectedOrder.shipping_address?.countryCode === "GB"
                     ? "United Kingdom"
                     : "India"}
@@ -481,12 +481,12 @@ export default function AdminPortalOrdersPage() {
             {/* Line Items */}
             {selectedOrder.items && selectedOrder.items.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-[#D6B8C0] uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[#6B5B5E] uppercase tracking-wider">
                   Order Line Items
                 </div>
-                <div className="rounded-xl border border-[#4A1828] overflow-hidden text-xs">
+                <div className="rounded-xl border border-[#E8E0D5] overflow-hidden text-xs">
                   <table className="w-full text-left">
-                    <thead className="bg-[#2B0B16] text-[#D6B8C0]">
+                    <thead className="bg-[#FFFFFF] text-[#6B5B5E]">
                       <tr>
                         <th className="py-2 px-3">Item</th>
                         <th className="py-2 px-3">SKU</th>
@@ -494,22 +494,22 @@ export default function AdminPortalOrdersPage() {
                         <th className="py-2 px-3 text-right">Total</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#4A1828]/60">
+                    <tbody className="divide-y divide-[#E8E0D5]/60">
                       {selectedOrder.items.map((item) => (
                         <tr key={item.id}>
-                          <td className="py-2 px-3 text-[#FFFFFF]">
+                          <td className="py-2 px-3 text-[#1F1215]">
                             {item.product_name}
                             {item.variant_name && (
-                              <span className="text-[#D6B8C0] text-[11px] block">
+                              <span className="text-[#6B5B5E] text-[11px] block">
                                 {item.variant_name}
                               </span>
                             )}
                           </td>
-                          <td className="py-2 px-3 font-mono text-[#D6B8C0]">{item.sku}</td>
-                          <td className="py-2 px-3 text-center font-bold text-[#FFFFFF]">
+                          <td className="py-2 px-3 font-mono text-[#6B5B5E]">{item.sku}</td>
+                          <td className="py-2 px-3 text-center font-bold text-[#1F1215]">
                             {item.quantity}
                           </td>
-                          <td className="py-2 px-3 text-right font-bold text-[#FFFFFF]">
+                          <td className="py-2 px-3 text-right font-bold text-[#1F1215]">
                             {selectedOrder.currency === "INR" ? "₹" : "£"}
                             {Number(item.total_price).toLocaleString()}
                           </td>
@@ -525,11 +525,11 @@ export default function AdminPortalOrdersPage() {
             <form onSubmit={handleUpdateFulfillment} className="space-y-4 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#FFFFFF]">Dispatch Status</label>
+                  <label className="text-xs font-semibold text-[#1F1215]">Dispatch Status</label>
                   <select
                     value={nextStatus}
                     onChange={(e) => setNextStatus(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   >
                     <option value="pending_payment">Pending Payment</option>
                     <option value="processing">Processing</option>
@@ -540,24 +540,24 @@ export default function AdminPortalOrdersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#FFFFFF]">Logistics Carrier</label>
+                  <label className="text-xs font-semibold text-[#1F1215]">Logistics Carrier</label>
                   <input
                     type="text"
                     value={carrierName}
                     onChange={(e) => setCarrierName(e.target.value)}
                     placeholder="e.g. Blue Dart / Royal Mail"
-                    className="w-full h-10 px-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#FFFFFF]">Tracking Number / AWB</label>
+                  <label className="text-xs font-semibold text-[#1F1215]">Tracking Number / AWB</label>
                   <input
                     type="text"
                     value={trackingNumber}
                     onChange={(e) => setTrackingNumber(e.target.value)}
                     placeholder="e.g. BLUEDART-981249"
-                    className="w-full h-10 px-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-mono text-[#F59E0B] focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#7C1D32] focus:outline-none focus:border-[#7C1D32]"
                   />
                 </div>
               </div>
@@ -566,14 +566,14 @@ export default function AdminPortalOrdersPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedOrder(null)}
-                  className="px-4 py-2 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-semibold text-[#D6B8C0]"
+                  className="px-4 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-semibold text-[#6B5B5E]"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
                   disabled={updating}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#FFFFFF] text-[#14060A] font-bold text-xs transition-all shadow-lg shadow-[#F59E0B]/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{updating ? "Saving..." : "Update Dispatch State"}</span>

@@ -59,13 +59,13 @@ export function PriceDisplay({
 
   return (
     <div className={`flex items-baseline gap-2.5 flex-wrap ${className}`}>
-      <span className={`${textSizes[size]} text-[#FFFFFF] tracking-tight`}>
+      <span className={`${textSizes[size]} text-[#1F1215] tracking-tight`}>
         {current.current}
       </span>
       {compareFormatted && (
         <>
-          <span className="text-xs text-[#D6B8C0] line-through">{compareFormatted}</span>
-          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30">
+          <span className="text-xs text-[#6B5B5E] line-through">{compareFormatted}</span>
+          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30">
             Save {discountPercent}%
           </span>
         </>

@@ -88,14 +88,14 @@ const MARQUEE_ITEMS = [
 
 export function GsapMarqueeRibbon() {
   return (
-    <div className="w-full overflow-hidden border-y border-[#4A1828] bg-[#2B0B16]/80 py-3.5 select-none">
+    <div className="w-full overflow-hidden border-y border-[#E8E0D5] bg-[#FFFFFF]/80 py-3.5 select-none">
       <div className="gsap-marquee-track flex w-max items-center gap-8 whitespace-nowrap">
         {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
           <div key={idx} className="flex items-center gap-8">
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#7C1D32]">
               {item}
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D6B8C0]/50" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#6B5B5E]/50" />
           </div>
         ))}
       </div>

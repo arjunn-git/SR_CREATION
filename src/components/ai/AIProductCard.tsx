@@ -42,12 +42,12 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
   };
 
   return (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#14060A]/80 border border-[#4A1828] hover:border-[#F59E0B]/50 transition-all text-xs group">
+    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FAF7F2]/80 border border-[#E8E0D5] hover:border-[#7C1D32]/50 transition-all text-xs group">
       {/* Product Image Thumbnail */}
       <Link
         href={`/products/${product.slug}`}
         onClick={onNavigate}
-        className="relative h-14 w-14 rounded-lg overflow-hidden bg-[#2B0B16] border border-[#4A1828] shrink-0 flex items-center justify-center"
+        className="relative h-14 w-14 rounded-lg overflow-hidden bg-[#FFFFFF] border border-[#E8E0D5] shrink-0 flex items-center justify-center"
       >
         {product.imageUrl ? (
           <img
@@ -56,27 +56,27 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
             className="h-full w-full object-cover group-hover:scale-105 transition-transform"
           />
         ) : (
-          <span className="font-mono text-sm font-bold text-[#F59E0B]">1</span>
+          <span className="font-mono text-sm font-bold text-[#7C1D32]">1</span>
         )}
       </Link>
 
       {/* Details */}
       <div className="flex-1 min-w-0">
-        <div className="text-xs sm:text-[10px] text-[#F59E0B] font-mono truncate">
+        <div className="text-xs sm:text-[10px] text-[#7C1D32] font-mono truncate">
           {product.categoryName}
         </div>
         <Link
           href={`/products/${product.slug}`}
           onClick={onNavigate}
-          className="font-bold text-[#FFFFFF] hover:text-[#F59E0B] transition-colors truncate block text-sm sm:text-xs"
+          className="font-bold text-[#1F1215] hover:text-[#7C1D32] transition-colors truncate block text-sm sm:text-xs"
           title={product.name}
         >
           {product.name}
         </Link>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="font-semibold text-sm sm:text-xs text-[#FFFFFF]">{product.formattedPrice}</span>
+          <span className="font-semibold text-sm sm:text-xs text-[#1F1215]">{product.formattedPrice}</span>
           {product.compareAtFormattedPrice && (
-            <span className="text-xs sm:text-[10px] text-[#D6B8C0] line-through">
+            <span className="text-xs sm:text-[10px] text-[#6B5B5E] line-through">
               {product.compareAtFormattedPrice}
             </span>
           )}
@@ -100,8 +100,8 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
           disabled={!product.inStock || added}
           className={`flex items-center justify-center h-7 px-2.5 rounded-lg text-[10px] font-bold transition-all ${
             added
-              ? "bg-emerald-500 text-[#14060A]"
-              : "bg-[#F59E0B] text-[#14060A] hover:bg-[#FFFFFF] disabled:opacity-40 disabled:cursor-not-allowed"
+              ? "bg-emerald-500 text-[#FAF7F2]"
+              : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] disabled:opacity-40 disabled:cursor-not-allowed"
           }`}
           title="Add to Shopping Cart"
         >
@@ -119,7 +119,7 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
         <Link
           href={`/products/${product.slug}`}
           onClick={onNavigate}
-          className="flex items-center justify-center h-6 px-2 rounded-lg bg-[#2B0B16] hover:bg-[#2B0B16]/80 text-[#D6B8C0] hover:text-[#FFFFFF] text-[10px] font-medium border border-[#4A1828] transition-all"
+          className="flex items-center justify-center h-6 px-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/80 text-[#6B5B5E] hover:text-[#1F1215] text-[10px] font-medium border border-[#E8E0D5] transition-all"
           title="View full specs"
         >
           <span>View</span>

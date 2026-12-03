@@ -21,13 +21,13 @@ export default function AdminPortalLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A] text-[#FFFFFF]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F1215]">
       <AdminPortalHeader />
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-[#4A1828]/60 bg-[#14060A] py-3.5 px-4 sm:px-6 lg:px-8 text-xs text-[#D6B8C0]">
+      <footer className="border-t border-[#E8E0D5]/60 bg-[#FAF7F2] py-3.5 px-4 sm:px-6 lg:px-8 text-xs text-[#6B5B5E]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span className="font-medium text-[#D6B8C0]">Shri Radha Creation Operations Command • Confidential</span>
-          <span className="text-[11px] text-[#F59E0B] font-medium flex items-center gap-1.5">
+          <span className="font-medium text-[#6B5B5E]">Shri Radha Creation Operations Command • Confidential</span>
+          <span className="text-[11px] text-[#7C1D32] font-medium flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
             <span>Dual Market Telemetry Active (INR ₹ &amp; GBP £)</span>
           </span>

@@ -88,7 +88,7 @@ export function ProductCard({ product }: ProductCardProps) {
       style={{
         transformStyle: "preserve-3d",
       }}
-      className="group relative flex flex-col rounded-2xl bg-[#2B0B16]/50 border border-[#4A1828] hover:border-[#F59E0B]/80 overflow-hidden shadow-md hover:shadow-2xl hover:shadow-[#F59E0B]/10 will-change-transform cursor-pointer select-none"
+      className="group relative flex flex-col rounded-2xl bg-[#FFFFFF]/50 border border-[#E8E0D5] hover:border-[#7C1D32]/80 overflow-hidden shadow-md hover:shadow-2xl hover:shadow-[#7C1D32]/10 will-change-transform cursor-pointer select-none"
     >
       {/* 3D Dynamic Holographic Specular Glare */}
       <div
@@ -102,10 +102,10 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Product Image Stage with 3D Depth */}
       <div
         style={{ transformStyle: "preserve-3d" }}
-        className="relative aspect-square w-full bg-[#14060A] flex items-center justify-center p-6 overflow-hidden border-b border-[#4A1828]"
+        className="relative aspect-square w-full bg-[#FAF7F2] flex items-center justify-center p-6 overflow-hidden border-b border-[#E8E0D5]"
       >
         {/* Subtle geometric backdrop */}
-        <div className="absolute inset-0 bg-radial from-[#2B0B16]/60 via-transparent to-transparent opacity-60 group-hover:scale-115 transition-transform duration-700 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-radial from-[#FFFFFF]/60 via-transparent to-transparent opacity-60 group-hover:scale-115 transition-transform duration-700 pointer-events-none"></div>
 
         {/* Product Image Stage with 3D Depth */}
         {product.images && product.images[0] ? (
@@ -121,7 +121,7 @@ export function ProductCard({ product }: ProductCardProps) {
               alt={product.name}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover rounded-xl shadow-lg border border-[#4A1828]/60 pointer-events-none"
+              className="w-full h-full object-cover rounded-xl shadow-lg border border-[#E8E0D5]/60 pointer-events-none"
             />
           </Link>
         ) : (
@@ -132,10 +132,10 @@ export function ProductCard({ product }: ProductCardProps) {
             tabIndex={-1}
             aria-hidden="true"
           >
-            <div className="w-20 h-20 rounded-2xl bg-[#2B0B16] border border-[#4A1828] flex items-center justify-center text-[#F59E0B] group-hover:border-[#F59E0B] group-hover:shadow-lg group-hover:shadow-[#F59E0B]/20 transition-all duration-300 shadow-inner">
+            <div className="w-20 h-20 rounded-2xl bg-[#FFFFFF] border border-[#E8E0D5] flex items-center justify-center text-[#7C1D32] group-hover:border-[#7C1D32] group-hover:shadow-lg group-hover:shadow-[#7C1D32]/20 transition-all duration-300 shadow-inner">
               <span className="font-mono text-2xl font-black">1</span>
             </div>
-            <span className="text-[11px] font-mono text-[#D6B8C0] mt-3 uppercase tracking-widest font-semibold">
+            <span className="text-[11px] font-mono text-[#6B5B5E] mt-3 uppercase tracking-widest font-semibold">
               {product.sku}
             </span>
           </Link>
@@ -150,7 +150,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         ) : product.is_featured ? (
           <div
-            className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F59E0B] text-[#14060A] text-xs sm:text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 group-hover:scale-105 transition-transform duration-200 pointer-events-none"
+            className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#7C1D32] text-[#FAF7F2] text-xs sm:text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1 group-hover:scale-105 transition-transform duration-200 pointer-events-none"
           >
             <Sparkles className="h-3 w-3" />
             <span>Featured</span>
@@ -170,7 +170,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <AlertCircle className="h-3 w-3" /> Only {totalStock} left
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-[10px] font-medium bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-[10px] font-medium bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5]">
               <CheckCircle2 className="h-3 w-3" /> In Stock
             </span>
           )}
@@ -183,32 +183,32 @@ export function ProductCard({ product }: ProductCardProps) {
       >
         {/* Category tag */}
         {product.category && (
-          <span className="text-xs sm:text-[11px] font-semibold uppercase tracking-wider text-[#F59E0B] mb-1 font-mono">
+          <span className="text-xs sm:text-[11px] font-semibold uppercase tracking-wider text-[#7C1D32] mb-1 font-mono">
             {product.category.name}
           </span>
         )}
 
         {/* Title */}
-        <h3 className="text-base sm:text-base font-bold text-[#FFFFFF] group-hover:text-[#F59E0B] transition-colors line-clamp-1">
+        <h3 className="text-base sm:text-base font-bold text-[#1F1215] group-hover:text-[#7C1D32] transition-colors line-clamp-1">
           <Link href={productUrl} prefetch={true} className="focus:outline-none hover:underline">
             {product.name}
           </Link>
         </h3>
 
         {/* Description snippet */}
-        <p className="text-sm sm:text-xs text-[#D6B8C0] mt-2 line-clamp-2 leading-relaxed">
+        <p className="text-sm sm:text-xs text-[#6B5B5E] mt-2 line-clamp-2 leading-relaxed">
           {product.description}
         </p>
 
         {/* Variants count hint */}
         {product.variants && product.variants.length > 1 && (
-          <div className="text-[11px] text-[#D6B8C0] mt-3 font-mono">
+          <div className="text-[11px] text-[#6B5B5E] mt-3 font-mono">
             {product.variants.length} options available
           </div>
         )}
 
         {/* Price & action footer */}
-        <div className="mt-auto pt-4 border-t border-[#4A1828]/60 flex items-center justify-between">
+        <div className="mt-auto pt-4 border-t border-[#E8E0D5]/60 flex items-center justify-between">
           <PriceDisplay
             priceInr={product.price_inr}
             priceGbp={product.price_gbp}
@@ -231,7 +231,7 @@ export function ProductCard({ product }: ProductCardProps) {
               className={`relative z-20 flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
                 isFav
                   ? "bg-red-950/80 border-red-500 text-red-400 shadow-md shadow-red-500/20"
-                  : "bg-[#2B0B16] border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF] hover:border-[#F59E0B]"
+                  : "bg-[#FFFFFF] border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] hover:border-[#7C1D32]"
               }`}
             >
               <Heart className={`h-4 w-4 ${isFav ? "fill-red-400 text-red-400 scale-110" : ""}`} />
@@ -241,7 +241,7 @@ export function ProductCard({ product }: ProductCardProps) {
               href={productUrl}
               prefetch={true}
               aria-label={`View ${product.name} details`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] group-hover:bg-[#F59E0B] group-hover:text-[#14060A] group-hover:rotate-12 transition-all shadow-sm focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] group-hover:bg-[#7C1D32] group-hover:text-[#FAF7F2] group-hover:rotate-12 transition-all shadow-sm focus:outline-none focus:ring-1 focus:ring-[#7C1D32]"
             >
               <ArrowUpRight className="h-4 w-4" />
             </Link>

@@ -60,10 +60,10 @@ export async function notifyAdminOrderPlaced(data: OrderNotificationData): Promi
   const itemsHtml = (data.items || [])
     .map(
       (item) => `
-        <tr style="border-bottom: 1px solid #4A1828;">
+        <tr style="border-bottom: 1px solid #E8E0D5;">
           <td style="padding: 10px 0; color: #FFFFFF; font-weight: 600;">${item.name}</td>
-          <td style="padding: 10px 0; color: #D6B8C0; font-family: monospace;">${item.sku || "N/A"}</td>
-          <td style="padding: 10px 0; color: #F59E0B; text-align: center; font-weight: bold;">${item.quantity}</td>
+          <td style="padding: 10px 0; color: #6B5B5E; font-family: monospace;">${item.sku || "N/A"}</td>
+          <td style="padding: 10px 0; color: #7C1D32; text-align: center; font-weight: bold;">${item.quantity}</td>
           <td style="padding: 10px 0; color: #FFFFFF; text-align: right; font-weight: 600;">${symbol}${item.price}</td>
         </tr>
       `
@@ -71,48 +71,48 @@ export async function notifyAdminOrderPlaced(data: OrderNotificationData): Promi
     .join("");
 
   const emailHtml = `
-    <div style="background-color: #14060A; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: #2B0B16; border: 1px solid #4A1828; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+    <div style="background-color: #FAF7F2; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
+      <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E8E0D5; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
         
         <!-- Header Ribbon -->
-        <div style="background: linear-gradient(135deg, #2B0B16 0%, #14060A 100%); padding: 24px; border-bottom: 1px solid #4A1828; text-align: center;">
-          <div style="display: inline-block; padding: 6px 14px; background: rgba(125, 211, 252, 0.15); border: 1px solid #F59E0B; border-radius: 999px; color: #F59E0B; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;">
+        <div style="background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 100%); padding: 24px; border-bottom: 1px solid #E8E0D5; text-align: center;">
+          <div style="display: inline-block; padding: 6px 14px; background: rgba(125, 211, 252, 0.15); border: 1px solid #7C1D32; border-radius: 999px; color: #7C1D32; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;">
             🛒 NEW STOREFRONT ORDER
           </div>
           <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px;">
-            Order Placed: <span style="color: #F59E0B; font-family: monospace;">${data.orderNumber}</span>
+            Order Placed: <span style="color: #7C1D32; font-family: monospace;">${data.orderNumber}</span>
           </h1>
-          <p style="margin: 8px 0 0; font-size: 14px; color: #D6B8C0;">
+          <p style="margin: 8px 0 0; font-size: 14px; color: #6B5B5E;">
             Total Value: <strong style="color: #FFFFFF; font-size: 18px;">${formattedTotal}</strong> (${marketName})
           </p>
         </div>
 
         <!-- Order Information Table -->
         <div style="padding: 24px;">
-          <h2 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #F59E0B; margin: 0 0 16px 0;">
+          <h2 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7C1D32; margin: 0 0 16px 0;">
             Customer & Delivery Details
           </h2>
 
-          <div style="background: #14060A; border: 1px solid #4A1828; border-radius: 12px; padding: 18px; margin-bottom: 24px;">
+          <div style="background: #FAF7F2; border: 1px solid #E8E0D5; border-radius: 12px; padding: 18px; margin-bottom: 24px;">
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0; width: 140px;">Customer Name:</td>
+                <td style="padding: 6px 0; color: #6B5B5E; width: 140px;">Customer Name:</td>
                 <td style="padding: 6px 0; color: #FFFFFF; font-weight: 600;">${data.customerName}</td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Customer Email:</td>
-                <td style="padding: 6px 0; color: #F59E0B;"><a href="mailto:${data.customerEmail}" style="color: #F59E0B; text-decoration: none;">${data.customerEmail}</a></td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Customer Email:</td>
+                <td style="padding: 6px 0; color: #7C1D32;"><a href="mailto:${data.customerEmail}" style="color: #7C1D32; text-decoration: none;">${data.customerEmail}</a></td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Phone:</td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Phone:</td>
                 <td style="padding: 6px 0; color: #FFFFFF;">${data.phone || "Not specified"}</td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Payment Method:</td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Payment Method:</td>
                 <td style="padding: 6px 0; color: #FFFFFF; text-transform: uppercase; font-weight: 600;">${data.paymentProvider}</td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Delivery Address:</td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Delivery Address:</td>
                 <td style="padding: 6px 0; color: #FFFFFF; line-height: 1.5;">
                   ${data.shippingAddress.line1 || ""}<br />
                   ${data.shippingAddress.city ? `${data.shippingAddress.city}, ` : ""}${data.shippingAddress.stateOrProvince || ""} ${data.shippingAddress.postalCode || ""}<br />
@@ -126,13 +126,13 @@ export async function notifyAdminOrderPlaced(data: OrderNotificationData): Promi
           ${
             data.items && data.items.length > 0
               ? `
-            <h2 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #F59E0B; margin: 0 0 12px 0;">
+            <h2 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7C1D32; margin: 0 0 12px 0;">
               Items In This Order
             </h2>
-            <div style="background: #14060A; border: 1px solid #4A1828; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+            <div style="background: #FAF7F2; border: 1px solid #E8E0D5; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
               <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                 <thead>
-                  <tr style="border-bottom: 1px solid #4A1828; color: #D6B8C0; text-align: left;">
+                  <tr style="border-bottom: 1px solid #E8E0D5; color: #6B5B5E; text-align: left;">
                     <th style="padding-bottom: 8px;">Product</th>
                     <th style="padding-bottom: 8px;">SKU</th>
                     <th style="padding-bottom: 8px; text-align: center;">Qty</th>
@@ -150,7 +150,7 @@ export async function notifyAdminOrderPlaced(data: OrderNotificationData): Promi
 
           <!-- Quick Action Buttons -->
           <div style="text-align: center; padding-top: 8px;">
-            <a href="https://shriradhacreation.com/admin/orders" style="display: inline-block; background-color: #F59E0B; color: #14060A; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
+            <a href="https://shriradhacreation.com/admin/orders" style="display: inline-block; background-color: #7C1D32; color: #FAF7F2; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
               Open Admin Command Center
             </a>
           </div>
@@ -158,7 +158,7 @@ export async function notifyAdminOrderPlaced(data: OrderNotificationData): Promi
         </div>
 
         <!-- Footer -->
-        <div style="background: #14060A; border-top: 1px solid #4A1828; padding: 16px; text-align: center; font-size: 11px; color: #D6B8C0;">
+        <div style="background: #FAF7F2; border-top: 1px solid #E8E0D5; padding: 16px; text-align: center; font-size: 11px; color: #6B5B5E;">
           Automated Admin Notification dispatched to <strong>${ADMIN_NOTIFICATION_RECIPIENT}</strong> · Shri Radha Creation Operations
         </div>
 
@@ -196,52 +196,52 @@ export interface SupportNotificationData {
 
 export async function notifyAdminSupportInquiry(data: SupportNotificationData): Promise<boolean> {
   const emailHtml = `
-    <div style="background-color: #14060A; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: #2B0B16; border: 1px solid #4A1828; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+    <div style="background-color: #FAF7F2; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
+      <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E8E0D5; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
         
-        <div style="background: linear-gradient(135deg, #2B0B16 0%, #14060A 100%); padding: 24px; border-bottom: 1px solid #4A1828; text-align: center;">
-          <div style="display: inline-block; padding: 6px 14px; background: rgba(125, 211, 252, 0.15); border: 1px solid #F59E0B; border-radius: 999px; color: #F59E0B; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;">
+        <div style="background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 100%); padding: 24px; border-bottom: 1px solid #E8E0D5; text-align: center;">
+          <div style="display: inline-block; padding: 6px 14px; background: rgba(125, 211, 252, 0.15); border: 1px solid #7C1D32; border-radius: 999px; color: #7C1D32; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;">
             🎧 ACTIVE CUSTOMER INQUIRY
           </div>
           <h1 style="margin: 0; font-size: 22px; font-weight: 800; color: #FFFFFF;">
             ${data.subject}
           </h1>
-          <p style="margin: 8px 0 0; font-size: 13px; color: #D6B8C0;">
-            Ticket Reference: <strong style="color: #F59E0B; font-family: monospace;">${data.ticketId}</strong>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #6B5B5E;">
+            Ticket Reference: <strong style="color: #7C1D32; font-family: monospace;">${data.ticketId}</strong>
           </p>
         </div>
 
         <div style="padding: 24px;">
-          <div style="background: #14060A; border: 1px solid #4A1828; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+          <div style="background: #FAF7F2; border: 1px solid #E8E0D5; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0; width: 130px;">Sender Name:</td>
+                <td style="padding: 6px 0; color: #6B5B5E; width: 130px;">Sender Name:</td>
                 <td style="padding: 6px 0; color: #FFFFFF; font-weight: 600;">${data.name}</td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Sender Email:</td>
-                <td style="padding: 6px 0;"><a href="mailto:${data.email}" style="color: #F59E0B; text-decoration: none;">${data.email}</a></td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Sender Email:</td>
+                <td style="padding: 6px 0;"><a href="mailto:${data.email}" style="color: #7C1D32; text-decoration: none;">${data.email}</a></td>
               </tr>
               <tr>
-                <td style="padding: 6px 0; color: #D6B8C0;">Order Reference:</td>
+                <td style="padding: 6px 0; color: #6B5B5E;">Order Reference:</td>
                 <td style="padding: 6px 0; color: #FFFFFF; font-family: monospace;">${data.orderNumber || "None specified"}</td>
               </tr>
             </table>
           </div>
 
-          <h2 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #F59E0B; margin: 0 0 8px 0;">
+          <h2 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7C1D32; margin: 0 0 8px 0;">
             Customer Message
           </h2>
-          <div style="background: #14060A; border: 1px solid #4A1828; border-radius: 12px; padding: 18px; font-size: 13px; line-height: 1.6; color: #FDFBF7; white-space: pre-wrap; margin-bottom: 24px;">${data.message}</div>
+          <div style="background: #FAF7F2; border: 1px solid #E8E0D5; border-radius: 12px; padding: 18px; font-size: 13px; line-height: 1.6; color: #1F1215; white-space: pre-wrap; margin-bottom: 24px;">${data.message}</div>
 
           <div style="text-align: center;">
-            <a href="mailto:${data.email}?subject=Re:%20[${data.ticketId}]%20${encodeURIComponent(data.subject)}" style="display: inline-block; background-color: #F59E0B; color: #14060A; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
+            <a href="mailto:${data.email}?subject=Re:%20[${data.ticketId}]%20${encodeURIComponent(data.subject)}" style="display: inline-block; background-color: #7C1D32; color: #FAF7F2; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
               Reply Directly to Customer
             </a>
           </div>
         </div>
 
-        <div style="background: #14060A; border-top: 1px solid #4A1828; padding: 16px; text-align: center; font-size: 11px; color: #D6B8C0;">
+        <div style="background: #FAF7F2; border-top: 1px solid #E8E0D5; padding: 16px; text-align: center; font-size: 11px; color: #6B5B5E;">
           Dispatched live to Admin Inbox <strong>${ADMIN_NOTIFICATION_RECIPIENT}</strong>
         </div>
 
@@ -283,23 +283,23 @@ export async function notifyAdminPaymentCaptured(data: PaymentNotificationData):
   const formattedTotal = `${symbol}${Number(data.totalAmount).toLocaleString()}`;
 
   const emailHtml = `
-    <div style="background-color: #14060A; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: #2B0B16; border: 1px solid #4A1828; border-radius: 16px; padding: 28px; text-align: center;">
+    <div style="background-color: #FAF7F2; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #FFFFFF;">
+      <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E8E0D5; border-radius: 16px; padding: 28px; text-align: center;">
         <div style="display: inline-block; padding: 6px 14px; background: rgba(52, 211, 153, 0.15); border: 1px solid #34D399; border-radius: 999px; color: #34D399; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;">
           ✓ PAYMENT CAPTURED & VERIFIED
         </div>
         <h1 style="margin: 0 0 12px; font-size: 24px; font-weight: 800; color: #FFFFFF;">
           Payment Received: <span style="color: #34D399;">${formattedTotal}</span>
         </h1>
-        <p style="font-size: 13px; color: #D6B8C0; margin-bottom: 24px;">
+        <p style="font-size: 13px; color: #6B5B5E; margin-bottom: 24px;">
           Order <strong>${data.orderNumber}</strong> has been successfully settled via <strong>${data.paymentProvider.toUpperCase()}</strong>.
         </p>
-        <div style="background: #14060A; border: 1px solid #4A1828; border-radius: 12px; padding: 16px; text-align: left; font-size: 13px; font-family: monospace; color: #F59E0B; margin-bottom: 24px;">
+        <div style="background: #FAF7F2; border: 1px solid #E8E0D5; border-radius: 12px; padding: 16px; text-align: left; font-size: 13px; font-family: monospace; color: #7C1D32; margin-bottom: 24px;">
           Payment ID: ${data.paymentId}<br />
           Market: ${data.market === "GB" ? "United Kingdom (£)" : "India (₹)"}<br />
           ${data.customerEmail ? `Customer: ${data.customerEmail}` : ""}
         </div>
-        <a href="https://shriradhacreation.com/admin/orders" style="display: inline-block; background-color: #F59E0B; color: #14060A; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
+        <a href="https://shriradhacreation.com/admin/orders" style="display: inline-block; background-color: #7C1D32; color: #FAF7F2; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; text-decoration: none;">
           View in Order Management
         </a>
       </div>

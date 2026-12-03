@@ -39,10 +39,10 @@ async function SearchResults({ searchParams }: SearchPageProps) {
     <>
       {/* Search Header */}
       <div className="max-w-2xl mx-auto text-center mb-12">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#7C1D32]">
           Catalog Discovery
         </span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-[#FFFFFF] tracking-tight mt-1 mb-6">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-[#1F1215] tracking-tight mt-1 mb-6">
           Search Shri Radha Creation
         </h1>
 
@@ -53,25 +53,25 @@ async function SearchResults({ searchParams }: SearchPageProps) {
             name="q"
             defaultValue={q}
             placeholder="Search products by model, specification or category..."
-            className="w-full h-14 pl-12 pr-28 rounded-xl bg-[#2B0B16] border border-[#4A1828] text-sm text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B] shadow-lg transition-all"
+            className="w-full h-14 pl-12 pr-28 rounded-xl bg-[#FFFFFF] border border-[#E8E0D5] text-sm text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32] shadow-lg transition-all"
           />
-          <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#D6B8C0]" />
+          <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#6B5B5E]" />
           <button
             type="submit"
-            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-lg bg-[#F59E0B] text-[#14060A] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
           >
             Search
           </button>
         </form>
 
         {/* Quick suggestion terms */}
-        <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#D6B8C0] flex-wrap">
+        <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#6B5B5E] flex-wrap">
           <span>Suggestions:</span>
           {["Headphones", "Daypack", "Chronograph", "Lamp", "Bottle"].map((tag) => (
             <Link
               key={tag}
               href={`/search?q=${encodeURIComponent(tag)}`}
-              className="px-2.5 py-0.5 rounded bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] hover:border-[#F59E0B] transition-colors"
+              className="px-2.5 py-0.5 rounded bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32] transition-colors"
             >
               {tag}
             </Link>
@@ -81,19 +81,19 @@ async function SearchResults({ searchParams }: SearchPageProps) {
 
       {/* When no query is entered, show popular curated releases */}
       {!q.trim() && popularProducts.length > 0 && (
-        <div className="border-t border-[#4A1828] pt-12 space-y-6">
+        <div className="border-t border-[#E8E0D5] pt-12 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#7C1D32]">
                 Trending Right Now
               </span>
-              <h2 className="text-xl font-bold text-[#FFFFFF] mt-0.5">
+              <h2 className="text-xl font-bold text-[#1F1215] mt-0.5">
                 Popular Flagship Releases
               </h2>
             </div>
             <Link
               href="/products"
-              className="text-xs text-[#F59E0B] hover:text-[#FFFFFF] transition-colors"
+              className="text-xs text-[#7C1D32] hover:text-[#1F1215] transition-colors"
             >
               Browse All Products →
             </Link>
@@ -109,26 +109,26 @@ async function SearchResults({ searchParams }: SearchPageProps) {
 
       {/* Results section */}
       {q.trim() && (
-        <div className="border-t border-[#4A1828] pt-8">
+        <div className="border-t border-[#E8E0D5] pt-8">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-sm font-semibold text-[#D6B8C0]">
-              Search results for: <span className="text-[#FFFFFF]">&ldquo;{q}&rdquo;</span>
+            <h2 className="text-sm font-semibold text-[#6B5B5E]">
+              Search results for: <span className="text-[#1F1215]">&ldquo;{q}&rdquo;</span>
             </h2>
-            <span className="text-xs text-[#F59E0B]">
+            <span className="text-xs text-[#7C1D32]">
               {products.length} {products.length === 1 ? "result" : "results"} found
             </span>
           </div>
 
           {products.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-[#4A1828] rounded-2xl bg-[#2B0B16]/20">
-              <PackageX className="h-12 w-12 text-[#D6B8C0] mb-4" />
-              <h3 className="text-lg font-bold text-[#FFFFFF]">No Matching Products Found</h3>
-              <p className="text-xs text-[#D6B8C0] max-w-sm mt-1">
+            <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-[#E8E0D5] rounded-2xl bg-[#FFFFFF]/20">
+              <PackageX className="h-12 w-12 text-[#6B5B5E] mb-4" />
+              <h3 className="text-lg font-bold text-[#1F1215]">No Matching Products Found</h3>
+              <p className="text-xs text-[#6B5B5E] max-w-sm mt-1">
                 We couldn&apos;t find any items matching your query. Try searching for broader terms like &ldquo;Audio&rdquo; or &ldquo;Pack&rdquo;.
               </p>
               <Link
                 href="/products"
-                className="mt-6 px-6 py-2.5 rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] text-xs font-semibold hover:border-[#F59E0B]"
+                className="mt-6 px-6 py-2.5 rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] text-xs font-semibold hover:border-[#7C1D32]"
               >
                 Browse Complete Catalog
               </Link>
@@ -148,14 +148,14 @@ async function SearchResults({ searchParams }: SearchPageProps) {
 
 export default function SearchPage({ searchParams }: SearchPageProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <Header />
 
       <main className="flex-1 py-12 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <Suspense
             fallback={
-              <div className="py-20 text-center text-xs text-[#D6B8C0] animate-pulse">
+              <div className="py-20 text-center text-xs text-[#6B5B5E] animate-pulse">
                 Initializing search engine...
               </div>
             }

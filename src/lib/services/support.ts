@@ -75,37 +75,37 @@ export async function dispatchSupportInquiry(payload: SupportInquiryPayload): Pr
   if (resendApiKey && resendApiKey !== "re_placeholder_key") {
     try {
       const emailHtml = `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #14060A; color: #FFFFFF; padding: 24px; border-radius: 12px; border: 1px solid #4A1828;">
-          <div style="border-bottom: 1px solid #4A1828; padding-bottom: 16px; margin-bottom: 20px;">
-            <h1 style="color: #F59E0B; font-size: 20px; margin: 0;">Shri Radha Creation — Customer Support Inquiry</h1>
-            <p style="color: #D6B8C0; font-size: 12px; margin: 4px 0 0 0;">Ticket Reference: <strong style="color: #FFFFFF;">${ticketId}</strong></p>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #FAF7F2; color: #FFFFFF; padding: 24px; border-radius: 12px; border: 1px solid #E8E0D5;">
+          <div style="border-bottom: 1px solid #E8E0D5; padding-bottom: 16px; margin-bottom: 20px;">
+            <h1 style="color: #7C1D32; font-size: 20px; margin: 0;">Shri Radha Creation — Customer Support Inquiry</h1>
+            <p style="color: #6B5B5E; font-size: 12px; margin: 4px 0 0 0;">Ticket Reference: <strong style="color: #FFFFFF;">${ticketId}</strong></p>
           </div>
 
           <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
             <tr>
-              <td style="padding: 8px 0; color: #D6B8C0; width: 140px;">Customer Name:</td>
+              <td style="padding: 8px 0; color: #6B5B5E; width: 140px;">Customer Name:</td>
               <td style="padding: 8px 0; color: #FFFFFF; font-weight: bold;">${name}</td>
             </tr>
             <tr>
-              <td style="padding: 8px 0; color: #D6B8C0;">Customer Email:</td>
-              <td style="padding: 8px 0; color: #F59E0B;"><a href="mailto:${email}" style="color: #F59E0B; text-decoration: none;">${email}</a></td>
+              <td style="padding: 8px 0; color: #6B5B5E;">Customer Email:</td>
+              <td style="padding: 8px 0; color: #7C1D32;"><a href="mailto:${email}" style="color: #7C1D32; text-decoration: none;">${email}</a></td>
             </tr>
             <tr>
-              <td style="padding: 8px 0; color: #D6B8C0;">Order Reference:</td>
+              <td style="padding: 8px 0; color: #6B5B5E;">Order Reference:</td>
               <td style="padding: 8px 0; color: #FFFFFF; font-family: monospace;">${orderNumber || "None specified"}</td>
             </tr>
             <tr>
-              <td style="padding: 8px 0; color: #D6B8C0;">Inquiry Subject:</td>
+              <td style="padding: 8px 0; color: #6B5B5E;">Inquiry Subject:</td>
               <td style="padding: 8px 0; color: #FFFFFF; font-weight: bold;">${subject}</td>
             </tr>
           </table>
 
-          <div style="background: #2B0B16; padding: 16px; border-radius: 8px; border: 1px solid #4A1828; margin-bottom: 20px;">
-            <p style="color: #F59E0B; font-size: 12px; font-weight: bold; text-transform: uppercase; margin: 0 0 8px 0;">Customer Message:</p>
+          <div style="background: #FFFFFF; padding: 16px; border-radius: 8px; border: 1px solid #E8E0D5; margin-bottom: 20px;">
+            <p style="color: #7C1D32; font-size: 12px; font-weight: bold; text-transform: uppercase; margin: 0 0 8px 0;">Customer Message:</p>
             <p style="color: #FFFFFF; font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${message}</p>
           </div>
 
-          <div style="border-top: 1px solid #4A1828; padding-top: 16px; font-size: 11px; color: #D6B8C0;">
+          <div style="border-top: 1px solid #E8E0D5; padding-top: 16px; font-size: 11px; color: #6B5B5E;">
             <p style="margin: 0;">This email was sent to <strong>${SUPPORT_EMAIL_DESTINATION}</strong> directly from Shri Radha Creation Concierge.</p>
             <p style="margin: 4px 0 0 0;">Click 'Reply' to respond directly to the customer at ${email}.</p>
           </div>

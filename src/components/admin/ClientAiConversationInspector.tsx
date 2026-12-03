@@ -82,23 +82,23 @@ export function ClientAiConversationInspector() {
   });
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#4A1828]/80 space-y-4 shadow-xl">
+    <div className="p-5 sm:p-6 rounded-2xl bg-[#0C131C] border border-[#E8E0D5]/80 space-y-4 shadow-xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4A1828]/60 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5]/60 pb-4">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-[#14060A] border border-[#F59E0B]/40 flex items-center justify-center shadow-lg">
+          <div className="h-9 w-9 rounded-xl bg-[#FAF7F2] border border-[#7C1D32]/40 flex items-center justify-center shadow-lg">
             <CreepyAttractiveBotIcon size="md" isThinking={loading} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[#FFFFFF] tracking-tight">
+              <h2 className="text-base font-bold text-[#1F1215] tracking-tight">
                 AI Assistant Live Customer Conversations
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#2B0B16] border border-[#F59E0B]/40 text-[#F59E0B] font-semibold">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#7C1D32]/40 text-[#7C1D32] font-semibold">
                 {conversations.length} logged
               </span>
             </div>
-            <p className="text-xs text-[#D6B8C0]">
+            <p className="text-xs text-[#6B5B5E]">
               Real-time audit log of every customer prompt, bot response, recommended product, and IP telemetry.
             </p>
           </div>
@@ -109,7 +109,7 @@ export function ClientAiConversationInspector() {
             type="button"
             onClick={fetchConversations}
             disabled={loading}
-            className="px-3 py-1.5 rounded-lg bg-[#14060A] border border-[#4A1828] hover:border-[#F59E0B]/50 text-xs font-medium text-[#F59E0B] flex items-center gap-1.5 transition-colors disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] hover:border-[#7C1D32]/50 text-xs font-medium text-[#7C1D32] flex items-center gap-1.5 transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -120,13 +120,13 @@ export function ClientAiConversationInspector() {
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between text-xs">
         <div className="relative flex-1 max-w-md">
-          <Search className="h-3.5 w-3.5 text-[#D6B8C0] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-3.5 w-3.5 text-[#6B5B5E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by customer prompt, response text, or IP..."
-            className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+            className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
           />
         </div>
 
@@ -138,8 +138,8 @@ export function ClientAiConversationInspector() {
               onClick={() => setSelectedMarket(m)}
               className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 selectedMarket === m
-                  ? "bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/40"
-                  : "bg-[#14060A] text-[#D6B8C0] border border-[#4A1828] hover:text-[#FFFFFF]"
+                  ? "bg-[#7C1D32]/15 text-[#7C1D32] border border-[#7C1D32]/40"
+                  : "bg-[#FAF7F2] text-[#6B5B5E] border border-[#E8E0D5] hover:text-[#1F1215]"
               }`}
             >
               {m === "ALL" ? "All Markets" : m === "IN" ? "🇮🇳 India (₹)" : "🇬🇧 UK (£)"}
@@ -151,10 +151,10 @@ export function ClientAiConversationInspector() {
       {/* Conversations Feed Table */}
       <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
         {filtered.length === 0 ? (
-          <div className="py-12 text-center text-xs text-[#D6B8C0] bg-[#14060A]/50 rounded-xl border border-[#4A1828]/60 p-6 space-y-2">
-            <MessageSquare className="h-7 w-7 text-[#D6B8C0]/40 mx-auto" />
-            <div className="font-semibold text-[#FFFFFF]">No Customer Conversations Yet</div>
-            <p className="max-w-md mx-auto text-xs text-[#D6B8C0]">
+          <div className="py-12 text-center text-xs text-[#6B5B5E] bg-[#FAF7F2]/50 rounded-xl border border-[#E8E0D5]/60 p-6 space-y-2">
+            <MessageSquare className="h-7 w-7 text-[#6B5B5E]/40 mx-auto" />
+            <div className="font-semibold text-[#1F1215]">No Customer Conversations Yet</div>
+            <p className="max-w-md mx-auto text-xs text-[#6B5B5E]">
               Every customer message typed into the Nocturne AI assistant will record here immediately with full user prompt, AI reply, products recommended, and IP address.
             </p>
           </div>
@@ -163,7 +163,7 @@ export function ClientAiConversationInspector() {
             <div
               key={item.id}
               onClick={() => setActiveModalItem(item)}
-              className="p-3.5 rounded-xl bg-[#14060A]/80 border border-[#4A1828]/80 hover:border-[#F59E0B]/50 hover:bg-[#2B0B16]/20 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs group"
+              className="p-3.5 rounded-xl bg-[#FAF7F2]/80 border border-[#E8E0D5]/80 hover:border-[#7C1D32]/50 hover:bg-[#FFFFFF]/20 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs group"
             >
               <div className="space-y-1.5 min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -176,28 +176,28 @@ export function ClientAiConversationInspector() {
                   >
                     {item.market === "GB" ? "🇬🇧 UK (£)" : "🇮🇳 India (₹)"}
                   </span>
-                  <span className="font-semibold text-[#FFFFFF] flex items-center gap-1.5">
-                    <User className="h-3 w-3 text-[#F59E0B]" />
+                  <span className="font-semibold text-[#1F1215] flex items-center gap-1.5">
+                    <User className="h-3 w-3 text-[#7C1D32]" />
                     <span className="truncate max-w-[180px]">{item.actor}</span>
                   </span>
                   {item.ip && (
-                    <span className="font-mono text-[10px] text-[#D6B8C0] bg-[#2B0B16]/40 px-1.5 py-0.2 rounded border border-[#4A1828]/60">
+                    <span className="font-mono text-[10px] text-[#6B5B5E] bg-[#FFFFFF]/40 px-1.5 py-0.2 rounded border border-[#E8E0D5]/60">
                       IP: {item.ip}
                     </span>
                   )}
-                  <span className="text-[10px] text-[#D6B8C0] ml-auto">
+                  <span className="text-[10px] text-[#6B5B5E] ml-auto">
                     {new Date(item.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                   </span>
                 </div>
 
                 {/* Customer Prompt */}
-                <div className="text-xs text-[#F59E0B] font-medium flex items-start gap-1.5">
-                  <span className="font-bold shrink-0 text-[#FFFFFF]">User:</span>
+                <div className="text-xs text-[#7C1D32] font-medium flex items-start gap-1.5">
+                  <span className="font-bold shrink-0 text-[#1F1215]">User:</span>
                   <span className="truncate max-w-xl">&ldquo;{item.query}&rdquo;</span>
                 </div>
 
                 {/* AI Snippet */}
-                <div className="text-[11px] text-[#D6B8C0] truncate max-w-2xl">
+                <div className="text-[11px] text-[#6B5B5E] truncate max-w-2xl">
                   <span className="text-[#A855F7] font-semibold">Nocturne: </span>
                   {item.reply.replace(/\*\*/g, "").slice(0, 120)}...
                 </div>
@@ -205,7 +205,7 @@ export function ClientAiConversationInspector() {
 
               <div className="flex items-center gap-2 shrink-0 justify-end">
                 {item.productsRecommended && item.productsRecommended.length > 0 && (
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/30 font-semibold">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#FFFFFF] text-[#7C1D32] border border-[#7C1D32]/30 font-semibold">
                     {item.productsRecommended.length} Product{item.productsRecommended.length > 1 ? "s" : ""}
                   </span>
                 )}
@@ -220,7 +220,7 @@ export function ClientAiConversationInspector() {
                     {item.feedback === "helpful" ? <ThumbsUp className="h-2.5 w-2.5" /> : <ThumbsDown className="h-2.5 w-2.5" />}
                   </span>
                 )}
-                <div className="p-1 rounded text-[#D6B8C0] group-hover:text-[#F59E0B] transition-colors">
+                <div className="p-1 rounded text-[#6B5B5E] group-hover:text-[#7C1D32] transition-colors">
                   <Eye className="h-4 w-4" />
                 </div>
               </div>
@@ -231,14 +231,14 @@ export function ClientAiConversationInspector() {
 
       {/* Detailed Modal Inspector */}
       {activeModalItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14060A]/80 backdrop-blur-md">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#0C131C] border border-[#4A1828] p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#4A1828] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FAF7F2]/80 backdrop-blur-md">
+          <div className="w-full max-w-2xl rounded-2xl bg-[#0C131C] border border-[#E8E0D5] p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-3">
               <div className="flex items-center gap-2.5">
                 <CreepyAttractiveBotIcon size="sm" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#FFFFFF]">Customer Conversation Details</h3>
-                  <div className="text-[10px] text-[#D6B8C0] font-mono">
+                  <h3 className="text-sm font-bold text-[#1F1215]">Customer Conversation Details</h3>
+                  <div className="text-[10px] text-[#6B5B5E] font-mono">
                     Session: {activeModalItem.sessionId} • {new Date(activeModalItem.timestamp).toLocaleString()}
                   </div>
                 </div>
@@ -246,7 +246,7 @@ export function ClientAiConversationInspector() {
               <button
                 type="button"
                 onClick={() => setActiveModalItem(null)}
-                className="p-1.5 rounded-lg text-[#D6B8C0] hover:text-[#FFFFFF] hover:bg-[#2B0B16]"
+                className="p-1.5 rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -254,33 +254,33 @@ export function ClientAiConversationInspector() {
 
             {/* Meta Tags */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-              <div className="p-2 rounded-lg bg-[#14060A] border border-[#4A1828]/60">
-                <span className="text-[#D6B8C0] block text-[10px]">Actor / Email</span>
-                <strong className="text-[#FFFFFF] truncate block">{activeModalItem.actor}</strong>
+              <div className="p-2 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]/60">
+                <span className="text-[#6B5B5E] block text-[10px]">Actor / Email</span>
+                <strong className="text-[#1F1215] truncate block">{activeModalItem.actor}</strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#14060A] border border-[#4A1828]/60">
-                <span className="text-[#D6B8C0] block text-[10px]">Client IP</span>
-                <strong className="text-[#F59E0B] font-mono block">{activeModalItem.ip || "127.0.0.1"}</strong>
+              <div className="p-2 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]/60">
+                <span className="text-[#6B5B5E] block text-[10px]">Client IP</span>
+                <strong className="text-[#7C1D32] font-mono block">{activeModalItem.ip || "127.0.0.1"}</strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#14060A] border border-[#4A1828]/60">
-                <span className="text-[#D6B8C0] block text-[10px]">Storefront Market</span>
+              <div className="p-2 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]/60">
+                <span className="text-[#6B5B5E] block text-[10px]">Storefront Market</span>
                 <strong className="text-emerald-400 block">
                   {activeModalItem.market === "GB" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}
                 </strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#14060A] border border-[#4A1828]/60">
-                <span className="text-[#D6B8C0] block text-[10px]">Engine</span>
+              <div className="p-2 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5]/60">
+                <span className="text-[#6B5B5E] block text-[10px]">Engine</span>
                 <strong className="text-[#A855F7] font-mono block">{activeModalItem.provider}</strong>
               </div>
             </div>
 
             {/* Exact Customer Prompt */}
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-[#F59E0B] flex items-center gap-1.5">
+              <div className="text-xs font-bold text-[#7C1D32] flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5" />
                 <span>Exact Customer Prompt:</span>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#14060A] border border-[#F59E0B]/40 text-xs text-[#FFFFFF] font-medium leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#7C1D32]/40 text-xs text-[#1F1215] font-medium leading-relaxed">
                 {activeModalItem.query}
               </div>
             </div>
@@ -291,7 +291,7 @@ export function ClientAiConversationInspector() {
                 <Sparkles className="h-3.5 w-3.5 text-[#A855F7]" />
                 <span>Nocturne AI Response:</span>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#E2E8F0] whitespace-pre-wrap leading-relaxed font-sans">
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#E2E8F0] whitespace-pre-wrap leading-relaxed font-sans">
                 {activeModalItem.reply}
               </div>
             </div>
@@ -304,10 +304,10 @@ export function ClientAiConversationInspector() {
                   {activeModalItem.productsRecommended.map((p) => (
                     <div
                       key={p.id}
-                      className="p-2.5 rounded-lg bg-[#2B0B16]/40 border border-[#4A1828] flex items-center justify-between"
+                      className="p-2.5 rounded-lg bg-[#FFFFFF]/40 border border-[#E8E0D5] flex items-center justify-between"
                     >
-                      <span className="text-[#FFFFFF] font-medium truncate">{p.name}</span>
-                      <span className="text-[#F59E0B] font-bold shrink-0">{p.price}</span>
+                      <span className="text-[#1F1215] font-medium truncate">{p.name}</span>
+                      <span className="text-[#7C1D32] font-bold shrink-0">{p.price}</span>
                     </div>
                   ))}
                 </div>

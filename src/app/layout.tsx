@@ -149,7 +149,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#14060A] text-[#FDFBF7] selection:bg-[#F59E0B] selection:text-[#14060A]">
+      <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#1F1215] selection:bg-[#7C1D32] selection:text-[#FAF7F2]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootStructuredData) }}

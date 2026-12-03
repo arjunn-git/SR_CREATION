@@ -177,12 +177,12 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-8 rounded-2xl bg-[#2B0B16]/50 border border-[#4A1828] shadow-2xl backdrop-blur-sm">
+    <div className="w-full max-w-md mx-auto p-8 rounded-2xl bg-[#FFFFFF]/50 border border-[#E8E0D5] shadow-2xl backdrop-blur-sm">
       {/* Step 1: Email Form */}
       {step === "input" ? (
         <form onSubmit={handleSendCode} className="space-y-6">
           {/* Segmented Mode Switcher */}
-          <div className="flex p-1 rounded-xl bg-[#14060A] border border-[#4A1828]">
+          <div className="flex p-1 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5]">
             <button
               type="button"
               onClick={() => {
@@ -193,8 +193,8 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
               }}
               className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all ${
                 currentMode === "login"
-                  ? "bg-[#2B0B16] text-[#F59E0B] shadow-sm shadow-[#F59E0B]/10 border border-[#F59E0B]/30"
-                  : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                  ? "bg-[#FFFFFF] text-[#7C1D32] shadow-sm shadow-[#7C1D32]/10 border border-[#7C1D32]/30"
+                  : "text-[#6B5B5E] hover:text-[#1F1215]"
               }`}
             >
               Sign In
@@ -209,8 +209,8 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
               }}
               className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all ${
                 currentMode === "signup"
-                  ? "bg-[#2B0B16] text-[#F59E0B] shadow-sm shadow-[#F59E0B]/10 border border-[#F59E0B]/30"
-                  : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                  ? "bg-[#FFFFFF] text-[#7C1D32] shadow-sm shadow-[#7C1D32]/10 border border-[#7C1D32]/30"
+                  : "text-[#6B5B5E] hover:text-[#1F1215]"
               }`}
             >
               Create Account
@@ -218,10 +218,10 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           </div>
 
           <div className="text-center space-y-1.5 mb-6">
-            <h2 className="text-2xl font-extrabold text-[#FFFFFF] tracking-tight">
+            <h2 className="text-2xl font-extrabold text-[#1F1215] tracking-tight">
               {currentMode === "signup" ? "Create Shri Radha Creation Account" : "Welcome Back"}
             </h2>
-            <p className="text-xs text-[#D6B8C0]">
+            <p className="text-xs text-[#6B5B5E]">
               {currentMode === "signup"
                 ? "Passwordless access for customers in India & the UK."
                 : "Enter your registered email for an instant verification code."}
@@ -243,7 +243,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                     setIsAccountNotFound(false);
                     setIsAccountAlreadyExists(false);
                   }}
-                  className="self-start text-[#F59E0B] hover:underline font-semibold text-xs ml-6"
+                  className="self-start text-[#7C1D32] hover:underline font-semibold text-xs ml-6"
                 >
                   Create an account with this email →
                 </button>
@@ -257,7 +257,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                     setIsAccountNotFound(false);
                     setIsAccountAlreadyExists(false);
                   }}
-                  className="self-start text-[#F59E0B] hover:underline font-semibold text-xs ml-6"
+                  className="self-start text-[#7C1D32] hover:underline font-semibold text-xs ml-6"
                 >
                   Sign in with this email →
                 </button>
@@ -268,7 +268,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           {/* Full Name (Signup only) */}
           {currentMode === "signup" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+              <label className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
                 Full Name
               </label>
               <input
@@ -277,14 +277,14 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Alex Sharma"
-                className="w-full h-12 px-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-sm text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B] transition-colors"
+                className="w-full h-12 px-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-sm text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32] transition-colors"
               />
             </div>
           )}
 
           {/* Email input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+            <label className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
               Email Address
             </label>
             <div className="relative">
@@ -294,30 +294,30 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#14060A] border border-[#4A1828] text-sm text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B] transition-colors"
+                className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-sm text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32] transition-colors"
               />
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D6B8C0]" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B5B5E]" />
             </div>
           </div>
 
           {/* Signup Checkboxes */}
           {currentMode === "signup" && (
-            <div className="space-y-3 pt-2 text-xs text-[#D6B8C0]">
+            <div className="space-y-3 pt-2 text-xs text-[#6B5B5E]">
               {/* Terms (Required) */}
               <label className="flex items-start gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={acceptTerms}
                   onChange={(e) => setAcceptTerms(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-[#4A1828] bg-[#14060A] text-[#F59E0B] focus:ring-0"
+                  className="mt-0.5 h-4 w-4 rounded border-[#E8E0D5] bg-[#FAF7F2] text-[#7C1D32] focus:ring-0"
                 />
                 <span className="leading-relaxed">
                   I agree to the{" "}
-                  <Link href="/terms" className="text-[#F59E0B] hover:underline" target="_blank">
+                  <Link href="/terms" className="text-[#7C1D32] hover:underline" target="_blank">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
-                  <Link href="/privacy" className="text-[#F59E0B] hover:underline" target="_blank">
+                  <Link href="/privacy" className="text-[#7C1D32] hover:underline" target="_blank">
                     Privacy Policy
                   </Link>
                   . <span className="text-red-400">*</span>
@@ -330,7 +330,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                   type="checkbox"
                   checked={marketingConsent}
                   onChange={(e) => setMarketingConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-[#4A1828] bg-[#14060A] text-[#F59E0B] focus:ring-0"
+                  className="mt-0.5 h-4 w-4 rounded border-[#E8E0D5] bg-[#FAF7F2] text-[#7C1D32] focus:ring-0"
                 />
                 <span className="leading-relaxed">
                   Keep me updated on exclusive flagship releases, dual-market shipping promotions,
@@ -344,7 +344,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#F59E0B]/10 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -359,10 +359,10 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           {/* Divider */}
           <div className="relative py-2">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#4A1828]" />
+              <div className="w-full border-t border-[#E8E0D5]" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase tracking-wider text-[#D6B8C0]">
-              <span className="bg-[#2B0B16] px-3">or continue with</span>
+            <div className="relative flex justify-center text-xs uppercase tracking-wider text-[#6B5B5E]">
+              <span className="bg-[#FFFFFF] px-3">or continue with</span>
             </div>
           </div>
 
@@ -370,7 +370,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           <SocialAuthButtons />
 
           {/* Switch Mode Link */}
-          <div className="text-center pt-2 text-xs text-[#D6B8C0]">
+          <div className="text-center pt-2 text-xs text-[#6B5B5E]">
             {currentMode === "signup" ? (
               <span>
                 Already have an account?{" "}
@@ -382,7 +382,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                     setIsAccountNotFound(false);
                     setIsAccountAlreadyExists(false);
                   }}
-                  className="text-[#F59E0B] font-semibold hover:underline"
+                  className="text-[#7C1D32] font-semibold hover:underline"
                 >
                   Log in with Email OTP
                 </button>
@@ -398,7 +398,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                     setIsAccountNotFound(false);
                     setIsAccountAlreadyExists(false);
                   }}
-                  className="text-[#F59E0B] font-semibold hover:underline"
+                  className="text-[#7C1D32] font-semibold hover:underline"
                 >
                   Create Shri Radha Creation Account
                 </button>
@@ -410,21 +410,21 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
         /* Step 2: Branded OTP Verification Screen */
         <form onSubmit={handleVerifyOtp} className="space-y-6">
           <div className="text-center space-y-2 mb-6">
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#14060A] border border-[#4A1828] flex items-center justify-center text-[#F59E0B] shadow-inner mb-3">
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center text-[#7C1D32] shadow-inner mb-3">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <h2 className="text-2xl font-extrabold text-[#FFFFFF] tracking-tight">
+            <h2 className="text-2xl font-extrabold text-[#1F1215] tracking-tight">
               Check your email
             </h2>
-            <p className="text-xs text-[#D6B8C0]">
+            <p className="text-xs text-[#6B5B5E]">
               We have dispatched your authentication email to:
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14060A] border border-[#4A1828] text-xs font-mono text-[#F59E0B]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#7C1D32]">
               <span>{maskEmail(email)}</span>
               <button
                 type="button"
                 onClick={() => setStep("input")}
-                className="text-[#D6B8C0] hover:text-[#FFFFFF] ml-1"
+                className="text-[#6B5B5E] hover:text-[#1F1215] ml-1"
                 title="Edit email"
               >
                 <Edit2 className="h-3 w-3" />
@@ -443,13 +443,13 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
               </p>
             </div>
           ) : (
-            <div className="p-4 rounded-2xl bg-[#14060A] border border-[#F59E0B]/30 text-xs text-[#D6B8C0] space-y-2">
-              <div className="font-semibold text-[#FFFFFF] flex items-center gap-1.5 text-xs">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#7C1D32]/30 text-xs text-[#6B5B5E] space-y-2">
+              <div className="font-semibold text-[#1F1215] flex items-center gap-1.5 text-xs">
+                <Sparkles className="h-3.5 w-3.5 text-[#7C1D32]" />
                 <span>Numeric OTP Verification:</span>
               </div>
-              <p className="text-[11px] text-[#D6B8C0] leading-relaxed">
-                Please enter the <strong className="text-[#F59E0B]">numeric verification code</strong> from your email below. The code expires in 10 minutes.
+              <p className="text-[11px] text-[#6B5B5E] leading-relaxed">
+                Please enter the <strong className="text-[#7C1D32]">numeric verification code</strong> from your email below. The code expires in 10 minutes.
               </p>
             </div>
           )}
@@ -463,7 +463,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
 
           {/* Numeric OTP Input (6 digits) */}
           <div className="py-1">
-            <div className="text-center text-[11px] text-[#FFFFFF] mb-2 font-semibold">
+            <div className="text-center text-[11px] text-[#1F1215] mb-2 font-semibold">
               Enter Verification Code:
             </div>
             <OtpInput
@@ -479,7 +479,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           <button
             type="submit"
             disabled={isLoading || otpCode.length !== 6}
-            className="w-full h-12 rounded-xl bg-[#F59E0B] text-[#14060A] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#F59E0B]/10 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -492,11 +492,11 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           </button>
 
           {/* Resend & Edit Email Controls */}
-          <div className="flex items-center justify-between pt-2 text-xs text-[#D6B8C0] border-t border-[#4A1828]/60">
+          <div className="flex items-center justify-between pt-2 text-xs text-[#6B5B5E] border-t border-[#E8E0D5]/60">
             <button
               type="button"
               onClick={() => setStep("input")}
-              className="hover:text-[#FFFFFF] transition-colors"
+              className="hover:text-[#1F1215] transition-colors"
             >
               ← Edit Email
             </button>
@@ -509,7 +509,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                   type="button"
                   onClick={handleResend}
                   disabled={isLoading}
-                  className="text-[#F59E0B] font-semibold hover:underline"
+                  className="text-[#7C1D32] font-semibold hover:underline"
                 >
                   Resend Verification Code
                 </button>

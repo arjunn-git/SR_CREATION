@@ -166,7 +166,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -180,12 +180,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <main className="flex-1 py-10 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs text-[#D6B8C0] mb-8">
-            <Link href="/" className="hover:text-[#FFFFFF] transition-colors">
+          <div className="flex items-center gap-2 text-xs text-[#6B5B5E] mb-8">
+            <Link href="/" className="hover:text-[#1F1215] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/products" className="hover:text-[#FFFFFF] transition-colors">
+            <Link href="/products" className="hover:text-[#1F1215] transition-colors">
               Products
             </Link>
             {product.category && (
@@ -193,14 +193,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <span>/</span>
                 <Link
                   href={`/categories/${product.category.slug}`}
-                  className="hover:text-[#FFFFFF] transition-colors"
+                  className="hover:text-[#1F1215] transition-colors"
                 >
                   {product.category.name}
                 </Link>
               </>
             )}
             <span>/</span>
-            <span className="text-[#F59E0B] truncate max-w-xs">{product.name}</span>
+            <span className="text-[#7C1D32] truncate max-w-xs">{product.name}</span>
           </div>
 
           <ProductDetailView product={product} relatedProducts={related} />

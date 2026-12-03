@@ -65,46 +65,46 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
   return (
     <>
       {/* Header & Breadcrumb */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#4A1828] pb-8 mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E8E0D5] pb-8 mb-8">
         <div>
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#D6B8C0] mb-2 font-medium">
-            <Link href="/" className="hover:text-[#FFFFFF] transition-colors">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B5B5E] mb-2 font-medium">
+            <Link href="/" className="hover:text-[#1F1215] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#F59E0B]">Products</span>
+            <span className="text-[#7C1D32]">Products</span>
             {currentCategory && (
               <>
                 <span>/</span>
-                <span className="text-[#FFFFFF] capitalize">
+                <span className="text-[#1F1215] capitalize">
                   {currentCategory.replace("-", " ")}
                 </span>
               </>
             )}
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFFFFF] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1F1215] tracking-tight">
             {currentCategory
               ? categories.find((c) => c.slug === currentCategory)?.name || "Category Products"
               : "All Engineered Products"}
           </h1>
-          <p className="text-sm sm:text-base text-[#D6B8C0] mt-2 max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#6B5B5E] mt-2 max-w-xl leading-relaxed">
             Precision-engineered essentials available for on-demand dispatch across India (INR ₹)
             and the United Kingdom (GBP £).
           </p>
         </div>
 
         <div className="mt-6 md:mt-0 flex flex-col sm:flex-row sm:items-center gap-3">
-          <span className="text-xs sm:text-sm text-[#D6B8C0] font-medium">
-            Showing <strong className="text-[#FFFFFF]">{products.length}</strong> items
+          <span className="text-xs sm:text-sm text-[#6B5B5E] font-medium">
+            Showing <strong className="text-[#1F1215]">{products.length}</strong> items
           </span>
 
-          <div className="flex items-center gap-1.5 bg-[#2B0B16] border border-[#4A1828] p-1 rounded-xl text-xs sm:text-sm">
+          <div className="flex items-center gap-1.5 bg-[#FFFFFF] border border-[#E8E0D5] p-1 rounded-xl text-xs sm:text-sm">
             <Link
               href={`/products?${currentCategory ? `category=${currentCategory}&` : ""}sort=featured`}
               className={`px-3 py-1.5 rounded-lg transition-all font-medium ${
                 currentSort === "featured"
-                  ? "bg-[#F59E0B] text-[#14060A] font-bold"
-                  : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                  ? "bg-[#7C1D32] text-[#FAF7F2] font-bold"
+                  : "text-[#6B5B5E] hover:text-[#1F1215]"
               }`}
             >
               Featured
@@ -113,8 +113,8 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
               href={`/products?${currentCategory ? `category=${currentCategory}&` : ""}sort=price-asc`}
               className={`px-3 py-1.5 rounded-lg transition-all font-medium ${
                 currentSort === "price-asc"
-                  ? "bg-[#F59E0B] text-[#14060A] font-bold"
-                  : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                  ? "bg-[#7C1D32] text-[#FAF7F2] font-bold"
+                  : "text-[#6B5B5E] hover:text-[#1F1215]"
               }`}
             >
               Price: Low ↑
@@ -123,8 +123,8 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
               href={`/products?${currentCategory ? `category=${currentCategory}&` : ""}sort=price-desc`}
               className={`px-3 py-1.5 rounded-lg transition-all font-medium ${
                 currentSort === "price-desc"
-                  ? "bg-[#F59E0B] text-[#14060A] font-bold"
-                  : "text-[#D6B8C0] hover:text-[#FFFFFF]"
+                  ? "bg-[#7C1D32] text-[#FAF7F2] font-bold"
+                  : "text-[#6B5B5E] hover:text-[#1F1215]"
               }`}
             >
               Price: High ↓
@@ -139,8 +139,8 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
           href={`/products${currentSort !== "featured" ? `?sort=${currentSort}` : ""}`}
           className={`px-4 py-2 rounded-xl font-medium transition-all shrink-0 ${
             !currentCategory
-              ? "bg-[#F59E0B] text-[#14060A] font-bold shadow-sm shadow-[#F59E0B]/20"
-              : "bg-[#2B0B16] text-[#D6B8C0] hover:text-[#FFFFFF] border border-[#4A1828]"
+              ? "bg-[#7C1D32] text-[#FAF7F2] font-bold shadow-sm shadow-[#7C1D32]/20"
+              : "bg-[#FFFFFF] text-[#6B5B5E] hover:text-[#1F1215] border border-[#E8E0D5]"
           }`}
         >
           All Categories
@@ -151,8 +151,8 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
             href={`/products?category=${cat.slug}${currentSort !== "featured" ? `&sort=${currentSort}` : ""}`}
             className={`px-4 py-2 rounded-xl font-medium transition-all shrink-0 ${
               currentCategory === cat.slug
-                ? "bg-[#F59E0B] text-[#14060A] font-bold shadow-sm shadow-[#F59E0B]/20"
-                : "bg-[#2B0B16] text-[#D6B8C0] hover:text-[#FFFFFF] border border-[#4A1828]"
+                ? "bg-[#7C1D32] text-[#FAF7F2] font-bold shadow-sm shadow-[#7C1D32]/20"
+                : "bg-[#FFFFFF] text-[#6B5B5E] hover:text-[#1F1215] border border-[#E8E0D5]"
             }`}
           >
             {cat.name}
@@ -162,15 +162,15 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
 
       {/* Product Grid */}
       {products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-[#4A1828] rounded-2xl bg-[#2B0B16]/20">
-          <PackageOpen className="h-12 w-12 text-[#D6B8C0] mb-4" />
-          <h3 className="text-lg font-bold text-[#FFFFFF]">No Products Found</h3>
-          <p className="text-xs text-[#D6B8C0] max-w-sm mt-1">
+        <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-[#E8E0D5] rounded-2xl bg-[#FFFFFF]/20">
+          <PackageOpen className="h-12 w-12 text-[#6B5B5E] mb-4" />
+          <h3 className="text-lg font-bold text-[#1F1215]">No Products Found</h3>
+          <p className="text-xs text-[#6B5B5E] max-w-sm mt-1">
             No active products match this category selection.
           </p>
           <Link
             href="/products"
-            className="mt-6 px-6 py-2.5 rounded-lg bg-[#2B0B16] text-[#F59E0B] border border-[#4A1828] text-xs font-semibold hover:border-[#F59E0B]"
+            className="mt-6 px-6 py-2.5 rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] text-xs font-semibold hover:border-[#7C1D32]"
           >
             Reset Filters
           </Link>
@@ -188,14 +188,14 @@ async function ProductsList({ searchParams }: ProductsPageProps) {
 
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <Header />
 
       <main className="flex-1 py-12 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <Suspense
             fallback={
-              <div className="py-20 text-center text-xs text-[#D6B8C0] animate-pulse">
+              <div className="py-20 text-center text-xs text-[#6B5B5E] animate-pulse">
                 Loading Shri Radha Creation catalog...
               </div>
             }

@@ -92,14 +92,14 @@ export function OneStoreLogo({
       // Elegant SVG loading arc with restrained motion
       return (
         <div
-          className={`relative ${sizeStyles.box} bg-[#14060A] border border-[#F59E0B]/40 flex items-center justify-center shadow-inner overflow-hidden`}
+          className={`relative ${sizeStyles.box} bg-[#FAF7F2] border border-[#7C1D32]/40 flex items-center justify-center shadow-inner overflow-hidden`}
         >
           {/* Subtle glowing backdrop */}
-          <div className="absolute inset-0 bg-[#F59E0B]/10 blur-sm rounded-full pointer-events-none" />
+          <div className="absolute inset-0 bg-[#7C1D32]/10 blur-sm rounded-full pointer-events-none" />
 
           {/* Restrained rotating arc spinner */}
           <svg
-            className="w-3/5 h-3/5 text-[#F59E0B] motion-safe:animate-[spin_2.5s_linear_infinite] motion-reduce:animate-none"
+            className="w-3/5 h-3/5 text-[#7C1D32] motion-safe:animate-[spin_2.5s_linear_infinite] motion-reduce:animate-none"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -128,7 +128,7 @@ export function OneStoreLogo({
       if (state === "security") {
         return (
           <div
-            className={`${sizeStyles.box} bg-[#2B0B16] border border-[#F59E0B]/50 text-[#F59E0B] flex items-center justify-center shadow-md`}
+            className={`${sizeStyles.box} bg-[#FFFFFF] border border-[#7C1D32]/50 text-[#7C1D32] flex items-center justify-center shadow-md`}
           >
             <ShieldCheck className={`${sizeStyles.icon} stroke-[2.2]`} />
           </div>
@@ -157,7 +157,7 @@ export function OneStoreLogo({
     // Default & Primary: Official S R Creation / Shri Radha Creation brand mark
     return (
       <div
-        className={`${sizeStyles.box} bg-[#2B0B16] border border-[#4A1828] text-[#F59E0B] flex items-center justify-center shadow-md group-hover:border-[#F59E0B]/70 transition-colors`}
+        className={`${sizeStyles.box} bg-[#FFFFFF] border border-[#E8E0D5] text-[#7C1D32] flex items-center justify-center shadow-md group-hover:border-[#7C1D32]/70 transition-colors`}
       >
         <ShoppingBag className={`${sizeStyles.icon} stroke-[2.2]`} />
       </div>
@@ -173,8 +173,8 @@ export function OneStoreLogo({
     if (layout === "stacked") {
       return (
         <div className="flex flex-col text-left leading-none">
-          <span className={`${sizeStyles.textOne} text-[#FFFFFF]`}>SHRI RADHA</span>
-          <span className={`${sizeStyles.textStore} text-[#F59E0B] mt-0.5`}>CREATION</span>
+          <span className={`${sizeStyles.textOne} text-[#1F1215]`}>SHRI RADHA</span>
+          <span className={`${sizeStyles.textStore} text-[#7C1D32] mt-0.5`}>CREATION</span>
         </div>
       );
     }
@@ -182,11 +182,11 @@ export function OneStoreLogo({
     // Default horizontal layout
     return (
       <div className="flex items-center gap-1.5 leading-none">
-        <span className={`${sizeStyles.singleLine} text-[#FFFFFF]`}>
-          SHRI RADHA <span className="text-[#F59E0B]">CREATION</span>
+        <span className={`${sizeStyles.singleLine} text-[#1F1215]`}>
+          SHRI RADHA <span className="text-[#7C1D32]">CREATION</span>
         </span>
         {badge && (
-          <span className="px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 text-[10px] font-extrabold uppercase tracking-wider ml-1">
+          <span className="px-2 py-0.5 rounded-full bg-[#7C1D32]/15 text-[#7C1D32] border border-[#7C1D32]/30 text-[10px] font-extrabold uppercase tracking-wider ml-1">
             {badge}
           </span>
         )}
@@ -207,7 +207,7 @@ export function OneStoreLogo({
   if (asCard) {
     return (
       <div
-        className={`inline-flex items-center ${sizeStyles.gap} px-4 py-2.5 rounded-2xl bg-[#14060A]/90 border border-[#4A1828] backdrop-blur-md shadow-xl ${className}`}
+        className={`inline-flex items-center ${sizeStyles.gap} px-4 py-2.5 rounded-2xl bg-[#FAF7F2]/90 border border-[#E8E0D5] backdrop-blur-md shadow-xl ${className}`}
       >
         {renderIcon()}
         {renderText()}

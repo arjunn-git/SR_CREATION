@@ -120,7 +120,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#14060A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd) }}
@@ -134,42 +134,42 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <main className="flex-1 py-12 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs text-[#D6B8C0] mb-6">
-            <Link href="/" className="hover:text-[#FFFFFF] transition-colors">
+          <div className="flex items-center gap-2 text-xs text-[#6B5B5E] mb-6">
+            <Link href="/" className="hover:text-[#1F1215] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/categories" className="hover:text-[#FFFFFF] transition-colors">
+            <Link href="/categories" className="hover:text-[#1F1215] transition-colors">
               Categories
             </Link>
             <span>/</span>
-            <span className="text-[#F59E0B]">{category.name}</span>
+            <span className="text-[#7C1D32]">{category.name}</span>
           </div>
 
           {/* Department Header */}
-          <div className="border-b border-[#4A1828] pb-8 mb-10">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-[#FFFFFF] tracking-tight">
+          <div className="border-b border-[#E8E0D5] pb-8 mb-10">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-[#1F1215] tracking-tight">
               {category.name}
             </h1>
-            <p className="text-xs md:text-sm text-[#D6B8C0] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-[#6B5B5E] mt-2 max-w-2xl leading-relaxed">
               {category.description}
             </p>
-            <div className="mt-4 text-xs text-[#F59E0B]">
+            <div className="mt-4 text-xs text-[#7C1D32]">
               {products.length} {products.length === 1 ? "model" : "models"} currently available
             </div>
           </div>
 
           {/* Product grid */}
           {products.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-[#4A1828] rounded-xl bg-[#2B0B16]/20">
-              <PackageOpen className="h-10 w-10 text-[#D6B8C0] mb-3" />
-              <h3 className="text-base font-bold text-[#FFFFFF]">Department Empty</h3>
-              <p className="text-xs text-[#D6B8C0] mt-1">
+            <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-[#E8E0D5] rounded-xl bg-[#FFFFFF]/20">
+              <PackageOpen className="h-10 w-10 text-[#6B5B5E] mb-3" />
+              <h3 className="text-base font-bold text-[#1F1215]">Department Empty</h3>
+              <p className="text-xs text-[#6B5B5E] mt-1">
                 New inventory is actively being stocked for this department.
               </p>
               <Link
                 href="/products"
-                className="mt-4 px-4 py-2 rounded-lg bg-[#2B0B16] text-[#F59E0B] text-xs font-semibold border border-[#4A1828]"
+                className="mt-4 px-4 py-2 rounded-lg bg-[#FFFFFF] text-[#7C1D32] text-xs font-semibold border border-[#E8E0D5]"
               >
                 View All Products
               </Link>

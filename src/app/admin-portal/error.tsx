@@ -27,7 +27,7 @@ export default function AdminPortalError({
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg bg-[#2B0B16]/50 border border-[#4A1828] rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl text-center space-y-6">
+      <div className="w-full max-w-lg bg-[#FFFFFF]/50 border border-[#E8E0D5] rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl text-center space-y-6">
         <div className="h-16 w-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
           <AlertTriangle className="h-8 w-8" />
         </div>
@@ -37,22 +37,22 @@ export default function AdminPortalError({
             <ShieldAlert className="h-3.5 w-3.5" />
             <span>Operations Center Safeguard</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#FFFFFF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-[#1F1215] tracking-tight">
             Dashboard View Interrupted
           </h1>
-          <p className="text-xs text-[#D6B8C0] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-[#6B5B5E] max-w-md mx-auto leading-relaxed">
             The administrative command center caught an unexpected rendering state. The application remains fully secure and operational.
           </p>
         </div>
 
         {error.message && (
-          <div className="p-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-left text-xs font-mono text-amber-200/80 break-all overflow-x-auto max-h-32">
-            <span className="text-[#D6B8C0] font-sans block mb-1 font-semibold uppercase text-[10px]">
+          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-left text-xs font-mono text-amber-200/80 break-all overflow-x-auto max-h-32">
+            <span className="text-[#6B5B5E] font-sans block mb-1 font-semibold uppercase text-[10px]">
               Diagnostic Trace:
             </span>
             {error.message}
             {error.digest && (
-              <span className="block text-[10px] text-[#D6B8C0] mt-1 font-mono">
+              <span className="block text-[10px] text-[#6B5B5E] mt-1 font-mono">
                 Digest: {error.digest}
               </span>
             )}
@@ -63,7 +63,7 @@ export default function AdminPortalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#FFFFFF] text-[#14060A] font-bold text-xs transition-all shadow-lg shadow-[#F59E0B]/10 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 flex items-center justify-center gap-2"
           >
             <RefreshCw className="h-4 w-4" />
             <span>Recover Operations</span>
@@ -71,7 +71,7 @@ export default function AdminPortalError({
 
           <Link
             href="/admin-portal/orders"
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#2B0B16] hover:bg-[#F59E0B] hover:text-[#14060A] text-[#F59E0B] border border-[#4A1828] font-semibold text-xs transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#7C1D32] hover:text-[#FAF7F2] text-[#7C1D32] border border-[#E8E0D5] font-semibold text-xs transition-all flex items-center justify-center gap-2"
           >
             <LayoutDashboard className="h-4 w-4" />
             <span>Open Orders Console</span>

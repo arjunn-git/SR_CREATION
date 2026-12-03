@@ -137,9 +137,9 @@ export function CustomDropdown({
         <div className="flex items-center justify-between">
           <label
             htmlFor={id}
-            className="text-[#FFFFFF] uppercase tracking-wider font-semibold text-[11px]"
+            className="text-[#1F1215] uppercase tracking-wider font-semibold text-[11px]"
           >
-            {label} {required && <span className="text-[#F59E0B]">*</span>}
+            {label} {required && <span className="text-[#7C1D32]">*</span>}
           </label>
         </div>
       )}
@@ -153,31 +153,31 @@ export function CustomDropdown({
           onKeyDown={handleKeyDown}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          className={`w-full h-11 px-3.5 rounded-xl bg-[#14060A] hover:bg-[#2B0B16]/40 border ${
-            isOpen ? "border-[#F59E0B] ring-1 ring-[#F59E0B]/40" : "border-[#4A1828]"
-          } hover:border-[#F59E0B]/60 text-xs text-left text-[#FFFFFF] flex items-center justify-between gap-3 transition-all focus:outline-none focus:border-[#F59E0B] disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={`w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FFFFFF]/40 border ${
+            isOpen ? "border-[#7C1D32] ring-1 ring-[#7C1D32]/40" : "border-[#E8E0D5]"
+          } hover:border-[#7C1D32]/60 text-xs text-left text-[#1F1215] flex items-center justify-between gap-3 transition-all focus:outline-none focus:border-[#7C1D32] disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           <div className="flex items-center gap-2.5 min-w-0 flex-1 truncate">
             {selectedOption?.icon ? (
               <span className="shrink-0">{selectedOption.icon}</span>
             ) : leftIcon ? (
-              <span className="shrink-0 text-[#D6B8C0]">{leftIcon}</span>
+              <span className="shrink-0 text-[#6B5B5E]">{leftIcon}</span>
             ) : null}
 
             <div className="min-w-0 truncate">
               {selectedOption ? (
-                <span className="text-[#FFFFFF] font-medium truncate">
+                <span className="text-[#1F1215] font-medium truncate">
                   {selectedOption.label}
                 </span>
               ) : (
-                <span className="text-[#D6B8C0] truncate">{placeholder}</span>
+                <span className="text-[#6B5B5E] truncate">{placeholder}</span>
               )}
             </div>
           </div>
 
           <ChevronDown
-            className={`h-4 w-4 text-[#D6B8C0] transition-transform duration-200 shrink-0 ${
-              isOpen ? "rotate-180 text-[#F59E0B]" : ""
+            className={`h-4 w-4 text-[#6B5B5E] transition-transform duration-200 shrink-0 ${
+              isOpen ? "rotate-180 text-[#7C1D32]" : ""
             }`}
           />
         </button>
@@ -187,13 +187,13 @@ export function CustomDropdown({
           <div
             role="listbox"
             tabIndex={-1}
-            className="absolute left-0 right-0 top-full mt-1.5 z-50 max-h-64 overflow-y-auto rounded-xl bg-[#14060A]/98 backdrop-blur-2xl border border-[#4A1828] shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150 focus:outline-none"
+            className="absolute left-0 right-0 top-full mt-1.5 z-50 max-h-64 overflow-y-auto rounded-xl bg-[#FAF7F2]/98 backdrop-blur-2xl border border-[#E8E0D5] shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150 focus:outline-none"
           >
             {/* Inline search filter if many options */}
             {showSearch && (
-              <div className="p-1 border-b border-[#4A1828]/60 mb-1">
+              <div className="p-1 border-b border-[#E8E0D5]/60 mb-1">
                 <div className="relative">
-                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#D6B8C0]" />
+                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6B5B5E]" />
                   <input
                     ref={searchInputRef}
                     type="text"
@@ -201,13 +201,13 @@ export function CustomDropdown({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="Search options..."
-                    className="w-full h-8 pl-8 pr-7 rounded-lg bg-[#2B0B16]/60 border border-[#4A1828] text-xs text-[#FFFFFF] placeholder:text-[#D6B8C0]/60 focus:outline-none focus:border-[#F59E0B]"
+                    className="w-full h-8 pl-8 pr-7 rounded-lg bg-[#FFFFFF]/60 border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#D6B8C0] hover:text-[#FFFFFF] p-0.5"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B5B5E] hover:text-[#1F1215] p-0.5"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -217,7 +217,7 @@ export function CustomDropdown({
             )}
 
             {filteredOptions.length === 0 ? (
-              <div className="py-4 text-center text-xs text-[#D6B8C0]">
+              <div className="py-4 text-center text-xs text-[#6B5B5E]">
                 No matching options found
               </div>
             ) : (
@@ -235,10 +235,10 @@ export function CustomDropdown({
                     onClick={() => handleSelect(opt.value)}
                     className={`w-full text-left px-3 py-2.5 rounded-lg text-xs transition-colors flex items-center justify-between gap-3 ${
                       isSelected
-                        ? "bg-[#2B0B16] text-[#F59E0B] border border-[#F59E0B]/25"
+                        ? "bg-[#FFFFFF] text-[#7C1D32] border border-[#7C1D32]/25"
                         : isHighlighted
-                        ? "bg-[#2B0B16]/60 text-[#F59E0B]"
-                        : "text-[#FFFFFF] hover:bg-[#2B0B16]/50 hover:text-[#F59E0B]"
+                        ? "bg-[#FFFFFF]/60 text-[#7C1D32]"
+                        : "text-[#1F1215] hover:bg-[#FFFFFF]/50 hover:text-[#7C1D32]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -247,13 +247,13 @@ export function CustomDropdown({
                         <div className="font-medium truncate flex items-center gap-2">
                           <span className="truncate">{opt.label}</span>
                           {opt.badge && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/30 shrink-0">
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shrink-0">
                               {opt.badge}
                             </span>
                           )}
                         </div>
                         {opt.subtitle && (
-                          <div className="text-[11px] text-[#D6B8C0] truncate mt-0.5">
+                          <div className="text-[11px] text-[#6B5B5E] truncate mt-0.5">
                             {opt.subtitle}
                           </div>
                         )}
@@ -261,7 +261,7 @@ export function CustomDropdown({
                     </div>
 
                     {isSelected && (
-                      <Check className="h-4 w-4 text-[#F59E0B] shrink-0" />
+                      <Check className="h-4 w-4 text-[#7C1D32] shrink-0" />
                     )}
                   </button>
                 );
@@ -271,7 +271,7 @@ export function CustomDropdown({
         )}
       </div>
 
-      {helperText && <p className="text-[11px] text-[#D6B8C0]">{helperText}</p>}
+      {helperText && <p className="text-[11px] text-[#6B5B5E]">{helperText}</p>}
     </div>
   );
 }

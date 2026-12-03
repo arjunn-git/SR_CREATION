@@ -272,17 +272,17 @@ export default function AdminPortalNewProductPage() {
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#4A1828] pb-4">
+      <div className="flex items-center justify-between border-b border-[#E8E0D5] pb-4">
         <div className="flex items-center gap-3">
           <Link
             href="/admin-portal/products"
-            className="p-2 rounded-xl bg-[#2B0B16] border border-[#4A1828] text-[#D6B8C0] hover:text-[#FFFFFF] transition-all"
+            className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#1F1215] transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-xl md:text-2xl font-black text-[#FFFFFF]">Create New Product</h1>
-            <p className="text-xs text-[#D6B8C0]">
+            <h1 className="text-xl md:text-2xl font-black text-[#1F1215]">Create New Product</h1>
+            <p className="text-xs text-[#6B5B5E]">
               Publish a new product backed by PostgreSQL database and instant storefront availability.
             </p>
           </div>
@@ -295,7 +295,7 @@ export default function AdminPortalNewProductPage() {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               status === "draft"
                 ? "bg-amber-950/60 border-amber-600 text-amber-300"
-                : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0]"
+                : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
             Draft
@@ -305,8 +305,8 @@ export default function AdminPortalNewProductPage() {
             onClick={() => setStatus("active")}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               status === "active"
-                ? "bg-[#2B0B16] border-[#F59E0B] text-[#F59E0B]"
-                : "bg-[#14060A] border-[#4A1828] text-[#D6B8C0]"
+                ? "bg-[#FFFFFF] border-[#7C1D32] text-[#7C1D32]"
+                : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
             }`}
           >
             Active
@@ -323,55 +323,55 @@ export default function AdminPortalNewProductPage() {
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* 1. General Product Information */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
-          <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-            <Tag className="h-4 w-4 text-[#F59E0B]" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+          <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+            <Tag className="h-4 w-4 text-[#7C1D32]" />
             <span>General Information</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5 md:col-span-2">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Product Name *</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Product Name *</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="e.g. One Acoustic Pro Studio Edition"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">URL Slug *</label>
+              <label className="text-xs font-semibold text-[#1F1215]">URL Slug *</label>
               <input
                 type="text"
                 required
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="e.g. one-acoustic-pro"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-mono text-[#F59E0B] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#7C1D32] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Base SKU *</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Base SKU *</label>
               <input
                 type="text"
                 required
                 value={sku}
                 onChange={(e) => handleSkuChange(e.target.value)}
                 placeholder="e.g. OAP-PRO-001"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-mono text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Category</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Category</label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
               >
                 <option value="">No Category</option>
                 {categories.map((c) => (
@@ -383,34 +383,34 @@ export default function AdminPortalNewProductPage() {
             </div>
 
             <div className="space-y-1.5 flex items-center pt-6">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#FFFFFF]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F1215]">
                 <input
                   type="checkbox"
                   checked={isFeatured}
                   onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="rounded border-[#4A1828] text-[#F59E0B] focus:ring-0"
+                  className="rounded border-[#E8E0D5] text-[#7C1D32] focus:ring-0"
                 />
                 <span>Highlight as Featured Product on Storefront Homepage</span>
               </label>
             </div>
 
             <div className="space-y-1.5 md:col-span-2">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Full Description</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Full Description</label>
               <textarea
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detailed craftsmanship, materials, technical specifications, and key features..."
-                className="w-full p-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
           </div>
         </div>
 
         {/* 2. Media Uploads */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
-          <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-[#F59E0B]" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+          <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+            <ImageIcon className="h-4 w-4 text-[#7C1D32]" />
             <span>Product Media &amp; Imagery</span>
           </h2>
 
@@ -418,7 +418,7 @@ export default function AdminPortalNewProductPage() {
             {images.map((imgUrl, i) => (
               <div
                 key={i}
-                className="relative group rounded-xl overflow-hidden border border-[#4A1828] aspect-square bg-[#14060A]"
+                className="relative group rounded-xl overflow-hidden border border-[#E8E0D5] aspect-square bg-[#FAF7F2]"
               >
                 <img src={imgUrl} alt={`Product ${i + 1}`} className="h-full w-full object-cover" />
                 <button
@@ -431,14 +431,14 @@ export default function AdminPortalNewProductPage() {
               </div>
             ))}
 
-            <label className="border-2 border-dashed border-[#4A1828] hover:border-[#F59E0B] rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer text-center bg-[#14060A]/50 transition-all aspect-square">
+            <label className="border-2 border-dashed border-[#E8E0D5] hover:border-[#7C1D32] rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer text-center bg-[#FAF7F2]/50 transition-all aspect-square">
               {uploadingImage ? (
-                <RefreshCw className="h-6 w-6 animate-spin text-[#F59E0B]" />
+                <RefreshCw className="h-6 w-6 animate-spin text-[#7C1D32]" />
               ) : (
                 <>
-                  <Upload className="h-6 w-6 text-[#D6B8C0] mb-2" />
-                  <span className="text-[11px] font-semibold text-[#FFFFFF]">Upload Image</span>
-                  <span className="text-[10px] text-[#D6B8C0] mt-1">PNG, JPG, WebP &lt; 5MB</span>
+                  <Upload className="h-6 w-6 text-[#6B5B5E] mb-2" />
+                  <span className="text-[11px] font-semibold text-[#1F1215]">Upload Image</span>
+                  <span className="text-[10px] text-[#6B5B5E] mt-1">PNG, JPG, WebP &lt; 5MB</span>
                 </>
               )}
               <input
@@ -457,12 +457,12 @@ export default function AdminPortalNewProductPage() {
               placeholder="Or paste an image URL (e.g. https://...)..."
               value={imageUrlInput}
               onChange={(e) => setImageUrlInput(e.target.value)}
-              className="flex-1 h-10 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+              className="flex-1 h-10 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
             />
             <button
               type="button"
               onClick={handleAddImageUrl}
-              className="h-10 px-4 rounded-xl bg-[#2B0B16] hover:bg-[#F59E0B] hover:text-[#14060A] text-[#FFFFFF] border border-[#4A1828] text-xs font-semibold transition-all"
+              className="h-10 px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#7C1D32] hover:text-[#FAF7F2] text-[#1F1215] border border-[#E8E0D5] text-xs font-semibold transition-all"
             >
               Add URL
             </button>
@@ -470,20 +470,20 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 3. Dual-Market Pricing & Economics */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
-          <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-[#F59E0B]" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+          <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+            <DollarSign className="h-4 w-4 text-[#7C1D32]" />
             <span>Dual-Market Pricing &amp; Profit Margins</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* India INR */}
-            <div className="p-4 rounded-xl bg-[#14060A] border border-[#4A1828] space-y-3">
-              <div className="text-xs font-bold text-[#F59E0B] uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] space-y-3">
+              <div className="text-xs font-bold text-[#7C1D32] uppercase tracking-wider">
                 India Market (₹ INR)
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#FFFFFF]">Selling Price (₹) *</label>
+                <label className="text-[11px] font-semibold text-[#1F1215]">Selling Price (₹) *</label>
                 <input
                   type="number"
                   required
@@ -492,11 +492,11 @@ export default function AdminPortalNewProductPage() {
                   value={priceInr}
                   onChange={(e) => setPriceInr(e.target.value ? Number(e.target.value) : "")}
                   placeholder="e.g. 24999"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#D6B8C0]">Compare-At Price (₹)</label>
+                <label className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (₹)</label>
                 <input
                   type="number"
                   min={0}
@@ -506,11 +506,11 @@ export default function AdminPortalNewProductPage() {
                     setComparePriceInr(e.target.value ? Number(e.target.value) : "")
                   }
                   placeholder="e.g. 29999"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#D6B8C0]">
+                <label className="text-[11px] font-semibold text-[#6B5B5E]">
                   Dropship Cost Price (₹)
                 </label>
                 <input
@@ -520,18 +520,18 @@ export default function AdminPortalNewProductPage() {
                   value={costPriceInr}
                   onChange={(e) => setCostPriceInr(e.target.value ? Number(e.target.value) : "")}
                   placeholder="e.g. 15000"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
             </div>
 
             {/* UK GBP */}
-            <div className="p-4 rounded-xl bg-[#14060A] border border-[#4A1828] space-y-3">
-              <div className="text-xs font-bold text-[#F59E0B] uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] space-y-3">
+              <div className="text-xs font-bold text-[#7C1D32] uppercase tracking-wider">
                 United Kingdom Market (£ GBP)
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#FFFFFF]">Selling Price (£) *</label>
+                <label className="text-[11px] font-semibold text-[#1F1215]">Selling Price (£) *</label>
                 <input
                   type="number"
                   required
@@ -540,11 +540,11 @@ export default function AdminPortalNewProductPage() {
                   value={priceGbp}
                   onChange={(e) => setPriceGbp(e.target.value ? Number(e.target.value) : "")}
                   placeholder="e.g. 249.00"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#D6B8C0]">Compare-At Price (£)</label>
+                <label className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (£)</label>
                 <input
                   type="number"
                   min={0}
@@ -554,11 +554,11 @@ export default function AdminPortalNewProductPage() {
                     setComparePriceGbp(e.target.value ? Number(e.target.value) : "")
                   }
                   placeholder="e.g. 299.00"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-[#D6B8C0]">
+                <label className="text-[11px] font-semibold text-[#6B5B5E]">
                   Dropship Cost Price (£)
                 </label>
                 <input
@@ -568,7 +568,7 @@ export default function AdminPortalNewProductPage() {
                   value={costPriceGbp}
                   onChange={(e) => setCostPriceGbp(e.target.value ? Number(e.target.value) : "")}
                   placeholder="e.g. 150.00"
-                  className="w-full h-10 px-3 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] focus:outline-none focus:border-[#F59E0B]"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                 />
               </div>
             </div>
@@ -576,52 +576,52 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 4. Dropshipping & Market Controls */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
-          <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-            <Truck className="h-4 w-4 text-[#F59E0B]" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+          <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+            <Truck className="h-4 w-4 text-[#7C1D32]" />
             <span>Dropshipping &amp; Regional Logistics</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Assigned Supplier</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Assigned Supplier</label>
               <input
                 type="text"
                 value={supplierName}
                 onChange={(e) => setSupplierName(e.target.value)}
                 placeholder="e.g. ShenZhen Precision Acoustic Factory #4"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Fulfillment &amp; Shipping Policy</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Fulfillment &amp; Shipping Policy</label>
               <input
                 type="text"
                 value={shippingInfo}
                 onChange={(e) => setShippingInfo(e.target.value)}
                 placeholder="e.g. Dispatched via Air Express in 24-48 hrs. Tracking provided."
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="flex items-center gap-6 pt-2 md:col-span-2">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#FFFFFF]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F1215]">
                 <input
                   type="checkbox"
                   checked={availableInIn}
                   onChange={(e) => setAvailableInIn(e.target.checked)}
-                  className="rounded border-[#4A1828] text-[#F59E0B] focus:ring-0"
+                  className="rounded border-[#E8E0D5] text-[#7C1D32] focus:ring-0"
                 />
                 <span>Available for Customers in India (₹ INR)</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#FFFFFF]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F1215]">
                 <input
                   type="checkbox"
                   checked={availableInGb}
                   onChange={(e) => setAvailableInGb(e.target.checked)}
-                  className="rounded border-[#4A1828] text-[#F59E0B] focus:ring-0"
+                  className="rounded border-[#E8E0D5] text-[#7C1D32] focus:ring-0"
                 />
                 <span>Available for Customers in United Kingdom (£ GBP)</span>
               </label>
@@ -640,16 +640,16 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 5. Product Variants & SKU Matrix */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-              <Package className="h-4 w-4 text-[#F59E0B]" />
+            <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+              <Package className="h-4 w-4 text-[#7C1D32]" />
               <span>Product Variants &amp; Inventory Quantities</span>
             </h2>
             <button
               type="button"
               onClick={handleAddVariant}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2B0B16] hover:bg-[#F59E0B] hover:text-[#14060A] text-[#FFFFFF] border border-[#4A1828] text-xs font-semibold transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#7C1D32] hover:text-[#FAF7F2] text-[#1F1215] border border-[#E8E0D5] text-xs font-semibold transition-all"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Variant</span>
@@ -660,44 +660,44 @@ export default function AdminPortalNewProductPage() {
             {variants.map((v, i) => (
               <div
                 key={i}
-                className="p-4 rounded-xl bg-[#14060A] border border-[#4A1828] grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 items-end"
+                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 items-end"
               >
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">Variant Name</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">Variant Name</label>
                   <input
                     type="text"
                     value={v.name}
                     onChange={(e) => handleVariantChange(i, "name", e.target.value)}
                     placeholder="e.g. Obsidian Black"
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF]"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">SKU</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">SKU</label>
                   <input
                     type="text"
                     value={v.sku}
                     onChange={(e) => handleVariantChange(i, "sku", e.target.value.toUpperCase())}
                     placeholder="SKU"
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs font-mono text-[#F59E0B]"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs font-mono text-[#7C1D32]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">₹ Price Adj.</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">₹ Price Adj.</label>
                   <input
                     type="number"
                     value={v.price_inr_adjustment}
                     onChange={(e) =>
                       handleVariantChange(i, "price_inr_adjustment", Number(e.target.value))
                     }
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF]"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">£ Price Adj.</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">£ Price Adj.</label>
                   <input
                     type="number"
                     step={0.01}
@@ -705,12 +705,12 @@ export default function AdminPortalNewProductPage() {
                     onChange={(e) =>
                       handleVariantChange(i, "price_gbp_adjustment", Number(e.target.value))
                     }
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF]"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">Stock Qty</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">Stock Qty</label>
                   <input
                     type="number"
                     min={0}
@@ -718,12 +718,12 @@ export default function AdminPortalNewProductPage() {
                     onChange={(e) =>
                       handleVariantChange(i, "inventory_count", Number(e.target.value))
                     }
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF] font-bold"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] font-bold"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#D6B8C0] uppercase">Low Alert</label>
+                  <label className="text-[10px] text-[#6B5B5E] uppercase">Low Alert</label>
                   <input
                     type="number"
                     min={1}
@@ -731,7 +731,7 @@ export default function AdminPortalNewProductPage() {
                     onChange={(e) =>
                       handleVariantChange(i, "low_stock_threshold", Number(e.target.value))
                     }
-                    className="w-full h-9 px-2 rounded-lg bg-[#2B0B16]/30 border border-[#4A1828] text-xs text-[#FFFFFF]"
+                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />
                 </div>
 
@@ -751,49 +751,49 @@ export default function AdminPortalNewProductPage() {
         </div>
 
         {/* 6. SEO Metadata */}
-        <div className="p-6 rounded-2xl bg-[#2B0B16]/40 border border-[#4A1828] space-y-4">
-          <h2 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
-            <Globe className="h-4 w-4 text-[#F59E0B]" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-4">
+          <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
+            <Globe className="h-4 w-4 text-[#7C1D32]" />
             <span>Search Engine Optimization (SEO)</span>
           </h2>
 
           <div className="grid grid-cols-1 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Meta Title</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Meta Title</label>
               <input
                 type="text"
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 placeholder="e.g. One Acoustic Pro — Premium Studio Audio | Shri Radha Creation"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#FFFFFF]">Meta Description</label>
+              <label className="text-xs font-semibold text-[#1F1215]">Meta Description</label>
               <textarea
                 rows={2}
                 value={seoDescription}
                 onChange={(e) => setSeoDescription(e.target.value)}
                 placeholder="Concise summary for Google search snippets (150-160 characters recommended)..."
-                className="w-full p-3.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs text-[#FFFFFF] placeholder-[#D6B8C0] focus:outline-none focus:border-[#F59E0B]"
+                className="w-full p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
               />
             </div>
           </div>
         </div>
 
         {/* Submit Action Bar */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#4A1828]">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E8E0D5]">
           <Link
             href="/admin-portal/products"
-            className="px-5 py-2.5 rounded-xl bg-[#14060A] border border-[#4A1828] text-xs font-semibold text-[#D6B8C0] hover:text-[#FFFFFF] transition-all"
+            className="px-5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-semibold text-[#6B5B5E] hover:text-[#1F1215] transition-all"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#FFFFFF] text-[#14060A] font-bold text-xs transition-all shadow-lg shadow-[#F59E0B]/10 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
           >
             {isSubmitting ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
