@@ -666,7 +666,7 @@ export function UserProfileClient({
           </div>
         </div>
         <div className="account-actions">
-          {isAdmin && <Link href="/admin-portal/dashboard" className="delivery-outline">Admin portal</Link>}
+          {isAdmin && <a href="/admin-portal/dashboard" className="delivery-outline">Admin portal</a>}
           {nextCheckout && <Link href={nextCheckout} className="atelier-button">
             Continue to checkout <ArrowRight className="size-4" aria-hidden="true" />
           </Link>}

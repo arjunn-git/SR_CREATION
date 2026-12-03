@@ -344,14 +344,14 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                     </Link>
 
                     {isAdmin && (
-                      <Link
+                      // Open admin in a fresh document without storefront analytics scripts.
+                      <a
                         href="/admin-portal/dashboard"
-                          onClick={() => setProfileMenuOpen(false)}
                         className="group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-amber-900 hover:text-amber-950 hover:bg-amber-100 transition-colors focus:outline-none focus:bg-amber-100"
                       >
                         <Shield className="h-4 w-4 text-amber-800 group-hover:text-amber-900 transition-colors shrink-0" />
                         <span>Admin Portal</span>
-                      </Link>
+                      </a>
                     )}
                   </div>
 
@@ -592,14 +592,13 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                       <span>Settings</span>
                     </Link>
                     {isAdmin && (
-                      <Link
+                      <a
                         href="/admin-portal/dashboard"
-                        onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-amber-900 hover:text-amber-950 hover:bg-amber-100 transition-colors"
                       >
                         <Shield className="h-3.5 w-3.5 text-amber-800 shrink-0" />
                         <span>Admin Portal</span>
-                      </Link>
+                      </a>
                     )}
                   </div>
 

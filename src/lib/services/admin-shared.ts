@@ -21,7 +21,7 @@ export async function verifyAdminTokenEdge(
     const parts = token.split(".");
     if (parts.length !== 2) return { valid: false };
     const [payloadB64, signature] = parts;
-    if (!payloadB64 || !signature || signature.length !== 64) return { valid: false };
+    if (!payloadB64 || !/^[a-f0-9]{64}$/i.test(signature)) return { valid: false };
 
     const payloadStr =
       typeof atob === "function"
@@ -41,14 +41,11 @@ export async function verifyAdminTokenEdge(
       keyData,
       { name: "HMAC", hash: "SHA-256" },
       false,
-      ["sign"]
+      ["verify"]
     );
 
-    const sigBuffer = await crypto.subtle.sign("HMAC", cryptoKey, msgData);
-    const sigArray = Array.from(new Uint8Array(sigBuffer));
-    const expectedSig = sigArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-
-    if (signature.toLowerCase() !== expectedSig.toLowerCase()) {
+    const signatureBytes = Uint8Array.from(signature.match(/../g)!, (byte) => parseInt(byte, 16));
+    if (!await crypto.subtle.verify("HMAC", cryptoKey, signatureBytes, msgData)) {
       return { valid: false };
     }
 

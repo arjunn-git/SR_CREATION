@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
     },
   },
   compress: true,
+  async headers() {
+    return [
+      {
+        source: "/admin-portal/:path*",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
+      {
+        source: "/api/admin-portal/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
