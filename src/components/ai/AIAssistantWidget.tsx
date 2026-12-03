@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   ExternalLink,
   ChevronRight,
+  MessageCircle,
   User,
   Sparkles,
   ArrowRight,
@@ -690,54 +691,19 @@ export function AIAssistantWidget() {
         }
       `}</style>
 
-      {/* 1. Floating Launcher Pill with Siri Animated AI Orb */}
       {!isOpen && (
-        <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 animate-ai-levitate">
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(true);
-              setIsMinimized(false);
-            }}
-            aria-label="Open Shri Radha Creation AI Assistant"
-            className="relative group flex items-center gap-3.5 pl-3 pr-4 py-2.5 sm:py-2 rounded-full bg-[#FAF7F2]/95 backdrop-blur-xl border border-[#00F0FF]/40 text-[#1F1215] animate-ai-glow hover:border-[#A855F7]/90 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#00F0FF] overflow-hidden"
-          >
-            {/* Shimmer Light Sheen passing across button */}
-            <div
-              className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/12 to-transparent pointer-events-none animate-ai-sheen"
-            />
-
-            {/* Glowing Siri Orb inside launcher */}
-            <div className="relative flex items-center justify-center">
-              {/* Outer soft aura ring */}
-              <div className="absolute -inset-1 rounded-full bg-[#00F0FF]/25 blur-sm pointer-events-none group-hover:bg-[#A855F7]/35 transition-colors" />
-              <SiriOrb size="sm" state="idle" />
-
-              {/* Live Radar Ping Active Indicator Dot */}
-              <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#FAF7F2] shadow-[0_0_10px_#34D399]" />
-              </span>
-            </div>
-
-            {/* Text branding from design concept (Panel 1) */}
-            <div className="flex flex-col text-left relative z-10">
-              <div className="flex items-center gap-2">
-                <span className="text-sm sm:text-xs font-bold tracking-tight text-[#1F1215] group-hover:text-[#7C1D32] transition-colors">
-                  Shri Radha Creation AI
-                </span>
-                <span className="text-[10px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 animate-ai-badge">
-                  AI
-                </span>
-              </div>
-              <span className="text-[10px] sm:text-[9px] font-bold tracking-wider uppercase text-[#818CF8] group-hover:text-[#C084FC] transition-colors">
-                SHOPPING ASSISTANT
-              </span>
-            </div>
-
-            <ChevronRight className="h-4 w-4 text-[#7C1D32]/80 group-hover:text-[#1F1215] animate-ai-nudge transition-colors relative z-10" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setIsOpen(true);
+            setIsMinimized(false);
+          }}
+          aria-label="Open Shri Radha Creation AI Assistant"
+          className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#edbc88]/50 bg-[#461224] text-[#fff4e8] shadow-lg transition-colors hover:bg-[#711e34] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#711e34] sm:bottom-6 sm:right-6 sm:w-auto sm:px-4"
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          <span className="hidden text-sm font-medium sm:inline">Shopping assistant</span>
+        </button>
       )}
 
       {/* 2. Glassmorphic Chat Window (Desktop Window & Mobile Bottom Sheet) */}

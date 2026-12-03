@@ -42,7 +42,7 @@ export function AtelierMotion({ children }: { children: ReactNode }) {
       if (!hero) return;
 
       gsap.to("[data-atelier-parallax]", {
-        yPercent: 6,
+        yPercent: -6,
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
       });
