@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   sendLoginOtp,
   sendSignupOtp,
@@ -9,9 +9,10 @@ import {
   maskEmail,
   isAdminEmail,
 } from "@/lib/services/auth";
+import { emailOtpPattern } from "@/lib/config/email-otp";
 import { OtpInput } from "./OtpInput";
 import { SocialAuthButtons } from "./SocialAuthButtons";
-import { Mail, ArrowRight, ShieldCheck, RefreshCw, Edit2, AlertCircle, Sparkles, CheckCircle2 } from "lucide-react";
+import { Mail, ArrowRight, ShieldCheck, RefreshCw, Edit2, AlertCircle, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 interface EmailOtpFormProps {
@@ -19,7 +20,6 @@ interface EmailOtpFormProps {
 }
 
 export function EmailOtpForm({ mode }: EmailOtpFormProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next") || "/account";
 
@@ -123,8 +123,8 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (otpCode.length !== 6) {
-      setErrorMessage("Please enter your complete 6-digit verification code.");
+    if (!emailOtpPattern.test(otpCode)) {
+      setErrorMessage("Enter the full verification code from your email.");
       return;
     }
 
@@ -173,6 +173,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
       return;
     }
 
+    setOtpCode("");
     setCountdown(60);
   };
 
@@ -229,7 +230,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           </div>
 
           {errorMessage && (
-            <div className="p-3.5 rounded-xl bg-red-950/50 border border-red-800 text-xs text-red-300 flex flex-col gap-2">
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-900 flex flex-col gap-2">
               <div className="flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
                 <span className="flex-1">{errorMessage}</span>
@@ -268,11 +269,13 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           {/* Full Name (Signup only) */}
           {currentMode === "signup" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
+              <label htmlFor="auth-full-name" className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
                 Full Name
               </label>
               <input
+                id="auth-full-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -284,12 +287,14 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
 
           {/* Email input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
+            <label htmlFor="auth-email" className="text-xs font-semibold text-[#1F1215] uppercase tracking-wider">
               Email Address
             </label>
             <div className="relative">
               <input
+                id="auth-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -320,7 +325,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
                   <Link href="/privacy" className="text-[#7C1D32] hover:underline" target="_blank">
                     Privacy Policy
                   </Link>
-                  . <span className="text-red-400">*</span>
+                  . <span className="text-rose-800">*</span>
                 </span>
               </label>
 
@@ -417,7 +422,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
               Check your email
             </h2>
             <p className="text-xs text-[#6B5B5E]">
-              We have dispatched your authentication email to:
+              We sent a verification code to
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono text-[#7C1D32]">
               <span>{maskEmail(email)}</span>
@@ -432,53 +437,29 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
             </div>
           </div>
 
-          {isSuccess ? (
-            <div className="p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-600 text-xs text-emerald-200 text-center space-y-1 animate-fade-in shadow-lg">
-              <div className="font-semibold flex items-center justify-center gap-1.5 text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>Verification Successful</span>
-              </div>
-              <p className="text-[11px] text-emerald-200/90">
-                Synchronizing your credentials and loading your account...
-              </p>
-            </div>
-          ) : (
-            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#7C1D32]/30 text-xs text-[#6B5B5E] space-y-2">
-              <div className="font-semibold text-[#1F1215] flex items-center gap-1.5 text-xs">
-                <Sparkles className="h-3.5 w-3.5 text-[#7C1D32]" />
-                <span>Numeric OTP Verification:</span>
-              </div>
-              <p className="text-[11px] text-[#6B5B5E] leading-relaxed">
-                Please enter the <strong className="text-[#7C1D32]">numeric verification code</strong> from your email below. The code expires in 10 minutes.
-              </p>
-            </div>
+          {isSuccess && (
+            <p role="status" className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+              <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> Email verified. Opening your account…
+            </p>
           )}
+
+          <OtpInput
+            value={otpCode}
+            onChange={(value) => { setOtpCode(value); setErrorMessage(null); }}
+            disabled={isLoading}
+            hasError={Boolean(errorMessage)}
+          />
 
           {errorMessage && (
-            <div className="p-3.5 rounded-xl bg-red-950/50 border border-red-800 text-xs text-red-300 flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
-              <span>{errorMessage}</span>
-            </div>
+            <p id="verification-error" role="alert" className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900">
+              <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {errorMessage}
+            </p>
           )}
-
-          {/* Numeric OTP Input (6 digits) */}
-          <div className="py-1">
-            <div className="text-center text-[11px] text-[#1F1215] mb-2 font-semibold">
-              Enter Verification Code:
-            </div>
-            <OtpInput
-              value={otpCode}
-              onChange={setOtpCode}
-              length={6}
-              disabled={isLoading}
-              hasError={!!errorMessage}
-            />
-          </div>
 
           {/* Verify Button */}
           <button
             type="submit"
-            disabled={isLoading || otpCode.length !== 6}
+            disabled={isLoading || !otpCode}
             className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isLoading ? (

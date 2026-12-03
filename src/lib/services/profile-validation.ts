@@ -112,15 +112,14 @@ export function calculateProfileCompletion(
   const country: "IN" | "GB" = p.country === "GB" ? "GB" : "IN";
 
   // Check if user has a valid default saved address from address book
-  const defaultAddress = addresses?.find((a) => a.is_default) || addresses?.[0];
+  const addressesForMarket = addresses?.filter((address) => !address.country_code || address.country_code === country);
+  const defaultAddress = addressesForMarket?.find((address) => address.is_default) || addressesForMarket?.[0];
 
   // Effective address values (combines profile direct columns or saved address book)
-  const effectiveLine1 = (p.apartment_unit || "") + (p.street_address ? ` ${p.street_address}` : "") || defaultAddress?.line1 || "";
+  const effectiveLine1 = p.street_address?.trim() || defaultAddress?.line1 || "";
   const effectiveCity = p.city || defaultAddress?.city || "";
   const effectiveState = p.state_or_province || defaultAddress?.state_or_province || "";
   const effectivePostal = p.postal_code || defaultAddress?.postal_code || "";
-  const effectiveCountry: "IN" | "GB" =
-    (defaultAddress?.country_code === "GB" || p.country === "GB") ? "GB" : "IN";
   const effectivePhone = p.phone || defaultAddress?.phone || "";
 
   const fieldErrors: Record<string, string> = {};
@@ -171,9 +170,9 @@ export function calculateProfileCompletion(
   }
 
   // 7. Country-specific Postal / PIN Code (15%)
-  const hasValidPostal = validatePostalCode(effectivePostal, effectiveCountry);
+  const hasValidPostal = validatePostalCode(effectivePostal, country);
   if (!hasValidPostal) {
-    fieldErrors.postal_code = effectiveCountry === "IN"
+    fieldErrors.postal_code = country === "IN"
       ? "Valid 6-digit Indian PIN code is required (e.g. 400001)."
       : "Valid UK alphanumeric postcode is required (e.g. SW1A 1AA).";
     missingFields.push("Postal / PIN code");

@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   User,
   Package,
   MapPin,
-  ShieldCheck,
-  Shield,
   CheckCircle2,
   Mail,
   Phone,
@@ -34,7 +32,6 @@ import {
   calculateProfileCompletion,
   validatePostalCode,
   validatePhoneNumber,
-  type ProfileValidationResult,
 } from "@/lib/services/profile-validation";
 import { AddressAutocompleteInput } from "@/components/account/AddressAutocompleteInput";
 import { PostalCodeLookupInput } from "@/components/account/PostalCodeLookupInput";
@@ -113,6 +110,24 @@ export function UserProfileClient({
   const nextCheckout = searchParams.get("next") || (searchParams.get("complete") === "1" ? "/checkout" : null);
 
   const [activeTab, setActiveTab] = useState<"orders" | "addresses" | "settings">(initialTab);
+
+  const profileHeading = useRef<HTMLHeadingElement>(null);
+  const focusProfile = useRef(false);
+
+  function editProfile() {
+    if (activeTab === "settings") {
+      profileHeading.current?.focus();
+      return;
+    }
+    focusProfile.current = true;
+    setActiveTab("settings");
+  }
+
+  useEffect(() => {
+    if (activeTab !== "settings" || !focusProfile.current) return;
+    focusProfile.current = false;
+    profileHeading.current?.focus();
+  }, [activeTab]);
 
   // Profile Form State
   const [profile, setProfile] = useState<ProfileData>(initialProfile);
@@ -390,36 +405,7 @@ export function UserProfileClient({
     is_default: addresses.length === 0,
   });
 
-  // Dynamic Profile Completion Calculation
-  const completion: ProfileValidationResult = useMemo(() => {
-    return calculateProfileCompletion(
-      {
-        full_name: fullName,
-        email: profile.email,
-        is_email_verified: profile.is_email_verified,
-        phone,
-        country,
-        apartment_unit: apartmentUnit,
-        street_address: streetAddress,
-        city,
-        state_or_province: stateOrProvince,
-        postal_code: postalCode,
-      },
-      addresses
-    );
-  }, [
-    fullName,
-    profile.email,
-    profile.is_email_verified,
-    phone,
-    country,
-    apartmentUnit,
-    streetAddress,
-    city,
-    stateOrProvince,
-    postalCode,
-    addresses,
-  ]);
+  const completion = useMemo(() => calculateProfileCompletion(profile, addresses), [profile, addresses]);
 
   const handleSignOut = async () => {
     await signOutUser();
@@ -480,6 +466,8 @@ export function UserProfileClient({
       }
 
       setProfile(data.profile);
+      if (Array.isArray(data.addresses)) setAddresses(data.addresses);
+      if (data.addressWarning) setProfileErrorMsg(data.addressWarning);
       if (!isAdmin && data.profile?.full_name) {
         try {
           localStorage.setItem("one_store_user_name", data.profile.full_name);
@@ -490,7 +478,7 @@ export function UserProfileClient({
           // Ignore
         }
       }
-      setProfileSuccessMsg("Your complete profile has been permanently saved!");
+      setProfileSuccessMsg("Your profile changes have been saved.");
 
       // If came from checkout and profile is now 100%, offer immediate redirect
       if (nextCheckout && data.completion?.isComplete) {
@@ -659,167 +647,63 @@ export function UserProfileClient({
     return "Good evening";
   };
 
-  const nameOrEmail = isAdmin ? "Store Administrator" : (fullName || profile.email?.split("@")[0] || "Shopper");
+  const nameOrEmail = isAdmin ? "Store Administrator" : (profile.full_name || profile.email || "Shopper");
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
-      {/* 1. Welcoming Hero Banner */}
-      <div className="relative overflow-hidden p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFFFFF]/70 via-[#FFFFFF]/40 to-[#FAF7F2] border border-[#E8E0D5] shadow-2xl backdrop-blur-md">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-center gap-5">
-            <div
-              className={`h-16 w-16 rounded-2xl ${
-                isAdmin
-                  ? "bg-amber-950/40 border-amber-500/50 text-amber-300"
-                  : "bg-[#FFFFFF] border-[#7C1D32]/50 text-[#7C1D32]"
-              } border flex items-center justify-center font-bold text-2xl shadow-inner shrink-0`}
-            >
-              {isAdmin ? <Shield className="h-8 w-8 text-amber-400" /> : nameOrEmail.charAt(0).toUpperCase()}
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="text-xs text-[#7C1D32] font-semibold uppercase tracking-wider">
-                  {displayGreeting()},
-                </span>
-                {isAdmin ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-700 shadow-sm">
-                    <Shield className="h-3.5 w-3.5 text-amber-400" /> Store Administrator
-                  </span>
-                ) : (
-                  <>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
-                      <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Verified Member
-                    </span>
-                    {completion.isComplete ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30">
-                        <ShieldCheck className="h-3 w-3" /> Profile 100% Complete
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-950/80 text-amber-300 border border-amber-800">
-                        <AlertCircle className="h-3 w-3 text-amber-400" /> Profile {completion.percentage}% Complete
-                      </span>
-                    )}
-                  </>
-                )}
-              </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-[#1F1215] tracking-tight">
-                {isAdmin ? "Store Administrator" : (fullName || profile.email)}
-              </h1>
-              <p className="text-xs text-[#6B5B5E] flex items-center gap-2 flex-wrap">
-                <span className="flex items-center gap-1 text-[#1F1215]">
-                  <Mail className="h-3.5 w-3.5 text-[#7C1D32]" /> {profile.email}
-                </span>
-                <span>•</span>
-                <span>Dual-Market Member: India (₹) &amp; UK (£)</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 w-full md:w-auto">
-            {isAdmin && (
-              <Link
-                href="/admin-portal/dashboard"
-                className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-400/15"
-              >
-                <Shield className="h-4 w-4" />
-                <span>Open Admin Portal</span>
-              </Link>
+      <section className="account-overview" aria-labelledby="account-name">
+        <div className="account-identity">
+          <span className="account-avatar" aria-hidden="true">{nameOrEmail.charAt(0).toUpperCase()}</span>
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-[#66545a]">{displayGreeting()}</p>
+            <h1 id="account-name" className="atelier-display">{nameOrEmail}</h1>
+            {nameOrEmail !== profile.email && (
+              <p className="account-email"><Mail className="size-4 shrink-0" aria-hidden="true" /> {profile.email}</p>
             )}
-            {nextCheckout && (
-              <Link
-                href={nextCheckout}
-                className="px-4 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#7C1D32]/10"
-              >
-                <span>Continue to Checkout</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-red-950/50 text-[#6B5B5E] hover:text-red-300 border border-[#E8E0D5] hover:border-red-800/60 text-xs font-semibold flex items-center justify-center gap-2 transition-all"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Log Out</span>
-            </button>
+            {profile.is_email_verified && <span className="account-verified">
+              <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" /> Email verified
+            </span>}
           </div>
         </div>
-      </div>
+        <div className="account-actions">
+          {isAdmin && <Link href="/admin-portal/dashboard" className="delivery-outline">Admin portal</Link>}
+          {nextCheckout && <Link href={nextCheckout} className="atelier-button">
+            Continue to checkout <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>}
+          <button type="button" onClick={handleSignOut} className="delivery-outline">
+            <LogOut className="size-4" aria-hidden="true" /> Sign out
+          </button>
+        </div>
+      </section>
 
-      {/* 2. Mandatory Profile Completion Progress Widget */}
-      <div
-        className={`p-6 rounded-2xl border transition-all ${
-          completion.isComplete
-            ? "bg-emerald-950/20 border-emerald-800/60"
-            : "bg-amber-950/20 border-amber-800/60"
-        }`}
-      >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1.5 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1F1215]">
-                Profile Completion Status
-              </span>
-              <span
-                className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
-                  completion.isComplete
-                    ? "bg-emerald-500/20 text-emerald-300"
-                    : "bg-amber-500/20 text-amber-300"
-                }`}
-              >
-                {completion.percentage}% Complete
-              </span>
-            </div>
-            <p className="text-xs text-[#6B5B5E]">
-              {completion.isComplete
-                ? "Your customer profile is 100% verified. You have full access to express checkout, dual-market shipping, and saved orders."
-                : `Complete your saved profile to fill delivery details faster. Missing: ${completion.missingFields.join(", ")}.`}
-            </p>
+      <section className="account-completion" aria-labelledby="delivery-profile-title">
+        <div className="account-completion-heading">
+          <div>
+            <h2 id="delivery-profile-title">Delivery profile</h2>
+            <p>{completion.isComplete
+              ? "Your saved details are ready to use at checkout."
+              : "Save the remaining details to fill in checkout faster."}</p>
           </div>
-
           {!completion.isComplete && activeTab !== "settings" && (
-            <button
-              type="button"
-              onClick={() => setActiveTab("settings")}
-              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#FAF7F2] text-xs font-bold flex items-center gap-2 transition-all shrink-0"
-            >
-              <span>Complete Your Profile</span>
-              <ArrowRight className="h-4 w-4" />
+            <button type="button" onClick={editProfile} className="atelier-button">
+              Complete your profile <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           )}
         </div>
-
-        {/* Progress Bar */}
-        <div className="mt-4 w-full h-2 rounded-full bg-[#FAF7F2] border border-[#E8E0D5] overflow-hidden">
-          <div
-            className={`h-full transition-all duration-500 ${
-              completion.isComplete ? "bg-emerald-400" : "bg-gradient-to-r from-amber-500 to-[#7C1D32]"
-            }`}
-            style={{ width: `${completion.percentage}%` }}
-          />
+        <div className="account-progress">
+          <span>Profile completion</span>
+          <strong>{completion.percentage}%</strong>
+          <progress aria-label="Profile completion" value={completion.percentage} max={100} />
         </div>
-
-        {/* Missing / Required Fields Checklist */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E8E0D5]/60">
-          {completion.checklist.map((item) => (
-            <div
-              key={item.id}
-              className={`p-2 rounded-lg text-[11px] flex items-center gap-2 border ${
-                item.completed
-                  ? "bg-emerald-950/40 border-emerald-900/60 text-emerald-300"
-                  : "bg-[#FAF7F2] border-[#E8E0D5] text-[#6B5B5E]"
-              }`}
-            >
-              {item.completed ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-              ) : (
-                <div className="h-2 w-2 rounded-full bg-amber-400 shrink-0" />
-              )}
-              <span className="truncate">{item.label}</span>
-            </div>
+        <ul className="account-checklist" aria-label="Saved profile fields">
+          {completion.checklist.map(({ id, completed, label }) => (
+            <li key={id} data-complete={completed}>
+              {completed ? <Check className="size-4" aria-hidden="true" /> : <span className="account-missing" aria-hidden="true" />}
+              <span>{label}<span className="sr-only">{completed ? " saved" : " missing"}</span></span>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
 
       {/* 3. Key Metrics Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -857,8 +741,9 @@ export function UserProfileClient({
       </div>
 
       {/* 4. Tabbed Navigation */}
-      <div className="flex items-center gap-2 border-b border-[#E8E0D5] pb-4 overflow-x-auto scrollbar-none">
+      <div className="account-tabs flex flex-wrap items-center gap-2 border-b border-[#E8E0D5] pb-3" role="group" aria-label="Account sections">
         <button
+          type="button" aria-pressed={activeTab === "orders"}
           onClick={() => setActiveTab("orders")}
           className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === "orders"
@@ -877,7 +762,8 @@ export function UserProfileClient({
         </Link>
 
         <button
-          onClick={() => setActiveTab("settings")}
+          type="button" aria-pressed={activeTab === "settings"}
+          onClick={editProfile}
           className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             activeTab === "settings"
               ? "bg-[#7C1D32] text-[#FAF7F2] shadow-sm"
@@ -886,9 +772,7 @@ export function UserProfileClient({
         >
           <User className="h-4 w-4" />
           <span>Profile &amp; Delivery Details</span>
-          {!completion.isComplete && (
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-          )}
+
         </button>
       </div>
 
@@ -1333,7 +1217,7 @@ export function UserProfileClient({
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-[#1F1215]">Profile and delivery details</h2>
+              <h2 ref={profileHeading} tabIndex={-1} className="account-profile-anchor text-lg font-bold text-[#1F1215]">Profile and delivery details</h2>
               <p className="text-xs text-[#6B5B5E]">
                 Keep your contact details up to date. Saved addresses can be selected during checkout.
               </p>
@@ -1342,7 +1226,7 @@ export function UserProfileClient({
           </div>
 
           {profileSuccessMsg && (
-            <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-700 text-xs text-emerald-300 flex items-center justify-between gap-2">
+            <div role="status" className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                 <span>{profileSuccessMsg}</span>
@@ -1350,7 +1234,7 @@ export function UserProfileClient({
               {nextCheckout && (
                 <Link
                   href={nextCheckout}
-                  className="px-3 py-1 rounded-lg bg-emerald-400 text-[#FAF7F2] font-bold text-xs"
+                  className="atelier-text-link"
                 >
                   Return to Checkout &rarr;
                 </Link>
@@ -1359,7 +1243,7 @@ export function UserProfileClient({
           )}
 
           {profileErrorMsg && (
-            <div className="p-3.5 rounded-xl bg-red-950/50 border border-red-800 text-xs text-red-300 flex items-center gap-2">
+            <div role="alert" className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-900 flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
               <span>{profileErrorMsg}</span>
             </div>
@@ -1621,7 +1505,7 @@ export function UserProfileClient({
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E8E0D5]/60">
             <span className="text-xs text-[#6B5B5E]">
-              * All marked fields are mandatory for express shipping compliance.
+              * Required to complete your delivery profile.
             </span>
             <button
               type="submit"

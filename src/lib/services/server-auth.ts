@@ -3,7 +3,7 @@ import path from "path";
 import crypto from "crypto";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import { isAdminEmail, isLiveSupabaseConfigured } from "@/lib/services/auth";
 import { calculateProfileCompletion } from "@/lib/services/profile-validation";
 
@@ -309,63 +309,41 @@ export async function getCustomerAddresses(customerId: string): Promise<AddressR
  */
 export async function updateCustomerProfile(
   session: ServerSessionUser,
-  profileUpdates: Partial<CustomerProfileRecord>
-): Promise<{ profile: CustomerProfileRecord; completion: any }> {
+  profileUpdates: Partial<CustomerProfileRecord>,
+) {
   const currentProfile = await getOrCreateCustomerProfile(session);
   const addresses = await getCustomerAddresses(currentProfile.id);
-
-  const mergedCandidate = {
-    ...currentProfile,
+  const payload = {
     ...profileUpdates,
     email: session.email,
-  };
-
-  const completion = calculateProfileCompletion(mergedCandidate, addresses);
-
-  const payload: Partial<CustomerProfileRecord> = {
-    ...profileUpdates,
-    email: session.email,
-    is_email_verified: true,
-    is_profile_complete: completion.isComplete,
-    profile_completion_percentage: completion.percentage,
+    is_email_verified: session.isEmailVerified,
     updated_at: new Date().toISOString(),
   };
-
-  let updatedProfile: CustomerProfileRecord = {
-    ...currentProfile,
+  const completion = calculateProfileCompletion({ ...currentProfile, ...payload }, addresses);
+  const updates = {
     ...payload,
+    is_profile_complete: completion.isComplete,
+    profile_completion_percentage: completion.percentage,
   };
 
-  // 1. Update in Supabase
-  if (isLiveSupabaseConfigured() && currentProfile.id) {
-    try {
-      const admin = createAdminClient();
-      const { data, error } = await admin
-        .from("customer_profiles")
-        .update(payload)
-        .eq("id", currentProfile.id)
-        .select()
-        .single();
-
-      if (!error && data) {
-        updatedProfile = data as CustomerProfileRecord;
-      }
-    } catch (err) {
-      console.warn("Supabase profile update warning:", err);
+  if (session.source === "supabase") {
+    if (!session.authUserId || currentProfile.auth_user_id !== session.authUserId) {
+      throw new Error("Could not verify your customer profile.");
     }
+    const client = hasStoreDatabase() ? createAdminClient() : await createClient();
+    const { data, error } = await client.from("customer_profiles").update(updates)
+      .eq("id", currentProfile.id).eq("auth_user_id", session.authUserId).select().single();
+    if (error || !data) throw new Error("Could not save your profile.");
+    return { profile: data as CustomerProfileRecord, addresses };
   }
 
-  // 2. Sync to local storage
-  const storedProfiles = getStoredProfiles();
-  const idx = storedProfiles.findIndex((p) => p.email.toLowerCase() === session.email.toLowerCase());
-  if (idx >= 0) {
-    storedProfiles[idx] = { ...storedProfiles[idx], ...updatedProfile };
-  } else {
-    storedProfiles.push(updatedProfile);
-  }
-  saveStoredProfiles(storedProfiles);
-
-  return { profile: updatedProfile, completion };
+  const updatedProfile = { ...currentProfile, ...updates };
+  const stored = getStoredProfiles();
+  const index = stored.findIndex((entry) => entry.id === currentProfile.id);
+  if (index >= 0) stored[index] = updatedProfile;
+  else stored.push(updatedProfile);
+  saveStoredProfiles(stored);
+  return { profile: updatedProfile, addresses };
 }
 
 /**

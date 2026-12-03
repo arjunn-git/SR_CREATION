@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { emailOtpPattern } from "@/lib/config/email-otp";
 
 export const emailOtpRequestSchema = z.object({
   email: z
@@ -26,8 +27,7 @@ export const verifyOtpSchema = z.object({
   otp: z
     .string()
     .trim()
-    .length(6, { message: "The verification code must be exactly 6 digits." })
-    .regex(/^\d+$/, { message: "Code must contain numbers only." }),
+    .regex(emailOtpPattern, { message: "Enter the full numeric verification code from your email." }),
 });
 
 export const phoneOtpRequestSchema = z.object({

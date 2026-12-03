@@ -143,7 +143,7 @@ export async function sendSignupOtp(
   }
 }
 
-// Verify 6-digit OTP code
+// Verify the complete email OTP
 export async function verifyEmailOtp(
   email: string,
   token: string,

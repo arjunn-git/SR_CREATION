@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
+import { blankAddress, deliveryAddressError } from "@/lib/config/delivery-address";
+import { changeDeliveryAddress } from "@/lib/services/address-book";
+import { hasStoreDatabase } from "@/lib/supabase/admin";
 import {
   resolveServerSession,
   getOrCreateCustomerProfile,
   getCustomerAddresses,
   updateCustomerProfile,
-  saveCustomerAddress,
 } from "@/lib/services/server-auth";
 import { calculateProfileCompletion, validatePhoneNumber, validatePostalCode } from "@/lib/services/profile-validation";
 
@@ -39,6 +42,20 @@ export async function GET() {
   }
 }
 
+const profileForm = z.object({
+  full_name: z.string().trim().max(120).nullish(),
+  phone: z.string().trim().max(35).nullish(),
+  preferred_currency: z.enum(["INR", "GBP"]).nullish(),
+  country: z.enum(["IN", "GB"]).nullish(),
+  apartment_unit: z.string().trim().max(150).nullish(),
+  street_address: z.string().trim().max(200).nullish(),
+  city: z.string().trim().max(100).nullish(),
+  state_or_province: z.string().trim().max(100).nullish(),
+  postal_code: z.string().trim().max(12).nullish(),
+  delivery_instructions: z.string().trim().max(500).nullish(),
+  marketing_consent: z.boolean().optional(),
+});
+
 export async function POST(request: Request) {
   try {
     const session = await resolveServerSession();
@@ -47,7 +64,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await request.json();
+    const result = profileForm.safeParse(await request.json().catch(() => null));
+    if (!result.success) {
+      return NextResponse.json({ success: false, error: "Review your profile details and try again." }, { status: 400 });
+    }
+    const body = result.data;
     const {
       full_name,
       phone,
@@ -105,38 +126,35 @@ export async function POST(request: Request) {
       marketing_consent: !!marketing_consent,
     };
 
-    const { profile: updatedProfile, completion } = await updateCustomerProfile(session, profileUpdates);
-
-    // If an address was submitted and the user currently has zero saved addresses, automatically create a default address
-    const existingAddresses = await getCustomerAddresses(updatedProfile.id);
-    if (
-      updatedProfile?.id &&
-      profileUpdates.street_address &&
-      profileUpdates.city &&
-      profileUpdates.postal_code &&
-      existingAddresses.length === 0
-    ) {
-      const fullLine1 = [profileUpdates.apartment_unit, profileUpdates.street_address]
-        .filter(Boolean)
-        .join(", ");
-
-      await saveCustomerAddress(session, {
-        label: "Home",
-        recipient_name: profileUpdates.full_name || session.name || "Customer",
-        phone: profileUpdates.phone || "",
-        line1: fullLine1,
-        city: profileUpdates.city,
-        state_or_province: profileUpdates.state_or_province || "",
-        postal_code: profileUpdates.postal_code,
-        country_code: profileUpdates.country,
-        is_default: true,
-      });
+    const { profile: updatedProfile, addresses: existingAddresses } = await updateCustomerProfile(session, profileUpdates);
+    let savedAddresses: Awaited<ReturnType<typeof changeDeliveryAddress>>["addresses"] | undefined;
+    let addressWarning: string | undefined;
+    const defaultAddress = {
+      ...blankAddress(targetCountry),
+      recipient_name: profileUpdates.full_name || "",
+      phone: profileUpdates.phone || "",
+      line1: [profileUpdates.apartment_unit, profileUpdates.street_address].filter(Boolean).join(", "),
+      city: profileUpdates.city || "",
+      state_or_province: profileUpdates.state_or_province || "",
+      postal_code: profileUpdates.postal_code || "",
+      is_default: true,
+    };
+    if (session.source === "supabase" && hasStoreDatabase() && existingAddresses.length === 0 &&
+      profileUpdates.street_address && !deliveryAddressError(defaultAddress)) {
+      try {
+        savedAddresses = (await changeDeliveryAddress(updatedProfile.id, null, defaultAddress)).addresses;
+      } catch {
+        addressWarning = "Your profile was updated. Add this delivery address in Saved addresses to use it as a saved address.";
+      }
     }
-
+    const addresses = savedAddresses ?? existingAddresses;
+    const completion = calculateProfileCompletion(updatedProfile, addresses);
     const response = NextResponse.json({
       success: true,
       profile: updatedProfile,
+      addresses,
       completion,
+      addressWarning,
     });
 
     if (session.isAdmin) {
@@ -154,8 +172,7 @@ export async function POST(request: Request) {
     }
 
     return response;
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+  } catch {
+    return NextResponse.json({ success: false, error: "Could not save your profile. Please try again." }, { status: 503 });
   }
 }
