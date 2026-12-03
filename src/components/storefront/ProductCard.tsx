@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, AlertCircle, XCircle, Sparkles, Heart } from "lucide-react";
+import { ProductImage } from "./ProductImage";
 import { PriceDisplay } from "./PriceDisplay";
 import { useWishlist } from "@/lib/context/WishlistContext";
 import type { Product, ProductVariant, Category } from "@/lib/types/database";
@@ -108,38 +109,19 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="absolute inset-0 bg-radial from-[#FFFFFF]/60 via-transparent to-transparent opacity-60 group-hover:scale-115 transition-transform duration-700 pointer-events-none"></div>
 
         {/* Product Image Stage with 3D Depth */}
-        {product.images && product.images[0] ? (
-          <Link
-            href={productUrl}
-            prefetch={true}
-            className="relative z-10 w-full h-full flex items-center justify-center p-2 group-hover:scale-105 transition-transform duration-300 focus:outline-none"
-            tabIndex={-1}
-            aria-hidden="true"
-          >
-            <img
-              src={product.images[0]}
-              alt={product.name}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover rounded-xl shadow-lg border border-[#E8E0D5]/60 pointer-events-none"
-            />
-          </Link>
-        ) : (
-          <Link
-            href={productUrl}
-            prefetch={true}
-            className="relative z-10 flex flex-col items-center justify-center text-center p-4 group-hover:scale-105 transition-transform duration-300 focus:outline-none"
-            tabIndex={-1}
-            aria-hidden="true"
-          >
-            <div className="w-20 h-20 rounded-2xl bg-[#FFFFFF] border border-[#E8E0D5] flex items-center justify-center text-[#7C1D32] group-hover:border-[#7C1D32] group-hover:shadow-lg group-hover:shadow-[#7C1D32]/20 transition-all duration-300 shadow-inner">
-              <span className="font-mono text-2xl font-black">1</span>
-            </div>
-            <span className="text-[11px] font-mono text-[#6B5B5E] mt-3 uppercase tracking-widest font-semibold">
-              {product.sku}
-            </span>
-          </Link>
-        )}
+        <Link
+          href={productUrl}
+          prefetch={true}
+          className="relative z-10 flex h-full w-full items-center justify-center p-2 group-hover:scale-105 motion-safe:transition-transform"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <ProductImage
+            src={product.images?.[0]}
+            alt=""
+            className="h-full w-full rounded-xl border border-[#E8E0D5]/60 object-cover"
+          />
+        </Link>
 
         {/* Featured or Test Data badge (3D Popped) */}
         {product.is_test_data ? (

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { FALLBACK_PRODUCTS, FALLBACK_CATEGORIES, getProducts, getCategories } from "@/lib/services/products";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://shriradhacreation.com";
+  const baseUrl = "https://one-store-gray.vercel.app";
   const now = new Date();
 
   // Core static marketing and departmental routes

@@ -33,7 +33,7 @@ export default function NotFound() {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs transition-all shadow-md shadow-[#7C1D32]/10 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] font-bold text-xs transition-all shadow-md shadow-[#7C1D32]/10 flex items-center justify-center gap-2"
             >
               <Home className="h-4 w-4" />
               <span>Return Home</span>

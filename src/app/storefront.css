@@ -657,3 +657,12 @@
 .atelier-header .atelier-monogram {
   font-size: 1.05rem;
 }
+
+html:has(.atelier-cart-drawer[open]) {
+  overflow: hidden;
+}
+
+.atelier-cart-drawer :is(a, button):focus-visible {
+  outline: 2px solid #711e34;
+  outline-offset: -2px;
+}

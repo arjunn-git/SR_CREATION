@@ -1,3 +1,4 @@
+import { catalogImageSource } from "@/lib/config/catalog-images";
 import { cookies } from "next/headers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       images: [
         {
           url:
-            category.image_url ||
+            catalogImageSource(category.image_url) ||
             "/images/atelier/social.jpg",
           width: 1200,
           height: 630,
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       card: "summary_large_image",
       title,
       description,
-      images: [category.image_url || "/images/atelier/social.jpg"],
+      images: [catalogImageSource(category.image_url) || "/images/atelier/social.jpg"],
     },
   };
 }

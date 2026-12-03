@@ -8,6 +8,8 @@ import { useWishlist } from "@/lib/context/WishlistContext";
 import { getOrCreateAnonymousSessionId, getClientActor } from "@/lib/services/session";
 import { PriceDisplay } from "./PriceDisplay";
 import { VariantSelector } from "./VariantSelector";
+import { ProductImage } from "./ProductImage";
+import { isCatalogReferenceImage } from "@/lib/config/catalog-images";
 import type { Product, ProductVariant, Category } from "@/lib/types/database";
 import {
   ShieldCheck,
@@ -33,7 +35,7 @@ interface ProductDetailViewProps {
 
 export function ProductDetailView({ product }: ProductDetailViewProps) {
   const { market, setMarket } = useMarket();
-  const { addItem, setIsOpen } = useCart();
+  const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const isFav = isInWishlist(product.id);
 
@@ -45,6 +47,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const activeImage = product.images?.[activeImageIndex] || product.images?.[0];
 
   // Variant adjustments
   const adjInr = selectedVariant ? selectedVariant.price_inr_adjustment : 0;
@@ -93,15 +96,14 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
   const handleBuyNow = () => {
     if (isOutOfStock || !isAvailableInCurrentMarket) return;
-    addItem(product, selectedVariant, quantity);
+    addItem(product, selectedVariant, quantity, { openDrawer: false, imageUrl: activeImage });
     router.push("/checkout");
   };
 
   const handleAddToCart = () => {
     if (isOutOfStock || !isAvailableInCurrentMarket) return;
-    addItem(product, selectedVariant, quantity);
+    addItem(product, selectedVariant, quantity, { imageUrl: activeImage });
     setAddedToCart(true);
-    setIsOpen(true);
     setTimeout(() => {
       setAddedToCart(false);
     }, 2500);
@@ -114,26 +116,14 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         {/* Left: Product Image Stage */}
         <div className="space-y-4">
           <div className="relative aspect-square w-full rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center p-4 overflow-hidden shadow-2xl">
-            {product.images && product.images.length > 0 ? (
-              <img
-                key={activeImageIndex}
-                src={product.images[activeImageIndex] || product.images[0]}
-                alt={`${product.name} — ${selectedVariant?.name || "View"}`}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-full object-cover rounded-xl transition-all duration-300 animate-in fade-in zoom-in-95"
-              />
-            ) : (
-              <div className="relative z-10 flex flex-col items-center justify-center text-center">
-                <div className="w-40 h-40 rounded-3xl bg-[#FFFFFF] border border-[#E8E0D5] flex items-center justify-center text-[#7C1D32] shadow-2xl">
-                  <span className="font-mono text-5xl font-black">1</span>
-                </div>
-                <div className="mt-6 font-mono text-xs text-[#6B5B5E] uppercase tracking-widest">
-                  SKU: {selectedVariant?.sku || product.sku}
-                </div>
-              </div>
-            )}
+            <ProductImage
+              src={activeImage}
+              alt={product.name}
+              showPlaceholderLabel
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full rounded-xl object-contain"
+            />
 
             {/* Badges */}
             {product.is_test_data ? (
@@ -147,6 +137,10 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             ) : null}
           </div>
 
+          {isCatalogReferenceImage(activeImage) && (
+            <p className="text-sm text-[#66545a]">Illustrative photo. Contact us for current product photos.</p>
+          )}
+
           {/* Thumbnail Gallery */}
           {product.images && product.images.length > 1 && (
             <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-thin">
@@ -154,6 +148,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 <button
                   key={idx}
                   type="button"
+                  aria-label={`Show product photo ${idx + 1}`}
+                  aria-pressed={activeImageIndex === idx}
                   onClick={() => {
                     setActiveImageIndex(idx);
                     if (product.variants && product.variants[idx]) {
@@ -166,7 +162,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                       : "border-[#E8E0D5] opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt={`${product.name} ${idx + 1}`} className="w-full h-full object-cover" />
+                  <ProductImage src={img} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -233,7 +229,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <button
                 type="button"
                 onClick={() => setMarket(market === "IN" ? "GB" : "IN")}
-                className="px-4 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center gap-2"
               >
                 <span>Switch to {market === "IN" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}</span>
               </button>
@@ -343,7 +339,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   ? "bg-[#E8E0D5] text-[#6B5B5E] cursor-not-allowed"
                   : addedToCart
                   ? "bg-emerald-500 text-[#FAF7F2] shadow-lg shadow-emerald-500/20"
-                  : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] shadow-lg shadow-[#7C1D32]/10"
+                  : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] shadow-lg shadow-[#7C1D32]/10"
               }`}
             >
               {addedToCart ? (

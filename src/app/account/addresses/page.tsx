@@ -229,7 +229,7 @@ export default function AddressesPage() {
           {!showAddForm && (
             <button
               onClick={() => setShowAddForm(true)}
-              className="px-4 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center gap-2 shadow-lg shadow-[#7C1D32]/10"
+              className="px-4 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center gap-2 shadow-lg shadow-[#7C1D32]/10"
             >
               <Plus className="h-4 w-4" />
               <span>Add New Address</span>
@@ -443,7 +443,7 @@ export default function AddressesPage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] text-xs font-bold transition-all disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : "Save Address"}
               </button>

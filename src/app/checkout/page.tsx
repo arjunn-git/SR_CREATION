@@ -1,5 +1,7 @@
 "use client";
 
+import { ProductImage } from "@/components/storefront/ProductImage";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
@@ -46,8 +48,10 @@ interface SavedAddress {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, itemCount, subtotal, shippingFee, formattedSubtotal, formattedShippingFee, clearCart } =
-    useCart();
+  const {
+    items, itemCount, subtotal, shippingFee, formattedSubtotal, formattedShippingFee, clearCart,
+    appliedPromo, applyPromo, discountAmount, total: checkoutGrandTotal,
+  } = useCart();
   const { market } = useMarket();
 
   // Authentication & Profile States
@@ -83,14 +87,11 @@ export default function CheckoutPage() {
     orderNumber: string;
     accessToken?: string;
     message?: string;
+    totalAmount: number;
   } | null>(null);
 
   // Promo code state
-  const [promoCode, setPromoCode] = useState("");
-  const [appliedPromo, setAppliedPromo] = useState<{
-    code: string;
-    discountPercent: number;
-  } | null>(null);
+  const [promoCode, setPromoCode] = useState<string | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
 
   // Fetch authentication status, profile & saved addresses on mount
@@ -207,10 +208,7 @@ export default function CheckoutPage() {
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
     setPromoError(null);
-    const clean = promoCode.trim().toUpperCase();
-    if (clean === "LAUNCH10") {
-      setAppliedPromo({ code: "LAUNCH10", discountPercent: 10 });
-    } else {
+    if (!applyPromo(promoCode ?? appliedPromo?.code ?? "")) {
       setPromoError("Invalid code. Try LAUNCH10 for 10% off.");
     }
   };
@@ -290,10 +288,6 @@ export default function CheckoutPage() {
       setErrorMessage("Network error during sandbox completion.");
     }
   };
-
-  const total = subtotal + shippingFee;
-  const discountAmount = appliedPromo ? Math.round((subtotal * appliedPromo.discountPercent) / 100) : 0;
-  const checkoutGrandTotal = Math.max(0, total - discountAmount);
 
   const formatCurrency = (amount: number) => {
     if (market === "IN") {
@@ -430,13 +424,24 @@ export default function CheckoutPage() {
           const script = document.createElement("script");
           script.src = "https://checkout.razorpay.com/v1/checkout.js";
           script.async = true;
-          document.body.appendChild(script);
-          await new Promise((resolve) => (script.onload = resolve));
+          await new Promise<void>((resolve, reject) => {
+            script.onload = () => resolve();
+            script.onerror = () => {
+              script.remove();
+              reject(new Error("Unable to load Razorpay checkout."));
+            };
+            document.body.appendChild(script);
+          });
+        }
+
+        if (!Number.isFinite(data.totalAmount)) {
+          setErrorMessage("Could not confirm the order amount. Please contact support.");
+          return;
         }
 
         const options = {
           key: data.razorpayKeyId,
-          amount: Math.round(total * 100),
+          amount: Math.round(data.totalAmount * 100),
           currency: "INR",
           name: "Shri Radha Creation",
           description: `Order ${data.orderNumber}`,
@@ -557,6 +562,7 @@ export default function CheckoutPage() {
           orderNumber: data.orderNumber,
           accessToken: data.accessToken,
           message: data.message,
+          totalAmount: Number.isFinite(data.totalAmount) ? data.totalAmount : checkoutGrandTotal,
         });
         return;
       }
@@ -623,7 +629,7 @@ export default function CheckoutPage() {
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/login?next=/checkout"
-                  className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-lg shadow-[#7C1D32]/10"
+                  className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all shadow-lg shadow-[#7C1D32]/10"
                 >
                   Sign In to Continue &rarr;
                 </Link>
@@ -698,7 +704,7 @@ export default function CheckoutPage() {
                 {/* Dynamic Regional Payment Modal (Razorpay for India vs Stripe for UK) */}
                 {pendingTestOrder && (
                   <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-                    <div className="max-w-md w-full rounded-2xl bg-[#0c141e] border border-[#E8E0D5] overflow-hidden shadow-2xl space-y-0">
+                    <div className="max-w-md w-full rounded-2xl bg-[#FAF7F2] border border-[#E8E0D5] max-h-[90dvh] overflow-y-auto shadow-2xl space-y-0">
                       {/* Regional Gateway Brand Header */}
                       <div className="bg-[#FFFFFF] p-5 border-b border-[#E8E0D5] flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -717,14 +723,14 @@ export default function CheckoutPage() {
                         <div className="text-right">
                           <div className="text-[10px] text-[#6B5B5E] uppercase tracking-wider">Amount Due</div>
                           <div className="text-base font-extrabold text-[#1F1215] font-mono">
-                            {formatCurrency(total)}
+                            {formatCurrency(pendingTestOrder.totalAmount)}
                           </div>
                         </div>
                       </div>
 
                       {/* Modal Body */}
                       <div className="p-6 space-y-5">
-                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-950/40 border border-blue-800/80 text-[11px] text-blue-200">
+                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
                           <ShieldCheck className="h-4 w-4 text-[#7C1D32] shrink-0" />
                           <span>
                             {market === "IN"
@@ -782,10 +788,10 @@ export default function CheckoutPage() {
                                 <div className="space-y-1">
                                   <div className="font-semibold text-[#1F1215]">Klarna — Pay in 3 (0% Interest)</div>
                                   <div className="text-[11px] font-mono text-[#7C1D32]">
-                                    3 monthly instalments of £{(total / 3).toFixed(2)}
+                                    3 monthly instalments of £{(pendingTestOrder.totalAmount / 3).toFixed(2)}
                                   </div>
                                   <div className="text-[10px] text-[#6B5B5E]">
-                                    £{(total / 3).toFixed(2)} charged today, rest in 30 and 60 days
+                                    £{(pendingTestOrder.totalAmount / 3).toFixed(2)} charged today, rest in 30 and 60 days
                                   </div>
                                 </div>
                               )}
@@ -807,7 +813,7 @@ export default function CheckoutPage() {
                               <>
                                 <CheckCircle2 className="h-4 w-4" />
                                 <span>
-                                  Simulate Successful {market === "IN" ? "Razorpay" : "Stripe"} Payment: Pay {formatCurrency(total)}
+                                  Simulate Successful {market === "IN" ? "Razorpay" : "Stripe"} Payment: Pay {formatCurrency(pendingTestOrder.totalAmount)}
                                 </span>
                               </>
                             )}
@@ -1118,15 +1124,7 @@ export default function CheckoutPage() {
                         <div key={item.id} className="flex justify-between items-center text-xs gap-3">
                           <div className="flex items-center gap-2.5 min-w-0">
                             <div className="h-10 w-10 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center shrink-0 overflow-hidden">
-                              {itemImage ? (
-                                <img
-                                  src={itemImage}
-                                  alt={item.productName}
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <span className="font-mono text-xs text-[#7C1D32] font-bold">1</span>
-                              )}
+                              <ProductImage src={itemImage} alt="" className="h-full w-full object-cover" />
                             </div>
                             <div className="truncate max-w-[140px] sm:max-w-[170px]">
                               <span className="font-bold text-[#1F1215] block truncate">{item.productName}</span>
@@ -1150,9 +1148,10 @@ export default function CheckoutPage() {
                     <div className="flex gap-2">
                       <input
                         type="text"
-                        value={promoCode}
+                        value={promoCode ?? appliedPromo?.code ?? ""}
                         onChange={(e) => setPromoCode(e.target.value)}
-                        placeholder="Promo Code (e.g. LAUNCH10)"
+                        aria-label="Promotional code"
+                        placeholder="Promo code (e.g. LAUNCH10)"
                         className="flex-1 h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs font-mono uppercase text-[#1F1215] placeholder-[#6B5B5E] focus:outline-none focus:border-[#7C1D32]"
                       />
                       <button
@@ -1179,7 +1178,7 @@ export default function CheckoutPage() {
                       <span className="text-[#1F1215] font-semibold">{formattedSubtotal}</span>
                     </div>
                     {discountAmount > 0 && (
-                      <div className="flex justify-between text-emerald-400 font-semibold">
+                      <div className="flex justify-between text-emerald-800 font-semibold">
                         <span>Campaign Discount</span>
                         <span>-{formatCurrency(discountAmount)}</span>
                       </div>
@@ -1197,7 +1196,7 @@ export default function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={isLoading || (profileCompletion ? !profileCompletion.isComplete : false)}
-                    className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
                       <RefreshCw className="h-4 w-4 animate-spin" />

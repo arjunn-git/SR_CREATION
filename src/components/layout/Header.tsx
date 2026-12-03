@@ -629,7 +629,7 @@ export function Header() {
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#FFFFFF] transition-all"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#5E1425] transition-all"
                   >
                     <User className="h-4 w-4" />
                     <span>Sign In to Shri Radha Creation</span>

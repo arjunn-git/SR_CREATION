@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description:
     "Learn how Shri Radha Creation protects customer data across India (DPDP Act) and the UK (UK-GDPR). Zero telemetry tracking without consent, bank-grade encrypted checkout.",
   alternates: {
-    canonical: "https://shriradhacreation.com/privacy",
+    canonical: "https://one-store-gray.vercel.app/privacy",
   },
   openGraph: {
     title: "Privacy Policy — Shri Radha Creation",
     description: "Data security and privacy commitments for India and the UK.",
-    url: "https://shriradhacreation.com/privacy",
+    url: "https://one-store-gray.vercel.app/privacy",
     type: "website",
   },
 };

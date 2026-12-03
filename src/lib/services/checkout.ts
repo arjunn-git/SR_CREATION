@@ -1,3 +1,4 @@
+import { getDiscountAmount } from "@/lib/config/promotions";
 import crypto from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -169,10 +170,7 @@ export async function processCheckout(
     const shippingFee = computedSubtotal >= freeShippingThreshold ? 0 : standardShipping;
 
     // 4. Discount verification
-    let discountAmount = 0;
-    if (payload.promoCode?.toUpperCase() === "LAUNCH10") {
-      discountAmount = Math.round((computedSubtotal * 10) / 100);
-    }
+    const discountAmount = getDiscountAmount(computedSubtotal, payload.promoCode);
 
     const finalTotal = Math.max(0, computedSubtotal - discountAmount + shippingFee);
 

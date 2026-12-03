@@ -200,7 +200,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
           <button
             type="submit"
             disabled={searching || !searchQuery.trim()}
-            className="h-12 px-6 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0 shadow-lg shadow-[#7C1D32]/10"
+            className="h-12 px-6 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0 shadow-lg shadow-[#7C1D32]/10"
           >
             {searching ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -222,7 +222,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
 
         {/* Live Tracking Result Modal / Card */}
         {searchedOrder && (
-          <div className="max-w-3xl mx-auto mt-8 p-6 rounded-2xl bg-[#0c141e] border border-[#7C1D32]/50 shadow-2xl space-y-6 animate-in fade-in duration-200">
+          <div className="max-w-3xl mx-auto mt-8 p-6 rounded-2xl bg-white border border-[#7C1D32]/50 shadow-2xl space-y-6 animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5] pb-4">
               <div>
                 <span className="text-[10px] font-mono text-[#7C1D32] uppercase tracking-widest block font-bold">
@@ -336,7 +336,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
             </p>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] transition-all"
             >
               Browse Catalogue <ArrowRight className="h-4 w-4" />
             </Link>

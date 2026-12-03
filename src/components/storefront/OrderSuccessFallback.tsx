@@ -1,5 +1,7 @@
 "use client";
 
+import { ProductImage } from "@/components/storefront/ProductImage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -163,11 +165,7 @@ export function OrderSuccessFallback({ orderNumber }: OrderSuccessFallbackProps)
                 <div key={idx} className="py-3 flex items-center justify-between gap-4 text-xs">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-lg bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center shrink-0 overflow-hidden">
-                      {item.image_url ? (
-                        <img src={item.image_url} alt={item.product_name} className="w-full h-full object-cover" />
-                      ) : (
-                        <Package className="h-5 w-5 text-[#7C1D32]" />
-                      )}
+                      <ProductImage src={item.image_url} alt="" className="h-full w-full object-cover" />
                     </div>
                     <div>
                       <div className="font-bold text-[#1F1215]">{item.product_name}</div>
@@ -192,7 +190,7 @@ export function OrderSuccessFallback({ orderNumber }: OrderSuccessFallbackProps)
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             href="/orders"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10"
           >
             <span>Track in Order History</span>
             <ArrowRight className="h-4 w-4" />

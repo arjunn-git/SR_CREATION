@@ -3,6 +3,8 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useMarket } from "./MarketContext";
 import { FALLBACK_PRODUCTS } from "@/lib/services/products";
+import { catalogImageSource } from "@/lib/config/catalog-images";
+import { getDiscountAmount, getPromotion } from "@/lib/config/promotions";
 import { getOrCreateAnonymousSessionId, getClientActor } from "@/lib/services/session";
 import type { Product, ProductVariant } from "@/lib/types/database";
 
@@ -21,11 +23,17 @@ export interface CartLineItem {
 }
 
 export function getCartItemImage(item: CartLineItem): string | null {
-  if (item.imageUrl) return item.imageUrl;
+  const savedImage = catalogImageSource(item.imageUrl);
+  if (savedImage) return savedImage;
   const match = FALLBACK_PRODUCTS.find(
     (p) => p.id === item.productId || p.name.toLowerCase() === item.productName.toLowerCase()
   );
-  return match?.images?.[0] || null;
+  return catalogImageSource(match?.images?.[0]);
+}
+
+interface AddToCartOptions {
+  openDrawer?: boolean;
+  imageUrl?: string | null;
 }
 
 interface CartContextValue {
@@ -33,10 +41,14 @@ interface CartContextValue {
   itemCount: number;
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
-  addItem: (product: Product, variant?: ProductVariant | null, quantity?: number) => void;
+  addItem: (product: Product, variant?: ProductVariant | null, quantity?: number, options?: AddToCartOptions) => void;
   removeItem: (itemId: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
   clearCart: () => void;
+  appliedPromo: ReturnType<typeof getPromotion>;
+  applyPromo: (code: string) => boolean;
+  discountAmount: number;
+  formattedDiscount: string;
   subtotal: number;
   shippingFee: number;
   total: number;
@@ -45,12 +57,36 @@ interface CartContextValue {
   formattedTotal: string;
 }
 
+const promotionStorageKey = "one_store_cart_promotion";
+
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const { market } = useMarket();
   const [items, setItems] = useState<CartLineItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [promotionCode, setPromotionCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      setPromotionCode(getPromotion(sessionStorage.getItem(promotionStorageKey))?.code ?? null);
+    } catch {
+      // Cart and promotions still work when browser storage is unavailable.
+    }
+  }, []);
+
+  const applyPromo = (code: string) => {
+    const promotion = getPromotion(code);
+    if (!promotion) return false;
+
+    setPromotionCode(promotion.code);
+    try {
+      sessionStorage.setItem(promotionStorageKey, promotion.code);
+    } catch {
+      // Keep the promotion in memory for this visit.
+    }
+    return true;
+  };
 
   // Load cart from localStorage on mount and hydrate images for legacy items
   useEffect(() => {
@@ -59,19 +95,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         const saved = localStorage.getItem("one_store_cart");
         if (saved) {
           const parsed: CartLineItem[] = JSON.parse(saved);
-          const hydrated = parsed.map((item) => {
-            if (!item.imageUrl) {
-              const match = FALLBACK_PRODUCTS.find(
-                (p) => p.id === item.productId || p.name.toLowerCase() === item.productName.toLowerCase()
-              );
-              return {
-                ...item,
-                imageUrl: match?.images?.[0] || null,
-              };
-            }
-            return item;
-          });
-          setItems(hydrated);
+          setItems(parsed.map((item) => ({ ...item, imageUrl: getCartItemImage(item) })));
         } else {
           setItems([]);
         }
@@ -100,6 +124,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Save cart to localStorage
   const saveCart = (newItems: CartLineItem[]) => {
     setItems(newItems);
+    if (newItems.length === 0) {
+      setPromotionCode(null);
+      try {
+        sessionStorage.removeItem(promotionStorageKey);
+      } catch {
+        // Browser storage is optional.
+      }
+    }
     try {
       if (newItems.length === 0) {
         localStorage.removeItem("one_store_cart");
@@ -112,23 +144,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const addItem = (product: Product, variant?: ProductVariant | null, quantity = 1) => {
+  const addItem = (
+    product: Product,
+    variant?: ProductVariant | null,
+    quantity = 1,
+    { openDrawer = true, imageUrl }: AddToCartOptions = {},
+  ) => {
     const variantId = variant?.id || null;
     const itemId = `${product.id}-${variantId || "default"}`;
     const adjInr = variant?.price_inr_adjustment || 0;
     const adjGbp = variant?.price_gbp_adjustment || 0;
     const maxInv = variant?.inventory_count ?? 10;
-    const primaryImage = product.images?.[0] || null;
+    const primaryImage = catalogImageSource(imageUrl ?? product.images?.[0]);
 
     const existingIndex = items.findIndex((i) => i.id === itemId);
 
     if (existingIndex > -1) {
       const updated = [...items];
       const newQty = Math.min(maxInv, updated[existingIndex].quantity + quantity);
-      updated[existingIndex].quantity = newQty;
-      if (!updated[existingIndex].imageUrl && primaryImage) {
-        updated[existingIndex].imageUrl = primaryImage;
-      }
+      updated[existingIndex] = {
+        ...updated[existingIndex],
+        quantity: newQty,
+        imageUrl: primaryImage ?? updated[existingIndex].imageUrl,
+      };
       saveCart(updated);
     } else {
       const newItem: CartLineItem = {
@@ -178,7 +216,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // Ignored
     }
 
-    setIsOpen(true);
+    setIsOpen(openDrawer);
   };
 
   const removeItem = (itemId: string) => {
@@ -301,7 +339,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const freeShippingThreshold = market === "IN" ? 5000 : 50;
   const standardShipping = market === "IN" ? 250 : 5;
   const shippingFee = subtotal >= freeShippingThreshold || items.length === 0 ? 0 : standardShipping;
-  const total = subtotal + shippingFee;
+  const appliedPromo = items.length > 0 ? getPromotion(promotionCode) : null;
+  const discountAmount = getDiscountAmount(subtotal, appliedPromo?.code);
+  const total = Math.max(0, subtotal - discountAmount + shippingFee);
 
   const formatCurrency = (amount: number) => {
     if (market === "IN") {
@@ -329,6 +369,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         removeItem,
         updateQuantity,
         clearCart,
+        appliedPromo,
+        applyPromo,
+        discountAmount,
+        formattedDiscount: formatCurrency(discountAmount),
         subtotal,
         shippingFee,
         total,

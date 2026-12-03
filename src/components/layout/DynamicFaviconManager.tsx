@@ -71,12 +71,8 @@ export function DynamicFaviconManager() {
       }
       linkApple.href = effectiveHref;
 
-      // 4. Remove any stale/conflicting raster icon links (e.g. Next.js injected /favicon.ico?...)
-      // so Chrome doesn't prioritize an old cached .ico over the dynamic SVG
-      const conflictingIcons = head.querySelectorAll(
-        "link[rel*='icon']:not(#dynamic-favicon):not(#dynamic-shortcut-icon):not(#dynamic-apple-icon)"
-      );
-      conflictingIcons.forEach((el) => el.remove());
+      // Keep route icons last without removing links that Next.js manages.
+      head.append(linkIcon, linkShortcut, linkApple);
     } catch (err) {
       console.warn("Could not dynamically update browser tab favicon:", err);
     }

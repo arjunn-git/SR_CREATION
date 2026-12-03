@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description:
     "Comprehensive dual-market shipping policy for Shri Radha Creation. Expedited air transit via Blue Dart in India and Royal Mail / DPD in the United Kingdom.",
   alternates: {
-    canonical: "https://shriradhacreation.com/shipping-policy",
+    canonical: "https://one-store-gray.vercel.app/shipping-policy",
   },
   openGraph: {
     title: "Shipping & Fulfillment Policy — Shri Radha Creation",
     description: "Insured express delivery terms across India and the United Kingdom.",
-    url: "https://shriradhacreation.com/shipping-policy",
+    url: "https://one-store-gray.vercel.app/shipping-policy",
     type: "website",
   },
 };

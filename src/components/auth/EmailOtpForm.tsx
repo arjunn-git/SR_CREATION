@@ -344,7 +344,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -479,7 +479,7 @@ export function EmailOtpForm({ mode }: EmailOtpFormProps) {
           <button
             type="submit"
             disabled={isLoading || otpCode.length !== 6}
-            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-sm hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <RefreshCw className="h-4 w-4 animate-spin" />

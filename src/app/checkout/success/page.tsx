@@ -167,7 +167,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
         <div className="grid grid-cols-2 gap-3 pt-2">
           <Link
             href="/checkout"
-            className="h-11 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#7C1D32]/10 transition-all hover:bg-[#FFFFFF]"
+            className="h-11 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#7C1D32]/10 transition-all hover:bg-[#5E1425]"
           >
             <span>Retry Payment</span>
             <RefreshCw className="h-3.5 w-3.5" />
@@ -226,7 +226,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
         <div className="flex items-center justify-center gap-3 pt-2">
           <Link
             href={`/checkout/success?orderNumber=${order.order_number}${token ? `&token=${token}` : ""}`}
-            className="px-5 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center gap-2 transition-all hover:bg-[#FFFFFF]"
+            className="px-5 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs flex items-center gap-2 transition-all hover:bg-[#5E1425]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Check Payment Status</span>
@@ -322,7 +322,7 @@ async function SuccessDetails({ searchParams }: SuccessPageProps) {
         </Link>
         <Link
           href="/products"
-          className="h-11 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] flex items-center justify-center gap-1.5 shadow-lg shadow-[#7C1D32]/10 transition-all"
+          className="h-11 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] flex items-center justify-center gap-1.5 shadow-lg shadow-[#7C1D32]/10 transition-all"
         >
           <span>Continue Shopping</span>
           <ArrowRight className="h-3.5 w-3.5" />

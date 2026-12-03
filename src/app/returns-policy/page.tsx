@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description:
     "Risk-free shopping with 14-day hassle-free returns across India and the United Kingdom. Simple prepaid returns and 1-year product warranty.",
   alternates: {
-    canonical: "https://shriradhacreation.com/returns-policy",
+    canonical: "https://one-store-gray.vercel.app/returns-policy",
   },
   openGraph: {
     title: "14-Day Returns & Refund Policy — Shri Radha Creation",
     description: "Hassle-free return guarantees in India and the UK.",
-    url: "https://shriradhacreation.com/returns-policy",
+    url: "https://one-store-gray.vercel.app/returns-policy",
     type: "website",
   },
 };

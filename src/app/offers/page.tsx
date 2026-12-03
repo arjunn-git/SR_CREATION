@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Exclusive Offers & Launch Perks — Shri Radha Creation",
-    description: "Get 10% off with promo code LAUNCH10 plus free shipping above ₹2,999 / £40.",
+    description: "Get 10% off with promo code LAUNCH10 plus free shipping on orders of ₹5,000 / £50 or more.",
     url: "/offers",
     type: "website",
   },
@@ -71,7 +71,7 @@ export default function OffersPage() {
                 </div>
                 <Link
                   href="/products"
-                  className="w-full py-3 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-[#7C1D32]/10"
+                  className="w-full py-3 rounded-xl bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-[#7C1D32]/10"
                 >
                   <span>Shop Catalogue with LAUNCH10</span>
                   <ArrowRight className="h-4 w-4" />
@@ -93,9 +93,9 @@ export default function OffersPage() {
                 <div>
                   <h3 className="text-xl font-bold text-[#1F1215]">Complimentary Express Shipping</h3>
                   <p className="text-xs text-[#6B5B5E] mt-2 leading-relaxed">
-                    Free standard express dispatch on domestic India orders over{" "}
-                    <strong className="text-[#1F1215]">₹4,999</strong> and UK mainland orders over{" "}
-                    <strong className="text-[#1F1215]">£50.00</strong>.
+                    Free standard express dispatch on domestic India orders of{" "}
+                    <strong className="text-[#1F1215]">₹5,000</strong> or more and UK mainland orders of{" "}
+                    <strong className="text-[#1F1215]">£50.00</strong> or more.
                   </p>
                 </div>
               </div>

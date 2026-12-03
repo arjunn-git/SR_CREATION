@@ -1,3 +1,4 @@
+import { catalogImageSource } from "@/lib/config/catalog-images";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductDetailView } from "@/components/storefront/ProductDetailView";
@@ -12,7 +13,7 @@ interface ProductPageProps {
   }>;
 }
 
-const baseUrl = "https://shriradhacreation.com";
+const baseUrl = "https://one-store-gray.vercel.app";
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const primaryImage = product.images?.[0] || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&h=630&q=80";
+  const primaryImage = catalogImageSource(product.images?.[0]) || "/images/atelier/social.jpg";
   const title = `${product.seo_title || product.name} — Dual Market (INR ₹ & GBP £)`;
   const description =
     product.seo_description ||
@@ -81,7 +82,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: product.images || [],
+    image: (product.images || []).flatMap((src: string) => {
+      const source = catalogImageSource(src);
+      return source ? [source.startsWith("/") ? `${baseUrl}${source}` : source] : [];
+    }),
     description: product.description,
     sku: product.sku,
     brand: {

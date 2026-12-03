@@ -728,7 +728,7 @@ export function UserProfileClient({
             {nextCheckout && (
               <Link
                 href={nextCheckout}
-                className="px-4 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#FFFFFF] text-[#FAF7F2] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#7C1D32]/10"
+                className="px-4 py-2.5 rounded-xl bg-[#7C1D32] hover:bg-[#5E1425] text-[#FAF7F2] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#7C1D32]/10"
               >
                 <span>Continue to Checkout</span>
                 <ArrowRight className="h-4 w-4" />
@@ -916,7 +916,7 @@ export function UserProfileClient({
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-lg shadow-[#7C1D32]/10"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all shadow-lg shadow-[#7C1D32]/10"
                 >
                   <span>Explore Catalogue</span>
                   <ArrowRight className="h-4 w-4" />
@@ -991,7 +991,7 @@ export function UserProfileClient({
               <button
                 type="button"
                 onClick={handleOpenAddAddress}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add Address</span>
@@ -1229,7 +1229,7 @@ export function UserProfileClient({
                 <button
                   type="submit"
                   disabled={isSavingAddress}
-                  className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] text-xs font-bold transition-all disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] text-xs font-bold transition-all disabled:opacity-50"
                 >
                   {isSavingAddress ? "Saving..." : editingAddressId ? "Update Address" : "Save Address"}
                 </button>
@@ -1631,7 +1631,7 @@ export function UserProfileClient({
             <button
               type="submit"
               disabled={isSavingProfile}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all disabled:opacity-50 shadow-md shadow-[#7C1D32]/10"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all disabled:opacity-50 shadow-md shadow-[#7C1D32]/10"
             >
               <Save className="h-4 w-4" />
               <span>{isSavingProfile ? "Saving Profile..." : "Permanently Save Profile"}</span>

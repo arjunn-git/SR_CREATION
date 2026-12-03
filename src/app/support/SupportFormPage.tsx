@@ -97,12 +97,12 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
               </div>
 
               {submitted ? (
-                <div className="p-6 rounded-2xl bg-[#0c141e] border border-emerald-500/50 text-center space-y-4 shadow-2xl animate-in fade-in duration-200">
+                <div className="p-6 rounded-2xl bg-white border border-emerald-500/50 text-center space-y-4 shadow-2xl animate-in fade-in duration-200">
                   <div className="h-14 w-14 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-widest block">
+                    <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest block">
                       Dispatched Successfully
                     </span>
                     <h3 className="text-lg font-black text-[#1F1215] mt-0.5">
@@ -156,7 +156,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                     </button>
                     <Link
                       href="/orders"
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] text-xs font-bold hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] text-xs font-bold hover:bg-[#5E1425] transition-all flex items-center justify-center gap-1.5"
                     >
                       <span>Track an Order</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -240,7 +240,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
+                    className="w-full h-12 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>

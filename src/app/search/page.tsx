@@ -58,7 +58,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
           <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#6B5B5E]" />
           <button
             type="submit"
-            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] transition-all"
           >
             Search
           </button>

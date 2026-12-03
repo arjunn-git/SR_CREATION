@@ -1,5 +1,7 @@
 "use client";
 
+import { ProductImage } from "@/components/storefront/ProductImage";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Check, ShoppingBag, ArrowUpRight } from "lucide-react";
@@ -49,15 +51,7 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
         onClick={onNavigate}
         className="relative h-14 w-14 rounded-lg overflow-hidden bg-[#FFFFFF] border border-[#E8E0D5] shrink-0 flex items-center justify-center"
       >
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            className="h-full w-full object-cover group-hover:scale-105 transition-transform"
-          />
-        ) : (
-          <span className="font-mono text-sm font-bold text-[#7C1D32]">1</span>
-        )}
+        <ProductImage src={product.imageUrl} alt="" className="h-full w-full object-cover" />
       </Link>
 
       {/* Details */}
@@ -101,7 +95,7 @@ export function AIProductCard({ product, onNavigate }: AIProductCardProps) {
           className={`flex items-center justify-center h-7 px-2.5 rounded-lg text-[10px] font-bold transition-all ${
             added
               ? "bg-emerald-500 text-[#FAF7F2]"
-              : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#FFFFFF] disabled:opacity-40 disabled:cursor-not-allowed"
+              : "bg-[#7C1D32] text-[#FAF7F2] hover:bg-[#5E1425] disabled:opacity-40 disabled:cursor-not-allowed"
           }`}
           title="Add to Shopping Cart"
         >

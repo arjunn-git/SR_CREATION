@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   description:
     "Legal terms and commercial conditions governing orders, guarantees, returns, and digital services across India and the United Kingdom.",
   alternates: {
-    canonical: "https://shriradhacreation.com/terms",
+    canonical: "https://one-store-gray.vercel.app/terms",
   },
   openGraph: {
     title: "Terms & Conditions — Shri Radha Creation",
     description: "Terms of service and digital sales agreements for Shri Radha Creation.",
-    url: "https://shriradhacreation.com/terms",
+    url: "https://one-store-gray.vercel.app/terms",
     type: "website",
   },
 };

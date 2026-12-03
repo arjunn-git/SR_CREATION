@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductImage } from "./ProductImage";
 import { useMarket } from "@/lib/context/MarketContext";
 import type { ProductVariant } from "@/lib/types/database";
 
@@ -74,11 +75,7 @@ export function VariantSelector({
                         : "border-[#E8E0D5] group-hover:border-[#6B5B5E]"
                     }`}
                   >
-                    <img
-                      src={variantThumbnail}
-                      alt={v.name}
-                      className="h-full w-full object-cover"
-                    />
+                    <ProductImage src={variantThumbnail} alt="" className="h-full w-full object-cover" />
                   </div>
                 )}
                 <div className="min-w-0">

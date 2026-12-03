@@ -1,5 +1,7 @@
 "use client";
 
+import { ProductImage } from "@/components/storefront/ProductImage";
+
 import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -95,7 +97,7 @@ export default function WishlistPage() {
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all shadow-lg shadow-[#7C1D32]/10"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] transition-all shadow-lg shadow-[#7C1D32]/10"
                 >
                   <span>Explore Catalogue</span>
                   <ArrowRight className="h-4 w-4" />
@@ -126,15 +128,7 @@ export default function WishlistPage() {
                   >
                     <div className="flex items-start gap-4">
                       <div className="h-20 w-20 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center shrink-0 overflow-hidden relative">
-                        {item.images && item.images[0] ? (
-                          <img
-                            src={item.images[0]}
-                            alt={item.name}
-                            className="w-full h-full object-cover rounded-xl"
-                          />
-                        ) : (
-                          <span className="font-mono font-bold text-xl text-[#7C1D32]">1</span>
-                        )}
+                        <ProductImage src={item.images?.[0]} alt="" className="h-full w-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
                         {item.category && (
@@ -161,7 +155,7 @@ export default function WishlistPage() {
                       <button
                         type="button"
                         onClick={() => handleMoveToCart(item)}
-                        className="flex-1 h-11 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10"
+                        className="flex-1 h-11 px-4 rounded-xl bg-[#7C1D32] text-[#FAF7F2] font-semibold text-xs hover:bg-[#5E1425] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C1D32]/10"
                       >
                         <ShoppingBag className="h-4 w-4" />
                         <span>Move to Shopping Cart</span>
