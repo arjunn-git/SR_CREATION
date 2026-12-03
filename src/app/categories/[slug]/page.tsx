@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { storeName, storeUrl } from "@/lib/config/store-brand";
 import { storefrontPageMetadata, structuredData } from "@/lib/config/storefront-seo";
 import { catalogImageSource } from "@/lib/config/catalog-images";
@@ -47,7 +48,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const cookieStore = await cookies();
   const rawMarket = cookieStore.get("one_store_market")?.value;
-  const market = (rawMarket === "GB" ? "GB" : "IN") as "IN" | "GB";
+  const market = storefrontMarket(rawMarket);
 
   const products = await getProducts({ categorySlug: slug, market });
 

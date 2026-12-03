@@ -121,7 +121,7 @@ export default async function AdminPortalDashboard() {
       </div>
 
       {/* Key Financial & Operational Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
         {/* Metric 1: India Revenue */}
         <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
@@ -144,10 +144,10 @@ export default async function AdminPortalDashboard() {
           </div>
         </div>
 
-        {/* Metric 2: UK Revenue */}
+        {gbpCompletedOrders.length > 0 && (
         <div className="p-5 sm:p-6 owner-panel space-y-3">
           <div className="flex justify-between items-center text-xs text-[#6B5B5E]">
-            <span className="font-medium">Gross Volume (UK)</span>
+            <span className="font-medium">Historical UK sales</span>
             <div className="p-2 rounded-xl bg-[#FFFFFF]/40 border border-[#E8E0D5]/60 text-[#7C1D32]">
               <DollarSign className="h-3.5 w-3.5" />
             </div>
@@ -165,6 +165,7 @@ export default async function AdminPortalDashboard() {
             )}
           </div>
         </div>
+        )}
 
         {/* Metric 3: Pending Fulfillment */}
         <div className="p-5 sm:p-6 owner-panel space-y-3">

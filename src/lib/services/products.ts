@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isLiveSupabaseConfigured } from "@/lib/services/auth";
 import type { Product, ProductVariant, Category } from "@/lib/types/database";
@@ -253,23 +254,18 @@ export const FALLBACK_PRODUCTS: (Product & { variants: ProductVariant[]; categor
   },
 ];
 
+type PublicCatalogProduct = Product & { category?: Category; variants: ProductVariant[] };
+
+const publicCatalogSelect =
+  "id,slug,name,description,category_id,images,price_inr,compare_at_price_inr,price_gbp,compare_at_price_gbp,sku,status,seo_title,seo_description,is_featured,is_test_data,available_in_in,available_in_gb,shipping_info,created_at,updated_at,category:categories(*),variants:product_variants(id,product_id,name,sku,price_inr_adjustment,price_gbp_adjustment,inventory_count,low_stock_threshold,options,created_at)";
+
 export async function getProducts(options?: {
   categorySlug?: string;
   searchQuery?: string;
   featuredOnly?: boolean;
   market?: "IN" | "GB";
 }) {
-  let resolvedMarket = options?.market;
-  if (!resolvedMarket && typeof window !== "undefined") {
-    try {
-      const saved = localStorage.getItem("one_store_market") as "IN" | "GB";
-      if (saved === "IN" || saved === "GB") resolvedMarket = saved;
-    } catch {
-      // Ignore
-    }
-  }
-
-  const effectiveOptions = { ...options, market: resolvedMarket };
+  const effectiveOptions = { ...options, market: storefrontMarket(options?.market) };
 
   if (!isLiveSupabaseConfigured()) {
     return filterFallbackProducts(effectiveOptions);
@@ -279,11 +275,11 @@ export async function getProducts(options?: {
     const supabase = createPublicClient();
     let query = supabase
       .from("products")
-      .select("*, category:categories(*), variants:product_variants(*)")
-      .eq("status", "active");
+      .select(publicCatalogSelect)
+      .eq("status", "active").or("is_test_data.is.null,is_test_data.eq.false");
 
     if (effectiveOptions.market === "IN") {
-      query = query.eq("available_in_in", true);
+      query = query.or("available_in_in.is.null,available_in_in.eq.true");
     } else if (effectiveOptions.market === "GB") {
       query = query.eq("available_in_gb", true);
     }
@@ -292,7 +288,7 @@ export async function getProducts(options?: {
       query = query.eq("is_featured", true);
     }
 
-    const { data, error } = await query;
+    const { data, error } = await query.overrideTypes<PublicCatalogProduct[], { merge: false }>();
     if (error || !data) {
       return filterFallbackProducts(effectiveOptions);
     }
@@ -326,10 +322,12 @@ export async function getProductBySlug(slug: string) {
     const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("products")
-      .select("*, category:categories(*), variants:product_variants(*)")
+      .select(publicCatalogSelect)
       .eq("slug", slug)
       .eq("status", "active")
-      .maybeSingle();
+      .or("is_test_data.is.null,is_test_data.eq.false")
+      .or("available_in_in.is.null,available_in_in.eq.true")
+      .maybeSingle().overrideTypes<PublicCatalogProduct, { merge: false }>();
 
     if (error) return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
     return data;

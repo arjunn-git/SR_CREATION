@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Exclusive Offers & Launch Discounts (LAUNCH10)",
   description:
-    "Unlock special promotional discounts and complimentary express air delivery in India (INR) and the UK (GBP). Use code LAUNCH10 at checkout.",
+    "Unlock special promotional discounts and complimentary express air delivery in India. Use code LAUNCH10 at checkout.",
   alternates: {
     canonical: "/offers",
   },
@@ -37,7 +37,7 @@ export default function OffersPage() {
             </h1>
             <p className="text-sm text-[#6B5B5E] leading-relaxed">
               Curated savings, introductory promotional codes, and complimentary express delivery
-              across India (₹ INR) and the United Kingdom (£ GBP).
+              on orders in India.
             </p>
           </div>
 
@@ -94,15 +94,14 @@ export default function OffersPage() {
                   <h3 className="text-xl font-bold text-[#1F1215]">Complimentary Express Shipping</h3>
                   <p className="text-xs text-[#6B5B5E] mt-2 leading-relaxed">
                     Free standard express dispatch on domestic India orders of{" "}
-                    <strong className="text-[#1F1215]">₹5,000</strong> or more and UK mainland orders of{" "}
-                    <strong className="text-[#1F1215]">£50.00</strong> or more.
+                    <strong className="text-[#1F1215]">₹5,000</strong> or more.
                   </p>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-[#E8E0D5] space-y-3">
                 <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#6B5B5E]">
-                  Blue Dart &amp; Delhivery in India • Royal Mail Tracked 24 in the UK.
+                  Delivery within India.
                 </div>
                 <Link
                   href="/products"

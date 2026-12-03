@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { isSellingMarket, storefrontMarket } from "@/lib/config/market";
 import { BRAND, type SupportedMarket, type SupportedCurrency } from "@/lib/constants/brand";
 import { getOrCreateAnonymousSessionId, pingSessionHeartbeat, getClientActor } from "@/lib/services/session";
 
@@ -27,12 +28,11 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
   const [market, setMarketState] = useState<SupportedMarket>("IN");
 
   useEffect(() => {
-    // Check saved market in localStorage or cookie
-    const saved = localStorage.getItem("one_store_market") as SupportedMarket;
-    const currentMarket = saved && (saved === "IN" || saved === "GB") ? saved : "IN";
-    if (saved && (saved === "IN" || saved === "GB")) {
-      setMarketState(saved);
-    }
+    let currentMarket = storefrontMarket(null);
+    try {
+      currentMarket = storefrontMarket(localStorage.getItem("one_store_market"));
+    } catch {}
+    setMarketState(currentMarket);
 
     // Ping real session heartbeat
     pingSessionHeartbeat(currentMarket);
@@ -44,7 +44,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setMarket = (newMarket: SupportedMarket) => {
-    if (newMarket === market) return;
+    if (newMarket === market || !isSellingMarket(newMarket)) return;
     const previousMarket = market;
     setMarketState(newMarket);
 

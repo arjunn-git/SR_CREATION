@@ -14,7 +14,7 @@ export async function GET() {
   const access = await openAdminData();
   if (access.response) return access.response;
   const { data, error } = await access.db.from("categories").select("*").order("name");
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "catalog");
   return NextResponse.json({ success: true, categories: data });
 }
 
@@ -38,7 +38,7 @@ async function saveCategory(request: Request, id?: string) {
   const values = { ...input.data, slug };
   const table = access.db.from("categories");
   const { data, error } = await (id ? table.update(values).eq("id", id) : table.insert(values)).select().maybeSingle();
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "catalog");
   if (!data) return NextResponse.json({ error: "Collection not found." }, { status: 404 });
   return NextResponse.json({ success: true, category: data }, { status: id ? 200 : 201 });
 }

@@ -7,13 +7,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "14-Day Returns & Refund Policy — Shri Radha Creation",
   description:
-    "Risk-free shopping with 14-day hassle-free returns across India and the United Kingdom. Simple prepaid returns and 1-year product warranty.",
+    "Risk-free shopping with 14-day hassle-free returns in India. Simple prepaid returns and 1-year product warranty.",
   alternates: {
     canonical: "https://one-store-gray.vercel.app/returns-policy",
   },
   openGraph: {
     title: "14-Day Returns & Refund Policy — Shri Radha Creation",
-    description: "Hassle-free return guarantees in India and the UK.",
+    description: "Hassle-free return guarantees in India.",
     url: "https://one-store-gray.vercel.app/returns-policy",
     type: "website",
   },
@@ -34,7 +34,7 @@ export default function ReturnsPolicyPage() {
               Returns &amp; Refunds Policy
             </h1>
             <p className="text-xs md:text-sm text-[#6B5B5E]">
-              14-day hassle-free returns across all orders in India and the United Kingdom.
+              14-day hassle-free returns across orders in India.
             </p>
           </div>
 
@@ -73,8 +73,7 @@ export default function ReturnsPolicyPage() {
             <h2 className="text-lg font-bold text-[#1F1215]">Refund Processing Times</h2>
             <p>
               Once your returned item is received and inspected at our regional hub, your refund will
-              be credited back via Razorpay (India: 3-5 banking days) or Stripe (UK: 2-4 business
-              days).
+              be credited to your original payment method.
             </p>
           </div>
         </div>

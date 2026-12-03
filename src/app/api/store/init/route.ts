@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getProducts } from "@/lib/services/products";
@@ -6,7 +7,7 @@ export async function GET() {
   try {
     const cookieStore = await cookies();
     const rawMarket = cookieStore.get("one_store_market")?.value;
-    const market = rawMarket === "GB" ? "GB" : "IN";
+    const market = storefrontMarket(rawMarket);
 
     // Fast catalog prefetch
     const products = await getProducts({ market });

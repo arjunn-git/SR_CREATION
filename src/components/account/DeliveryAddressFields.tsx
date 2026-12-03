@@ -87,7 +87,7 @@ export function DeliveryAddressFields({
               setAddress((current) => ({ ...current, country_code: value, postal_code: "", city: "", state_or_province: "" }));
             }}>
               <option value="IN">India</option>
-              <option value="GB">United Kingdom</option>
+              {country === "GB" && <option value="GB">United Kingdom</option>}
             </select>
           </label>
         </>

@@ -7,13 +7,11 @@ export async function GET(request: Request) {
   if (access.response) return access.response;
   const { searchParams } = new URL(request.url);
   const status = searchParams.get("status");
-  const market = searchParams.get("market");
   const q = searchParams.get("q")?.trim().toLowerCase();
   let query = access.db.from("products").select(catalogProductSelect).order("created_at", { ascending: false });
   if (status && status !== "all") query = query.eq("status", status);
-  if (market === "IN" || market === "GB") query = query.eq(market === "IN" ? "available_in_in" : "available_in_gb", true);
   const { data, error } = await query;
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "catalog");
   const products = q ? data.filter((item) => `${item.name} ${item.sku} ${item.description}`.toLowerCase().includes(q)) : data;
   return NextResponse.json({ success: true, products });
 }
@@ -29,9 +27,9 @@ export async function POST(request: Request) {
 
   const { data, error } = await access.db.rpc("save_store_product", {
     p_id: null,
-    p_product: { ...product, slug },
+    p_product: { ...product, slug, available_in_gb: false },
     p_variants: variants || [{ name: "Standard", sku: `${product.sku}-STD`, inventory_count: 0, low_stock_threshold: 5, options: {} }],
   });
-  if (error) return adminDataError(error);
+  if (error) return adminDataError(error, "catalog");
   return NextResponse.json({ success: true, product: { id: data, slug } }, { status: 201 });
 }

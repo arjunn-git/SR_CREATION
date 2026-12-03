@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms & Conditions — Shri Radha Creation",
   description:
-    "Legal terms and commercial conditions governing orders, guarantees, returns, and digital services across India and the United Kingdom.",
+    "Legal terms and commercial conditions governing orders, guarantees, returns, and digital services in India.",
   alternates: {
     canonical: "https://one-store-gray.vercel.app/terms",
   },
@@ -43,10 +43,9 @@ export default function TermsPage() {
               be bound by these Terms and Conditions and our Privacy Policy.
             </p>
 
-            <h2 className="text-lg font-bold text-[#1F1215]">2. Dual Market Pricing &amp; Currency</h2>
+            <h2 className="text-lg font-bold text-[#1F1215]">2. Pricing and currency</h2>
             <p>
-              Prices displayed in Indian Rupees (INR ₹) apply to domestic deliveries in India. Prices
-              displayed in British Pounds (GBP £) apply to domestic deliveries in the United Kingdom.
+              Online prices are displayed in Indian rupees and apply to deliveries within India.
               Shri Radha Creation reserves the right to adjust catalogue pricing to reflect changes in
               manufacturing, supplier costs, or currency fluctuations prior to order confirmation.
             </p>
@@ -61,9 +60,7 @@ export default function TermsPage() {
 
             <h2 className="text-lg font-bold text-[#1F1215]">4. Governing Law</h2>
             <p>
-              For transactions in India, these terms are governed by the laws of India. For
-              transactions in the United Kingdom, these terms are governed by the laws of England and
-              Wales.
+              For transactions in India, these terms are governed by the laws of India.
             </p>
           </div>
         </div>

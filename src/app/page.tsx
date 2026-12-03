@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,7 +28,7 @@ const collections = [
 
 export default async function Home() {
   const cookieStore = await cookies();
-  const market = cookieStore.get("one_store_market")?.value === "GB" ? "GB" : "IN";
+  const market = storefrontMarket(cookieStore.get("one_store_market")?.value);
   const [categories, featuredProducts, settings] = await Promise.all([
     getCategories(),
     getProducts({ featuredOnly: true, market }),

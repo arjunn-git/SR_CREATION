@@ -30,6 +30,7 @@ interface VariantFormItem {
   price_gbp_adjustment: number;
   cost_price_inr: number;
   cost_price_gbp: number;
+  options?: Record<string, string>;
   inventory_count: number;
   low_stock_threshold: number;
 }
@@ -60,18 +61,12 @@ export default function AdminPortalEditProductPage() {
   const [comparePriceInr, setComparePriceInr] = useState<number | "">("");
   const [costPriceInr, setCostPriceInr] = useState<number | "">("");
 
-  const [priceGbp, setPriceGbp] = useState<number | "">("");
-  const [comparePriceGbp, setComparePriceGbp] = useState<number | "">("");
-  const [costPriceGbp, setCostPriceGbp] = useState<number | "">("");
-
   // Dropshipping & Operations
   const [supplierName, setSupplierName] = useState("");
   const [availableInIn, setAvailableInIn] = useState(true);
-  const [availableInGb, setAvailableInGb] = useState(true);
   const [shippingInfo, setShippingInfo] = useState("");
   const [status, setStatus] = useState<"active" | "draft" | "archived">("active");
   const [isFeatured, setIsFeatured] = useState(false);
-  const [isTestData, setIsTestData] = useState(false);
 
   // SEO
   const [seoTitle, setSeoTitle] = useState("");
@@ -107,16 +102,14 @@ export default function AdminPortalEditProductPage() {
         setPriceInr(p.price_inr ?? "");
         setComparePriceInr(p.compare_at_price_inr ?? "");
         setCostPriceInr(p.cost_price_inr ?? "");
-        setPriceGbp(p.price_gbp ?? "");
-        setComparePriceGbp(p.compare_at_price_gbp ?? "");
-        setCostPriceGbp(p.cost_price_gbp ?? "");
+
         setSupplierName(p.supplier_name || "");
         setAvailableInIn(p.available_in_in ?? true);
-        setAvailableInGb(p.available_in_gb ?? true);
+
         setShippingInfo(p.shipping_info || "");
         setStatus(p.status || "active");
         setIsFeatured(!!p.is_featured);
-        setIsTestData(!!p.is_test_data);
+
         setSeoTitle(p.seo_title || "");
         setSeoDescription(p.seo_description || "");
 
@@ -130,6 +123,7 @@ export default function AdminPortalEditProductPage() {
               price_gbp_adjustment: v.price_gbp_adjustment || 0,
               cost_price_inr: v.cost_price_inr || 0,
               cost_price_gbp: v.cost_price_gbp || 0,
+              options: v.options || {},
               inventory_count: v.inventory_count || 0,
               low_stock_threshold: v.low_stock_threshold ?? 5,
             }))
@@ -245,13 +239,10 @@ export default function AdminPortalEditProductPage() {
         price_inr: Number(priceInr),
         compare_at_price_inr: comparePriceInr !== "" ? Number(comparePriceInr) : null,
         cost_price_inr: costPriceInr !== "" ? Number(costPriceInr) : 0,
-        price_gbp: Number(priceGbp),
-        compare_at_price_gbp: comparePriceGbp !== "" ? Number(comparePriceGbp) : null,
-        cost_price_gbp: costPriceGbp !== "" ? Number(costPriceGbp) : 0,
+
         supplier_name: supplierName.trim() || null,
         available_in_in: availableInIn,
-        available_in_gb: availableInGb,
-        is_test_data: isTestData,
+
         shipping_info: shippingInfo.trim() || null,
         status,
         is_featured: isFeatured,
@@ -283,21 +274,23 @@ export default function AdminPortalEditProductPage() {
   };
 
   const handleDeleteProduct = async () => {
-    if (!window.confirm(`Archive "${name}" and hide it from the storefront?`)) {
-      return;
-    }
+    if (isSubmitting || !window.confirm(`Delete "${name}"? Products linked to orders will be archived to preserve order history.`)) return;
+    setIsSubmitting(true);
+    setError(null);
     try {
-      const res = await fetch(`/api/admin/products/${id}`, {
-        method: "DELETE",
-      });
-      if (res.ok) {
-        router.push("/admin-portal/products");
+      const response = await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not delete this product.");
+      if (result.action === "archived") {
+        setStatus("archived");
+        setSuccessMessage("Product archived. Its order history was kept.");
       } else {
-        const data = await res.json().catch(() => ({}));
-        alert(data.error || "Failed to delete product.");
+        router.push("/admin-portal/products");
       }
-    } catch {
-      alert("Network error while deleting product.");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not delete this product.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -363,7 +356,7 @@ export default function AdminPortalEditProductPage() {
           </button>
           <button
             type="button"
-            onClick={handleDeleteProduct}
+            onClick={handleDeleteProduct} disabled={isSubmitting}
             className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 hover:text-[#1F1215] transition-all flex items-center gap-1.5 shadow-sm"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -530,18 +523,18 @@ export default function AdminPortalEditProductPage() {
           </div>
         </div>
 
-        {/* 3. Dual-Market Pricing & Economics */}
+        {/* 3. Pricing & Economics */}
         <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <DollarSign className="h-4 w-4 text-[#7C1D32]" />
-            <span>Dual-Market Pricing &amp; Profit Margins</span>
+            <span>Pricing &amp; Profit Margins</span>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-4">
             {/* India INR */}
             <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] space-y-3">
               <div className="text-xs font-bold text-[#7C1D32] uppercase tracking-wider">
-                India Market (₹ INR)
+                Prices in Indian rupees
               </div>
               <div className="space-y-1.5">
                 <label htmlFor="product-selling-price-inr" className="text-[11px] font-semibold text-[#1F1215]">Selling Price (₹) *</label>
@@ -581,48 +574,6 @@ export default function AdminPortalEditProductPage() {
               </div>
             </div>
 
-            {/* UK GBP */}
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] space-y-3">
-              <div className="text-xs font-bold text-[#7C1D32] uppercase tracking-wider">
-                United Kingdom Market (£ GBP)
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor="product-selling-price-gbp" className="text-[11px] font-semibold text-[#1F1215]">Selling Price (£) *</label>
-                <input id="product-selling-price-gbp"
-                  type="number"
-                  required
-                  min={0}
-                  step={0.01}
-                  value={priceGbp}
-                  onChange={(e) => setPriceGbp(e.target.value ? Number(e.target.value) : "")}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor="product-compare-at-price-gbp" className="text-[11px] font-semibold text-[#6B5B5E]">Compare-At Price (£)</label>
-                <input id="product-compare-at-price-gbp"
-                  type="number"
-                  min={0}
-                  step={0.01}
-                  value={comparePriceGbp}
-                  onChange={(e) =>
-                    setComparePriceGbp(e.target.value ? Number(e.target.value) : "")
-                  }
-                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor="product-cost-price-gbp" className="text-[11px] font-semibold text-[#6B5B5E]">Cost Price (£)</label>
-                <input id="product-cost-price-gbp"
-                  type="number"
-                  min={0}
-                  step={0.01}
-                  value={costPriceGbp}
-                  onChange={(e) => setCostPriceGbp(e.target.value ? Number(e.target.value) : "")}
-                  className="w-full h-10 px-3 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
-                />
-              </div>
-            </div>
           </div>
         </div>
 
@@ -630,7 +581,7 @@ export default function AdminPortalEditProductPage() {
         <div className="owner-panel p-4 sm:p-6 space-y-4">
           <h2 className="text-sm font-bold text-[#1F1215] uppercase tracking-wider flex items-center gap-2">
             <Truck className="h-4 w-4 text-[#7C1D32]" />
-            <span>Dropshipping &amp; Regional Logistics</span>
+            <span>Supplier and delivery</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -662,28 +613,9 @@ export default function AdminPortalEditProductPage() {
                   onChange={(e) => setAvailableInIn(e.target.checked)}
                   className="rounded border-[#E8E0D5] text-[#7C1D32] focus:ring-0"
                 />
-                <span>Available for Customers in India (₹ INR)</span>
+                <span>Available for sale in India</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F1215]">
-                <input
-                  type="checkbox"
-                  checked={availableInGb}
-                  onChange={(e) => setAvailableInGb(e.target.checked)}
-                  className="rounded border-[#E8E0D5] text-[#7C1D32] focus:ring-0"
-                />
-                <span>Available for Customers in United Kingdom (£ GBP)</span>
-              </label>
-
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-800">
-                <input
-                  type="checkbox"
-                  checked={isTestData}
-                  onChange={(e) => setIsTestData(e.target.checked)}
-                  className="rounded border-amber-200 text-amber-500 focus:ring-0"
-                />
-                <span>Mark as Development Test Record</span>
-              </label>
             </div>
           </div>
         </div>
@@ -709,7 +641,7 @@ export default function AdminPortalEditProductPage() {
             {variants.map((v, i) => (
               <div
                 key={i}
-                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3 items-end"
+                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 items-end"
               >
                 <div className="space-y-1">
                   <label htmlFor={`variant-variant-name-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">Variant Name</label>
@@ -738,19 +670,6 @@ export default function AdminPortalEditProductPage() {
                     value={v.price_inr_adjustment}
                     onChange={(e) =>
                       handleVariantChange(i, "price_inr_adjustment", Number(e.target.value))
-                    }
-                    className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor={`variant-gbp-price-adj-${i}`} className="text-[10px] text-[#6B5B5E] uppercase">£ Price Adj.</label>
-                  <input id={`variant-gbp-price-adj-${i}`}
-                    type="number"
-                    step={0.01}
-                    value={v.price_gbp_adjustment}
-                    onChange={(e) =>
-                      handleVariantChange(i, "price_gbp_adjustment", Number(e.target.value))
                     }
                     className="w-full h-9 px-2 rounded-lg bg-[#FFFFFF]/30 border border-[#E8E0D5] text-xs text-[#1F1215]"
                   />

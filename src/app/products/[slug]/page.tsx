@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { catalogImageSource, isCatalogReferenceImage } from "@/lib/config/catalog-images";
 import { storeName, storeUrl } from "@/lib/config/store-brand";
 import { productSearchTitle, storefrontPageMetadata, structuredData } from "@/lib/config/storefront-seo";
@@ -53,7 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     (p) => p.id !== product.id
   );
 
-  const market = (await cookies()).get("one_store_market")?.value === "GB" ? "GB" : "IN";
+  const market = storefrontMarket((await cookies()).get("one_store_market")?.value);
   const variant = product.variants?.[0];
   const price = market === "IN"
     ? product.price_inr + (variant?.price_inr_adjustment ?? 0)

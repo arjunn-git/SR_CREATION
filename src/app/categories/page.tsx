@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { cookies } from "next/headers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export default async function CategoriesPage() {
   const cookieStore = await cookies();
   const rawMarket = cookieStore.get("one_store_market")?.value;
-  const market = (rawMarket === "GB" ? "GB" : "IN") as "IN" | "GB";
+  const market = storefrontMarket(rawMarket);
 
   const [categories, products] = await Promise.all([
     getCategories(market),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Package,
@@ -10,8 +10,6 @@ import {
   Edit,
   Trash2,
   AlertCircle,
-  CheckCircle2,
-  Eye,
   RefreshCw,
   Archive,
 } from "lucide-react";
@@ -24,13 +22,13 @@ type ProductWithDetails = Product & {
 
 export default function AdminPortalProductsPage() {
   const [products, setProducts] = useState<ProductWithDetails[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [marketFilter, setMarketFilter] = useState<"all" | "IN" | "GB">("all");
-  const [isPending, startTransition] = useTransition();
+  const [actionId, setActionId] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+  const [actionError, setActionError] = useState("");
 
   const fetchProducts = async () => {
     setLoading(true);
@@ -38,7 +36,6 @@ export default function AdminPortalProductsPage() {
     try {
       const params = new URLSearchParams();
       if (statusFilter !== "all") params.set("status", statusFilter);
-      if (marketFilter !== "all") params.set("market", marketFilter);
       if (search.trim()) params.set("q", search.trim());
 
       const res = await fetch(`/api/admin/products?${params.toString()}`);
@@ -56,66 +53,38 @@ export default function AdminPortalProductsPage() {
 
   useEffect(() => {
     fetchProducts();
-  }, [statusFilter, marketFilter]);
-
-  const togglePublishUkTestProducts = async (publish: boolean) => {
-    setLoading(true);
-    const ukTestProducts = products.filter((p) => p.is_test_data);
-    for (const p of ukTestProducts) {
-      try {
-        await fetch(`/api/admin/products/${p.id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: publish ? "active" : "draft" }),
-        });
-      } catch {
-        // Continue
-      }
-    }
-    await fetchProducts();
-  };
+  }, [statusFilter]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     fetchProducts();
   };
 
-  const toggleProductStatus = async (id: string, currentStatus: string) => {
-    const nextStatus = currentStatus === "active" ? "archived" : "active";
+  async function changeProduct(product: ProductWithDetails, action: "status" | "delete") {
+    if (actionId) return;
+    if (action === "delete" && !window.confirm(`Delete "${product.name}"? Products linked to orders will be archived to preserve order history.`)) return;
+    setActionId(product.id);
+    setNotice("");
+    setActionError("");
     try {
-      const res = await fetch(`/api/admin/products/${id}`, {
+      const nextStatus = product.status === "active" ? "archived" : "active";
+      const response = await fetch(`/api/admin/products/${product.id}`, action === "delete" ? { method: "DELETE" } : {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: nextStatus }),
       });
-      if (res.ok) {
-        setProducts((prev) =>
-          prev.map((p) => (p.id === id ? { ...p, status: nextStatus as Product["status"] } : p))
-        );
-      }
-    } catch {
-      // Ignore
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not update this product.");
+      setNotice(action === "delete"
+        ? result.action === "archived" ? "Product archived. Its order history was kept." : "Product deleted."
+        : nextStatus === "active" ? "Product published." : "Product archived.");
+      await fetchProducts();
+    } catch (failure) {
+      setActionError(failure instanceof Error ? failure.message : "Could not update this product.");
+    } finally {
+      setActionId(null);
     }
-  };
-
-  const handleDeleteProduct = async (id: string, name: string) => {
-    if (!window.confirm(`Archive "${name}" and hide it from the storefront?`)) {
-      return;
-    }
-    try {
-      const res = await fetch(`/api/admin/products/${id}`, {
-        method: "DELETE",
-      });
-      if (res.ok) {
-        await fetchProducts();
-      } else {
-        const data = await res.json().catch(() => ({}));
-        alert(data.error || "Failed to delete product.");
-      }
-    } catch {
-      alert("Network error while deleting product.");
-    }
-  };
+  }
 
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
@@ -147,13 +116,13 @@ export default function AdminPortalProductsPage() {
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col lg:flex-row items-stretch justify-between gap-3 p-3.5 sm:p-4 owner-panel">
-        {/* Status and Market filters */}
+        {/* Status filters */}
         <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
           <div className="flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#E8E0D5]">
             {["all", "active", "draft", "archived"].map((st) => (
               <button
                 key={st}
-                onClick={() => setStatusFilter(st)}
+                type="button" aria-pressed={statusFilter === st} onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
                   statusFilter === st
                     ? "bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shadow-sm font-semibold"
@@ -165,21 +134,6 @@ export default function AdminPortalProductsPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#E8E0D5]">
-            {(["all", "IN", "GB"] as const).map((m) => (
-              <button
-                key={m}
-                onClick={() => setMarketFilter(m)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium uppercase transition-colors ${
-                  marketFilter === m
-                    ? "bg-[#7C1D32]/10 text-[#7C1D32] border border-[#7C1D32]/30 shadow-sm font-semibold"
-                    : "text-[#6B5B5E] hover:text-[#1F1215]"
-                }`}
-              >
-                {m === "all" ? "All Markets" : m === "IN" ? "🇮🇳 India (₹)" : "🇬🇧 UK (£)"}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Search */}
@@ -189,11 +143,14 @@ export default function AdminPortalProductsPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products"
+            placeholder="Search products" aria-label="Search products"
             className="w-full h-9 pl-9 pr-4 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] placeholder:text-[#6B5B5E]/60 focus:outline-none focus:border-[#7C1D32]/60 focus:ring-1 focus:ring-[#7C1D32]/30"
           />
         </form>
       </div>
+
+      {notice && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{notice}</p>}
+      {actionError && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-900">{actionError}</p>}
 
       {/* Products Table */}
       <div className="owner-panel overflow-hidden">
@@ -203,9 +160,11 @@ export default function AdminPortalProductsPage() {
             Loading catalog database...
           </div>
         ) : error ? (
-          <div className="p-8 text-center text-xs text-rose-800">
-            <AlertCircle className="h-6 w-6 mx-auto mb-2 text-rose-500" />
-            {error}
+          <div className="p-8 text-center text-sm">
+            <div role="alert" className="text-rose-800">
+              <AlertCircle className="size-6 mx-auto mb-2" aria-hidden="true" /> {error}
+            </div>
+            <button type="button" onClick={() => void fetchProducts()} className="atelier-text-link mt-3">Try again</button>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -214,8 +173,7 @@ export default function AdminPortalProductsPage() {
                 <tr role="row">
                   <th role="columnheader" className="py-3.5 px-4">Product Info</th>
                   <th role="columnheader" className="py-3.5 px-4">SKU / ID</th>
-                  <th role="columnheader" className="py-3.5 px-4">Market Availability</th>
-                  <th role="columnheader" className="py-3.5 px-4">Prices (₹ / £)</th>
+                  <th role="columnheader" className="py-3.5 px-4">Price (₹)</th>
                   <th role="columnheader" className="py-3.5 px-4">Stock</th>
                   <th role="columnheader" className="py-3.5 px-4">Status</th>
                   <th role="columnheader" className="py-3.5 px-4 text-right">Actions</th>
@@ -224,7 +182,7 @@ export default function AdminPortalProductsPage() {
               <tbody role="rowgroup" className="divide-y divide-[#E8E0D5]/60">
                 {products.length === 0 ? (
                   <tr role="row">
-                    <td role="cell" colSpan={7} className="py-12 text-center text-[#6B5B5E]">
+                    <td role="cell" colSpan={6} className="py-12 text-center text-[#6B5B5E]">
                       No products match your selected filters.
                     </td>
                   </tr>
@@ -260,34 +218,16 @@ export default function AdminPortalProductsPage() {
                                 )}
                               </div>
                               <div className="text-[11px] text-[#6B5B5E] mt-0.5">
-                                {p.category?.name || "Luxury Essentials"}
+                                {p.category?.name || "Uncategorized"}
                               </div>
                             </div>
                           </div>
                         </td>
                         <td role="cell" className="py-4 px-4 font-mono text-[#7C1D32]"><span className="owner-mobile-label" aria-hidden="true">SKU</span><div className="owner-cell-value">{p.sku}</div></td>
-                        <td role="cell" className="py-4 px-4"><span className="owner-mobile-label" aria-hidden="true">Markets</span><div className="owner-cell-value">
-                          <div className="flex items-center gap-1.5">
-                            {p.available_in_in && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5]">
-                                IN (₹)
-                              </span>
-                            )}
-                            {p.available_in_gb && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFFFFF] text-emerald-800 border border-[#E8E0D5]">
-                                GB (£)
-                              </span>
-                            )}
-                          </div>
-                        </div></td>
-                        <td role="cell" className="py-4 px-4"><span className="owner-mobile-label" aria-hidden="true">Prices</span><div className="owner-cell-value">
-                          <div className="font-bold text-[#1F1215]">
-                            ₹{Number(p.price_inr).toLocaleString("en-IN")}
-                          </div>
-                          <div className="text-[11px] text-emerald-800 font-semibold">
-                            £{Number(p.price_gbp).toFixed(2)}
-                          </div>
-                        </div></td>
+                        <td role="cell" className="py-4 px-4">
+                          <span className="owner-mobile-label" aria-hidden="true">Price</span>
+                          <strong>₹{Number(p.price_inr).toLocaleString("en-IN")}</strong>
+                        </td>
                         <td role="cell" className="py-4 px-4"><span className="owner-mobile-label" aria-hidden="true">Stock</span><div className="owner-cell-value">
                           <span
                             className={`font-mono font-bold ${
@@ -312,14 +252,14 @@ export default function AdminPortalProductsPage() {
                         </div></td>
                         <td role="cell" className="py-4 px-4 text-right">
                           <div className="inline-flex items-center gap-1.5">
-                            <Link
+                            {p.status === "active" && p.available_in_in !== false && !p.is_test_data && <Link
                               href={`/products/${p.slug}`}
                               target="_blank"
                               title="View on Live Storefront"
                               className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#FFFFFF] border border-[#E8E0D5] text-[#6B5B5E] hover:text-[#7C1D32] transition-all"
                             >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </Link>
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>}
                             <Link
                               href={`/admin-portal/products/${p.id}/edit`}
                               title="Edit Product"
@@ -329,7 +269,8 @@ export default function AdminPortalProductsPage() {
                             </Link>
                             <button
                               type="button"
-                              onClick={() => toggleProductStatus(p.id, p.status)}
+                              disabled={Boolean(actionId)}
+                              onClick={() => void changeProduct(p, "status")}
                               title={p.status === "active" ? "Archive Product" : "Publish Product"}
                               className={`p-1.5 rounded-lg border text-xs transition-all ${
                                 p.status === "active"
@@ -341,8 +282,10 @@ export default function AdminPortalProductsPage() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => handleDeleteProduct(p.id, p.name)}
-                              title="Permanently Delete Product"
+                              disabled={Boolean(actionId)}
+                              onClick={() => void changeProduct(p, "delete")}
+                              aria-label={`Delete ${p.name}`}
+                              title="Delete product"
                               className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-rose-100 border border-[#E8E0D5] hover:border-rose-200 text-[#6B5B5E] hover:text-rose-800 transition-all"
                             >
                               <Trash2 className="h-3.5 w-3.5" />

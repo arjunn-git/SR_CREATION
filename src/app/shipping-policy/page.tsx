@@ -1,18 +1,18 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Truck, ShieldCheck, Clock, Globe } from "lucide-react";
+import { Truck, ShieldCheck, Clock } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shipping & Fulfillment Policy — India & UK Express Delivery",
+  title: "Shipping & Delivery in India",
   description:
-    "Comprehensive dual-market shipping policy for Shri Radha Creation. Expedited air transit via Blue Dart in India and Royal Mail / DPD in the United Kingdom.",
+    "Shipping rates, delivery estimates and order tracking for Shri Radha Creation orders in India.",
   alternates: {
     canonical: "https://one-store-gray.vercel.app/shipping-policy",
   },
   openGraph: {
     title: "Shipping & Fulfillment Policy — Shri Radha Creation",
-    description: "Insured express delivery terms across India and the United Kingdom.",
+    description: "Shipping and delivery for orders within India.",
     url: "https://one-store-gray.vercel.app/shipping-policy",
     type: "website",
   },
@@ -34,12 +34,12 @@ export default function ShippingPolicyPage() {
               Shipping &amp; Fulfillment Policy
             </h1>
             <p className="text-xs md:text-sm text-[#6B5B5E]">
-              Dual-market dispatch standards engineered for India and the United Kingdom.
+              Our online store currently delivers within India.
             </p>
           </div>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-2">
               <Clock className="h-6 w-6 text-[#7C1D32]" />
               <h3 className="text-base font-bold text-[#1F1215]">Processing Time</h3>
@@ -57,44 +57,17 @@ export default function ShippingPolicyPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFFFF]/40 border border-[#E8E0D5] space-y-2">
-              <Globe className="h-6 w-6 text-[#7C1D32]" />
-              <h3 className="text-base font-bold text-[#1F1215]">UK Domestic Delivery</h3>
-              <p className="text-xs text-[#6B5B5E] leading-relaxed">
-                2 to 4 business days transit across the UK via Royal Mail Tracked 24/48 and DPD.
-              </p>
-            </div>
+
           </div>
 
           {/* Detailed Policy Text */}
           <div className="prose prose-invert max-w-none text-xs md:text-sm text-[#6B5B5E] space-y-6 leading-relaxed">
-            <h2 className="text-lg font-bold text-[#1F1215]">1. Dual Market Logistics Operations</h2>
-            <p>
-              Shri Radha Creation operates specialized, dedicated fulfillment workflows for our customers in
-              both the Republic of India and the United Kingdom. All customs clearance, import duties,
-              and local VAT / GST are included in the checkout price — meaning zero unexpected fees
-              upon parcel delivery.
-            </p>
+            <h2 className="text-lg font-bold text-[#1F1215]">Shipping costs</h2>
+            <p>Standard delivery is ₹250. Orders of ₹5,000 or more qualify for free delivery.</p>
 
-            <h2 className="text-lg font-bold text-[#1F1215]">2. Shipping Rates &amp; Free Delivery Thresholds</h2>
-            <ul className="list-disc pl-5 space-y-1.5">
-              <li>
-                <strong className="text-[#1F1215]">India (INR):</strong> Orders of ₹5,000 or more qualify
-                for complimentary Air Express delivery. Standard delivery is ₹250 for orders below
-                the threshold.
-              </li>
-              <li>
-                <strong className="text-[#1F1215]">United Kingdom (GBP):</strong> Orders of £50 or more
-                qualify for complimentary Royal Mail Tracked delivery. Standard delivery is £5.00 for
-                orders below the threshold.
-              </li>
-            </ul>
-
-            <h2 className="text-lg font-bold text-[#1F1215]">3. Real-Time Tracking &amp; SMS Dispatch Updates</h2>
+            <h2 className="text-lg font-bold text-[#1F1215]">Track your order</h2>
             <p>
-              Upon handover to our carrier partners (Blue Dart, Delhivery, Royal Mail, DPD), an
-              automated dispatch confirmation containing your live tracking number will be sent via
-              email and SMS. You can monitor progress anytime on our{" "}
+              When your order ships, you can check its tracking details in{" "}
               <a href="/orders" className="text-[#7C1D32] underline">
                 Order Tracking Portal
               </a>

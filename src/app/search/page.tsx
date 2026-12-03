@@ -1,3 +1,4 @@
+import { storefrontMarket } from "@/lib/config/market";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { Header } from "@/components/layout/Header";
@@ -28,7 +29,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
   const { q = "" } = await searchParams;
   const cookieStore = await cookies();
   const rawMarket = cookieStore.get("one_store_market")?.value;
-  const market = (rawMarket === "GB" ? "GB" : "IN") as "IN" | "GB";
+  const market = storefrontMarket(rawMarket);
 
   const [products, popularProducts] = await Promise.all([
     q.trim() ? getProducts({ searchQuery: q, market }) : Promise.resolve([]),

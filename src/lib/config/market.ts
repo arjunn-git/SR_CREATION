@@ -110,6 +110,15 @@ export function validateMarket(code: unknown): MarketCode {
   return DEFAULT_MARKET;
 }
 
+export function isSellingMarket(market: MarketCode) {
+  return market === DEFAULT_MARKET;
+}
+
+export function storefrontMarket(value: unknown): MarketCode {
+  const market = validateMarket(value);
+  return isSellingMarket(market) ? market : DEFAULT_MARKET;
+}
+
 /**
  * Validates that currency matches the market
  */

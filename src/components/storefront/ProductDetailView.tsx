@@ -34,7 +34,7 @@ interface ProductDetailViewProps {
 }
 
 export function ProductDetailView({ product }: ProductDetailViewProps) {
-  const { market, setMarket } = useMarket();
+  const { market } = useMarket();
   const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const isFav = isInWishlist(product.id);
@@ -199,43 +199,6 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             </div>
           </div>
 
-          {/* Test Record Notice */}
-          {product.is_test_data && (
-            <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-800/80 text-xs flex items-start gap-3 text-amber-300 shadow-sm">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
-              <div>
-                <span className="font-bold uppercase tracking-wider text-[11px] block">
-                  Development Test Record
-                </span>
-                <p className="text-[11px] text-amber-200/80 mt-0.5 leading-relaxed">
-                  This item is an illustrative development seed record for the UK market. Stock, prices, and specifications are for testing and evaluation.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Market Mismatch Alert */}
-          {!isAvailableInCurrentMarket && (
-            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#7C1D32]/50 text-xs space-y-2.5 shadow-md">
-              <div className="flex items-center gap-2 font-bold text-[#7C1D32]">
-                <Globe className="h-4 w-4 shrink-0" />
-                <span>Regional Market Availability</span>
-              </div>
-              <p className="text-[#6B5B5E] text-xs leading-relaxed">
-                {market === "IN"
-                  ? "This item is configured for the United Kingdom catalogue and dispatched in GBP (£)."
-                  : "This item is configured for the India catalogue and dispatched in INR (₹)."}
-              </p>
-              <button
-                type="button"
-                onClick={() => setMarket(market === "IN" ? "GB" : "IN")}
-                className="px-4 py-2 rounded-lg bg-[#7C1D32] text-[#FAF7F2] font-bold text-xs hover:bg-[#5E1425] transition-all flex items-center gap-2"
-              >
-                <span>Switch to {market === "IN" ? "United Kingdom (£ GBP)" : "India (₹ INR)"}</span>
-              </button>
-            </div>
-          )}
-
           {/* Description */}
           <p className="text-sm text-[#6B5B5E] leading-relaxed">{product.description}</p>
 
@@ -348,7 +311,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 </>
               ) : !isAvailableInCurrentMarket ? (
                 <>
-                  <Globe className="h-4 w-4" /> Switch Country to Order
+                  <Globe className="h-4 w-4" /> Unavailable for online delivery
                 </>
               ) : isOutOfStock ? (
                 "Sold Out"

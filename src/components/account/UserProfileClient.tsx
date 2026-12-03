@@ -788,7 +788,7 @@ export function UserProfileClient({
               <div className="max-w-md mx-auto space-y-2">
                 <h3 className="text-lg font-bold text-[#1F1215]">No orders placed yet</h3>
                 <p className="text-xs text-[#6B5B5E] leading-relaxed">
-                  You haven&apos;t made any purchases yet. Complete your profile to enable express checkout across India and the UK.
+                  You haven&apos;t made any purchases yet. Save delivery details to fill in checkout faster.
                 </p>
               </div>
               <div className="pt-2">
@@ -1299,7 +1299,7 @@ export function UserProfileClient({
             {/* Country / Market */}
             <CustomDropdown
               id="shopping-country-market"
-              label="Shopping Country / Market"
+              label="Delivery country"
               required
               value={country}
               onChange={(val) => handleMarketChange(val as "IN" | "GB")}
@@ -1311,13 +1311,7 @@ export function UserProfileClient({
                   badge: "₹ INR",
                   icon: <Globe className="h-4 w-4 text-[#7C1D32]" />,
                 },
-                {
-                  value: "GB",
-                  label: "United Kingdom",
-                  subtitle: "£ GBP • Stripe & Royal Mail Tracked",
-                  badge: "£ GBP",
-                  icon: <Globe className="h-4 w-4 text-[#7C1D32]" />,
-                },
+
               ]}
               leftIcon={<Globe className="h-4 w-4" />}
             />

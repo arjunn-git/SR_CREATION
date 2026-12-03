@@ -5,6 +5,7 @@ import { recordActivity } from "@/lib/services/activity";
 import { notifyAdminOrderPlaced } from "@/lib/services/admin-notifications";
 import { resolveServerSession, getOrCreateCustomerProfile } from "@/lib/services/server-auth";
 import { normalizeDeliveryAddress, deliveryAddressError } from "@/lib/config/delivery-address";
+import { isSellingMarket } from "@/lib/config/market";
 import { getPaymentAvailability } from "@/lib/services/payment-availability";
 
 const input = z.object({
@@ -35,6 +36,9 @@ export async function POST(request: Request) {
     const parsed = input.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: "Check the items and delivery details in your checkout." }, { status: 400 });
     const body = parsed.data;
+    if (!isSellingMarket(body.market)) {
+      return NextResponse.json({ error: "Online checkout is available for deliveries in India." }, { status: 400 });
+    }
     if (body.countryCode && body.countryCode !== body.market) {
       return NextResponse.json({ error: "Use a delivery address for your selected market." }, { status: 400 });
     }
