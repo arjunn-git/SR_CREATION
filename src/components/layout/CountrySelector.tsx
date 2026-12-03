@@ -52,7 +52,21 @@ export function CountrySelector({ compact = false, className = "" }: CountrySele
     setMarket(code);
   };
 
-  const marketOptions: MarketCode[] = ["IN", "GB"];
+  const marketOptions: MarketCode[] = ["IN"];
+
+  // Shri Radha Creation is an India-only store (₹ INR)
+  if (marketOptions.length === 1) {
+    return (
+      <div
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-[#E8E0D5] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-semibold text-[#1F1215] ${className}`}
+        title="India Store (₹ INR)"
+      >
+        <span>🇮🇳</span>
+        {!compact && <span>India (₹ INR)</span>}
+        {compact && <span>IN ₹</span>}
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className={`relative inline-block text-left ${className}`} onKeyDown={handleKeyDown}>
