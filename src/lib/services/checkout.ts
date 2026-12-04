@@ -38,7 +38,7 @@ export interface OrderResult {
   currency?: "INR" | "GBP";
   paymentProvider?: CheckoutPayload["paymentProvider"];
   reused?: boolean;
-  items?: { product_name: string; variant_name: string; quantity: number }[];
+  items?: { product_name: string; variant_name: string; quantity: number; total_price: number }[];
   razorpayOrderId?: string;
   razorpayKeyId?: string;
   stripeCheckoutUrl?: string;

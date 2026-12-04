@@ -90,11 +90,11 @@ export async function POST(request: Request) {
           }),
           sendStoreWhatsApp("order", orderNumber, [
             `${order.currency} ${result.totalAmount} · ${provider === "cod" ? "Cash on delivery" : "Online payment pending"}.`,
-            `Order details: ${storeUrl}/admin-portal/orders?q=${orderNumber}.`,
+            `Full order details: ${storeUrl}/admin-portal/orders?q=${orderNumber}`,
             `${order.recipientName}, ${order.phone}, ${session.email}.`,
             [order.line1, order.line2, order.city, order.stateOrProvince, order.postalCode].filter(Boolean).join(", "),
-            result.items?.map((item) => `${item.quantity} × ${item.product_name} (${item.variant_name})`).join(", "),
-          ].filter(Boolean).join(" ")),
+            result.items?.map((item) => `${item.quantity} × ${item.product_name} (${item.variant_name}) ${order.currency} ${item.total_price}`).join(", "),
+          ].filter(Boolean).join(" · ")),
         ]);
       });
     }

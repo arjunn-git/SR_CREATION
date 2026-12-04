@@ -28,6 +28,8 @@ The Agra storefront sells festive wear, casual clothing, and school and college 
 
 Customers can share order details or send an enquiry directly to +91 98088 09939 using the WhatsApp links on the store. To enable automatic notifications, configure a Meta WhatsApp Business sender that can message the owner’s number. Set the sender’s ID and access token in Vercel as `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ACCESS_TOKEN`. Configure two approved templates in `WHATSAPP_ORDER_TEMPLATE` and `WHATSAPP_ENQUIRY_TEMPLATE`. Each template uses two body variables in order, the order or ticket reference and the details. Set `WHATSAPP_TEMPLATE_LANGUAGE` to the approved template language and redeploy.
 
+Store any additional private order recipients in the Supabase `order_whatsapp_recipients` table as international digits, including the country code. Only the server can read this table. Enquiries and customer-facing WhatsApp links continue to use the public store number.
+
 ## Local development
 
 Copy `.env.example` to `.env.local` and use a development Supabase project and test payment keys.
