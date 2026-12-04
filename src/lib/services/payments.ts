@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import { notifyAdminPaymentCaptured } from "./admin-notifications";
-import type { Order } from "@/lib/types/database";
+import type { Order, OrderItem } from "@/lib/types/database";
 
 export interface RazorpayVerificationPayload {
   orderNumber: string;
@@ -62,7 +62,7 @@ export async function processRazorpayPaymentSuccess(payload: RazorpayVerificatio
   return success ? { success: true as const, verified: true, orderNumber: payload.orderNumber, paymentStatus: "succeeded" } : failure;
 }
 
-export async function getSecureOrderDetails(rawOrderNumber: string, token?: string | null): Promise<{ order: Order | null; error?: string; status: number }> {
+export async function getSecureOrderDetails(rawOrderNumber: string, token?: string | null): Promise<{ order: (Order & { items: OrderItem[] }) | null; error?: string; status: number }> {
   const orderNumber = rawOrderNumber.replace(/\s+/g, "").toUpperCase();
   if (!orderNumber) return { order: null, error: "Missing order reference", status: 400 };
   if (!hasStoreDatabase()) return { order: null, error: "Order lookup is temporarily unavailable", status: 503 };
@@ -86,5 +86,5 @@ export async function getSecureOrderDetails(rawOrderNumber: string, token?: stri
       .eq("auth_user_id", user.id).eq("id", order.customer_id).maybeSingle();
     if (!profile) return { order: null, error: "Order not found in your account", status: 404 };
   }
-  return { order: { ...order, notes: null } as Order, status: 200 };
+  return { order: { ...order, notes: null, items: order.items ?? [] } as Order & { items: OrderItem[] }, status: 200 };
 }

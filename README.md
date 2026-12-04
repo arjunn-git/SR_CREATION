@@ -21,7 +21,12 @@ The Agra storefront sells festive wear, casual clothing, and school and college 
 - **Collections** adds, edits, and hides storefront categories.
 - **Inventory** adjusts stock with a recorded reason.
 - **Orders** refreshes automatically. Open an order to see payment status and items, set fulfillment status, or add tracking. Cancelling an unpaid order releases stock reserved by that order.
+- **Cash on delivery** is available for Indian deliveries after applying `20261204000001_cash_on_delivery.sql`. Mark a parcel as shipped, then select delivered and confirm that cash was collected. The order only counts as paid after that confirmation.
 - **Storefront settings** edits homepage copy, the Instagram link, outlet details, and the browser tab icon.
+
+## WhatsApp order and enquiry notifications
+
+Customers can share order details or send an enquiry directly to +91 98088 09939 using the WhatsApp links on the store. To enable automatic notifications, configure a Meta WhatsApp Business sender that can message the owner’s number. Set the sender’s ID and access token in Vercel as `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ACCESS_TOKEN`. Configure two approved templates in `WHATSAPP_ORDER_TEMPLATE` and `WHATSAPP_ENQUIRY_TEMPLATE`. Each template uses two body variables in order, the order or ticket reference and the details. Set `WHATSAPP_TEMPLATE_LANGUAGE` to the approved template language and redeploy.
 
 ## Local development
 

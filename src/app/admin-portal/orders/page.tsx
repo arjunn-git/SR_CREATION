@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ClientLiveActivityMonitor as LiveActivityMonitor } from "@/components/admin/ClientLiveActivityMonitor";
 import {
   ShoppingBag,
@@ -65,8 +66,9 @@ export default function AdminPortalOrdersPage() {
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
-  const [submittedSearch, setSubmittedSearch] = useState("");
+  const initialSearch = useSearchParams().get("q")?.slice(0, 100) || "";
+  const [search, setSearch] = useState(initialSearch);
+  const [submittedSearch, setSubmittedSearch] = useState(initialSearch);
   const orderRequest = useRef<AbortController | null>(null);
   const [statusFilter, setStatusFilter] = useState("all");
 
@@ -83,6 +85,9 @@ export default function AdminPortalOrdersPage() {
   const [nextStatus, setNextStatus] = useState<string>("");
   const [trackingNumber, setTrackingNumber] = useState<string>("");
   const [carrierName, setCarrierName] = useState<string>("");
+  const [cashCollected, setCashCollected] = useState(false);
+  const requiresCashConfirmation = selectedOrder?.payment_provider === "cod" &&
+    selectedOrder.payment_status === "pending" && nextStatus === "delivered";
   const [updating, setUpdating] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState<string | null>(null);
 
@@ -143,6 +148,7 @@ export default function AdminPortalOrdersPage() {
     setNextStatus(order.status);
     setTrackingNumber(order.shipping_address?.tracking_number || "");
     setCarrierName(order.shipping_address?.carrier_name || "");
+    setCashCollected(false);
     setUpdateSuccess(null);
   };
 
@@ -163,6 +169,7 @@ export default function AdminPortalOrdersPage() {
           status: nextStatus,
           tracking_number: trackingNumber,
           carrier_name: carrierName,
+          cash_collected: requiresCashConfirmation && cashCollected,
         }),
       });
 
@@ -375,7 +382,7 @@ export default function AdminPortalOrdersPage() {
                               : "bg-amber-50 text-amber-800 border border-amber-200"
                           }`}
                         >
-                          {ord.payment_status}
+                          {ord.payment_provider === "cod" && ord.payment_status === "pending" ? "Cash on delivery" : ord.payment_status}
                         </span>
                       </div></td>
                       <td role="cell" className="py-3.5 px-4"><span className="owner-mobile-label" aria-hidden="true">Fulfilment</span><div className="owner-cell-value">
@@ -551,7 +558,7 @@ export default function AdminPortalOrdersPage() {
                     onChange={(e) => setNextStatus(e.target.value)}
                     className="w-full h-10 px-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D5] text-xs text-[#1F1215] focus:outline-none focus:border-[#7C1D32]"
                   >
-                    {fulfillmentOptions(selectedOrder.status, selectedOrder.payment_status).map((status) => (
+                    {fulfillmentOptions(selectedOrder.status, selectedOrder.payment_status, selectedOrder.payment_provider).map((status) => (
                       <option key={status} value={status}>{status.replaceAll("_", " ")}</option>
                     ))}
                   </select>
@@ -580,6 +587,12 @@ export default function AdminPortalOrdersPage() {
                 </div>
               </div>
 
+              {requiresCashConfirmation && (
+                <label className="flex items-center gap-2 text-sm font-semibold">
+                  <input type="checkbox" required checked={cashCollected} onChange={(event) => setCashCollected(event.target.checked)} />
+                  Confirm cash was collected on delivery
+                </label>
+              )}
               <div className="flex flex-wrap items-center justify-end gap-3 pt-3">
                 <button
                   type="button" disabled={updating}

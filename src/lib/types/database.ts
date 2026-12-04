@@ -144,7 +144,7 @@ export interface Order {
   shipping_address: Address;
   billing_address?: Address | null;
   promo_code_id?: string | null;
-  payment_provider?: "razorpay" | "stripe" | null;
+  payment_provider?: "razorpay" | "stripe" | "cod" | null;
   payment_reference?: string | null;
   notes?: string | null;
   created_at: string;

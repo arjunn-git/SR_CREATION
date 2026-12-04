@@ -12,11 +12,11 @@ import { blankAddress, deliveryAddressError, type DeliveryAddress, type SavedDel
 import { storeWhatsAppUrl } from "@/lib/config/store-brand";
 import { useMarket } from "@/lib/context/MarketContext";
 import { getCartItemImage, useCart } from "@/lib/context/CartContext";
-import { checkoutCartKey, rememberCheckout } from "@/lib/checkout/snapshot";
+import { checkoutCartKey, rememberCheckout, rememberCodRequest } from "@/lib/checkout/snapshot";
 import { loadRazorpay } from "@/lib/checkout/razorpay-client";
 import type { OrderResult } from "@/lib/services/checkout";
 
-type PaymentAvailability = { provider: "razorpay" | "stripe"; available: boolean };
+type PaymentAvailability = { provider: "razorpay" | "stripe"; available: boolean; cashOnDelivery: boolean };
 type CheckoutOrder = OrderResult & { orderNumber: string; totalAmount: number };
 type ContactProfile = {
   email: string; full_name?: string; phone?: string; country?: string; street_address?: string;
@@ -32,6 +32,7 @@ export default function CheckoutPage() {
   const [addressId, setAddressId] = useState("new");
   const [address, setAddress] = useState<DeliveryAddress>(() => blankAddress(market));
   const [payment, setPayment] = useState<PaymentAvailability | null>(null);
+  const [selectedMethod, setSelectedMethod] = useState<"online" | "cod" | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState("");
@@ -40,12 +41,15 @@ export default function CheckoutPage() {
   const [promoMessage, setPromoMessage] = useState("");
   const [pending, setPending] = useState<{ order: CheckoutOrder; key: string } | null>(null);
   const inProgress = useRef(false);
+  const codRequest = useRef<{ key: string; id: string } | null>(null);
   const formatter = new Intl.NumberFormat(market === "IN" ? "en-IN" : "en-GB", {
     style: "currency", currency: market === "IN" ? "INR" : "GBP", minimumFractionDigits: market === "IN" ? 0 : 2,
   });
   const providerLabel = payment?.provider === "stripe" ? "Stripe" : "Razorpay";
   const cartKey = checkoutCartKey(items);
-  const orderKey = JSON.stringify([market, cartKey, total, appliedPromo?.code, address]);
+  const method = selectedMethod ?? (payment?.available ? "online" : "cod");
+  const canSubmit = method === "cod" ? payment?.cashOnDelivery : payment?.available;
+  const orderKey = JSON.stringify([market, method, cartKey, total, appliedPromo?.code, address]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -96,24 +100,28 @@ export default function CheckoutPage() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!payment?.available || !profile || items.length === 0 || inProgress.current) return;
+    if (!payment || !canSubmit || !profile || items.length === 0 || inProgress.current) return;
     const message = deliveryAddressError(address);
     if (message) return setError(message);
 
     inProgress.current = true;
     setBusy(true);
-    setProgress("Preparing payment…");
+    setProgress(method === "cod" ? "Placing your order…" : "Preparing payment…");
     setError("");
     let keepBusy = false;
     try {
-      const razorpay = payment.provider === "razorpay" ? await loadRazorpay() : undefined;
+      const razorpay = method === "online" && payment.provider === "razorpay" ? await loadRazorpay() : undefined;
       let order = pending?.key === orderKey ? pending.order : undefined;
       if (!order) {
+        if (method === "cod" && codRequest.current?.key !== orderKey) {
+          codRequest.current = { key: orderKey, id: await rememberCodRequest(orderKey) };
+        }
         const result = await fetch("/api/checkout", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             items: items.map(({ productId, variantId, quantity }) => ({ productId, variantId, quantity })),
-            market, expectedTotal: total, promoCode: appliedPromo?.code,
+            market, method, requestId: method === "cod" ? codRequest.current?.id : undefined,
+            expectedTotal: total, promoCode: appliedPromo?.code,
             recipientName: address.recipient_name, phone: address.phone, countryCode: address.country_code,
             line1: address.line1, line2: address.line2, city: address.city,
             stateOrProvince: address.state_or_province, postalCode: address.postal_code,
@@ -121,12 +129,17 @@ export default function CheckoutPage() {
         });
         const data = await result.json();
         if (result.status === 401) return router.push("/login?next=/checkout");
-        if (!result.ok || !data.success || !data.orderNumber) throw new Error(data.error || "Could not start payment.");
+        if (!result.ok || !data.success || !data.orderNumber) throw new Error(data.error || "Could not place your order.");
         order = data as CheckoutOrder;
         setPending({ order, key: orderKey });
       }
       rememberCheckout(order.orderNumber, cartKey);
 
+      if (order.paymentProvider === "cod") {
+        router.replace(orderLink(order));
+        keepBusy = true;
+        return;
+      }
       if (order.stripeCheckoutUrl) {
         window.location.assign(order.stripeCheckoutUrl);
         keepBusy = true;
@@ -185,7 +198,7 @@ export default function CheckoutPage() {
           <div>
             <Link href="/cart" className="atelier-text-link">Back to cart</Link>
             <h1 className="atelier-display">Checkout</h1>
-            <p>Review delivery details and pay through the secure payment window.</p>
+            <p>Review delivery details and choose how to pay.</p>
           </div>
           <span className="delivery-badge"><LockKeyhole className="size-3.5" aria-hidden="true" /> Secure checkout</span>
         </div>
@@ -233,11 +246,20 @@ export default function CheckoutPage() {
 
               <section className="delivery-card checkout-section" aria-labelledby="checkout-payment">
                 <div className="checkout-section-title"><CreditCard className="size-5" aria-hidden="true" /><h2 id="checkout-payment">Payment</h2></div>
-                <div className="checkout-gateway">
-                  <strong>{providerLabel}</strong>
-                  <p>{market === "IN" ? "UPI, cards and other available payment methods appear in Razorpay." : "Available payment methods appear when Stripe opens."}</p>
-                </div>
-                {!payment?.available && (
+                <fieldset className="checkout-address-options" disabled={busy || Boolean(pending)}>
+                  <legend className="sr-only">Payment method</legend>
+                  {payment?.cashOnDelivery && (
+                    <label className="checkout-address-choice">
+                      <input type="radio" name="payment" checked={method === "cod"} onChange={() => setSelectedMethod("cod")} />
+                      <span><strong>Cash on delivery</strong><span>Pay the order total in cash when your parcel arrives.</span></span>
+                    </label>
+                  )}
+                  <label className="checkout-address-choice">
+                    <input type="radio" name="payment" checked={method === "online"} disabled={!payment?.available} onChange={() => setSelectedMethod("online")} />
+                    <span><strong>Pay online with {providerLabel}</strong><span>{payment?.available ? "Pay in the secure payment window." : "Online payment is currently unavailable."}</span></span>
+                  </label>
+                </fieldset>
+                {!payment?.available && !payment?.cashOnDelivery && (
                   <p className="delivery-message delivery-error" role="status">
                     Online payment is currently unavailable. <a href={storeWhatsAppUrl} target="_blank" rel="noopener noreferrer">Contact the store on WhatsApp</a> to place an order.
                   </p>
@@ -279,9 +301,9 @@ export default function CheckoutPage() {
                 {discountAmount > 0 && <div><dt>Discount</dt><dd>−{formatter.format(discountAmount)}</dd></div>}
                 <div className="checkout-total"><dt>Total</dt><dd>{formatter.format(total)}</dd></div>
               </dl>
-              <button type="submit" className="atelier-button w-full" disabled={busy || !payment?.available}>
+              <button type="submit" className="atelier-button w-full" disabled={busy || !canSubmit}>
                 <LockKeyhole className="size-4" aria-hidden="true" />
-                {busy ? progress || "Starting checkout…" : !payment?.available ? "Online payment unavailable" : pending?.key === orderKey ? "Reopen payment" : `Pay ${formatter.format(total)}`}
+                {busy ? progress || "Starting checkout…" : !canSubmit ? "Payment unavailable" : method === "cod" ? "Place cash-on-delivery order" : pending?.key === orderKey ? "Reopen payment" : `Pay ${formatter.format(total)}`}
               </button>
             </aside>
           </form>

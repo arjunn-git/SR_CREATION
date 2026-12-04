@@ -243,7 +243,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                   {searchedOrder.status}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-950/80 text-emerald-300 border border-emerald-800">
-                  {searchedOrder.payment_status}
+                  {searchedOrder.payment_provider === "cod" && searchedOrder.payment_status === "pending" ? "Cash due on delivery" : searchedOrder.payment_status}
                 </span>
               </div>
             </div>
@@ -372,7 +372,7 @@ export function OrderTrackerClient({ initialOrders }: OrderTrackerClientProps) {
                           {orderNum}
                         </span>
                         <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FAF7F2] text-[#6B5B5E] border border-[#E8E0D5]">
-                          {order.payment_provider || (isINR ? "Razorpay" : "Stripe")}
+                          {order.payment_provider === "cod" ? "Cash on delivery" : order.payment_provider || (isINR ? "Razorpay" : "Stripe")}
                         </span>
                       </div>
                       <span className="text-xs text-[#6B5B5E] mt-1 block">

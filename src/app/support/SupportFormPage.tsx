@@ -20,7 +20,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
   const [submitted, setSubmitted] = useState(false);
   const [ticketInfo, setTicketInfo] = useState<{
     ticketId: string;
-    deliveredTo: string;
+    whatsappUrl?: string;
   } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -45,7 +45,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
 
       setTicketInfo({
         ticketId: data.ticketId || `TKT-${Date.now().toString(36).toUpperCase()}`,
-        deliveredTo: data.deliveredTo || "onestore.auth@gmail.com",
+        whatsappUrl: data.whatsappUrl,
       });
       setSubmitted(true);
     } catch {
@@ -103,7 +103,7 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   </div>
                   <div>
                     <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest block">
-                      Dispatched Successfully
+                      Enquiry received
                     </span>
                     <h3 className="text-lg font-black text-[#1F1215] mt-0.5">
                       Support Ticket {ticketInfo?.ticketId}
@@ -132,6 +132,11 @@ export function SupportFormPage({ initialSubject }: { initialSubject: string }) 
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                    {ticketInfo?.whatsappUrl && (
+                      <a href={ticketInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="atelier-button rounded-xl">
+                        Send enquiry on WhatsApp
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => {

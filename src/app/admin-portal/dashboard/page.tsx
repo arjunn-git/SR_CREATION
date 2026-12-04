@@ -28,7 +28,7 @@ import {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-type DashboardOrder = Pick<Order, "id" | "order_number" | "status" | "payment_status" | "currency" | "total_amount" | "created_at"> & {
+type DashboardOrder = Pick<Order, "id" | "order_number" | "status" | "payment_status" | "payment_provider" | "currency" | "total_amount" | "created_at"> & {
   customer: { full_name: string | null } | null;
   shipping_address: { recipient_name?: string; recipientName?: string } | null;
 };
@@ -44,7 +44,7 @@ export default async function AdminPortalDashboard() {
   const [ordersResult, customersResult, productsResult] = database
     ? await Promise.all([
         database.from("orders")
-          .select("id,order_number,status,payment_status,currency,total_amount,created_at,shipping_address,customer:customer_profiles(full_name)")
+          .select("id,order_number,status,payment_status,payment_provider,currency,total_amount,created_at,shipping_address,customer:customer_profiles(full_name)")
           .order("created_at", { ascending: false })
           .overrideTypes<DashboardOrder[], { merge: false }>(),
         database.from("customer_profiles").select("id", { count: "exact", head: true }),
@@ -61,7 +61,7 @@ export default async function AdminPortalDashboard() {
   const grossVolumeInr = inrCompletedOrders.reduce((total, order) => total + Number(order.total_amount || 0), 0);
   const grossVolumeGbp = gbpCompletedOrders.reduce((total, order) => total + Number(order.total_amount || 0), 0);
   const pendingFulfillmentCount = liveOrders.filter((order) =>
-    order.payment_status === "succeeded" && ["paid", "processing", "awaiting_fulfillment"].includes(order.status),
+    (order.payment_status === "succeeded" || order.payment_provider === "cod") && ["paid", "processing", "awaiting_fulfillment"].includes(order.status),
   ).length;
   const activeCustomersCount = customersResult?.count ?? null;
   const aiSummary = getAiTelemetrySummary();

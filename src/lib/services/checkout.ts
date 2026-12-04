@@ -23,7 +23,8 @@ export interface CheckoutPayload {
   stateOrProvince: string;
   postalCode: string;
   countryCode: "IN" | "GB";
-  paymentProvider: "razorpay" | "stripe";
+  paymentProvider: "razorpay" | "stripe" | "cod";
+  requestId?: string;
   promoCode?: string;
   expectedTotal?: number;
 }
@@ -35,7 +36,9 @@ export interface OrderResult {
   accessToken?: string;
   totalAmount?: number;
   currency?: "INR" | "GBP";
-  paymentProvider?: "razorpay" | "stripe";
+  paymentProvider?: CheckoutPayload["paymentProvider"];
+  reused?: boolean;
+  items?: { product_name: string; variant_name: string; quantity: number }[];
   razorpayOrderId?: string;
   razorpayKeyId?: string;
   stripeCheckoutUrl?: string;
@@ -53,11 +56,13 @@ export async function processCheckout(
 
   const market = payload.market === "GB" ? "GB" : "IN";
   const currency = market === "IN" ? "INR" : "GBP";
-  const { provider, available } = getPaymentAvailability(market);
+  const payment = getPaymentAvailability(market);
+  const isCod = payload.paymentProvider === "cod";
+  const provider = isCod ? "cod" : payment.provider;
   const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
   const razorpaySecret = process.env.RAZORPAY_KEY_SECRET;
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
-  if (!available) {
+  if (isCod ? !payment.cashOnDelivery || !payload.requestId : !payment.available) {
     return { success: false, error: "Online payments are temporarily unavailable. Contact the store to place an order." };
   }
 
@@ -68,6 +73,15 @@ export async function processCheckout(
   }
 
   const db = createAdminClient();
+  if (isCod) {
+    const { data: existing, error } = await db.from("orders").select("id,order_number,total_amount")
+      .eq("customer_id", customer.id).eq("cod_request_id", payload.requestId!).maybeSingle();
+    if (error) return { success: false, error: "Cash on delivery is temporarily unavailable." };
+    if (existing) return {
+      success: true, orderId: existing.id, orderNumber: existing.order_number, totalAmount: Number(existing.total_amount),
+      currency, paymentProvider: "cod", reused: true,
+    };
+  }
   const productIds = [...new Set(payload.items.map((item) => item.productId))];
   if (productIds.some((id) => !/^[a-f0-9-]{36}$/i.test(id))) {
     return { success: false, error: "Some products in your cart are no longer available for online checkout." };
@@ -114,6 +128,16 @@ export async function processCheckout(
     notes: JSON.stringify({ access_token: accessToken }),
   };
 
+  if (isCod) {
+    const { data, error } = await db.rpc("create_store_cod_order", { p_order: order, p_items: items, p_request: payload.requestId });
+    if (error || !data?.id) return {
+      success: false, error: error?.code === "P0001" ? error.message : "Could not save your cash-on-delivery order.",
+    };
+    return {
+      success: true, orderId: data.id, orderNumber: data.order_number, totalAmount: Number(data.total_amount),
+      paymentProvider: "cod", currency, reused: !data.created, items,
+    };
+  }
   const { data: id, error: saveError } = await db.rpc("create_store_order", { p_order: order, p_items: items });
   if (saveError) {
     return { success: false, error: saveError.code === "P0001" ? saveError.message : "Unable to save your order. No payment was started." };
@@ -156,7 +180,7 @@ export async function processCheckout(
     if (saveGatewayError) throw saveGatewayError;
 
     return {
-      success: true, orderId: id, orderNumber, accessToken, totalAmount: total, currency, paymentProvider: provider,
+      success: true, orderId: id, orderNumber, accessToken, totalAmount: total, currency, paymentProvider: provider, items,
       razorpayOrderId: provider === "razorpay" ? gatewayId : undefined, razorpayKeyId, stripeCheckoutUrl,
     };
   } catch {
