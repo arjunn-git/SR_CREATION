@@ -5,10 +5,15 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient, hasStoreDatabase } from "@/lib/supabase/admin";
 import {
   OFFICIAL_ADMIN_EMAIL, ADMIN_SESSION_SECRET, checkAdminRateLimit,
-  recordFailedAdminAttempt, resetAdminRateLimit, createAdminToken,
+  recordFailedAdminAttempt, resetAdminRateLimit, createAdminToken, findRegisteredAdmin,
 } from "@/lib/services/admin-auth";
 
 const digest = (value: string) => createHash("sha256").update(value).digest();
+
+function registryUnavailable(operation: "lookup" | "enrollment", error: { code?: string }) {
+  console.error("Admin registry request failed", { operation, code: error.code });
+  return NextResponse.json({ error: "The administrator registry is temporarily unavailable. Please try again later." }, { status: 503 });
+}
 
 export async function POST(request: Request) {
   const configuredPassword = process.env.ADMIN_PASSWORD || process.env.ADMIN_INITIAL_PASSWORD;
@@ -51,15 +56,19 @@ export async function POST(request: Request) {
 
     if (hasStoreDatabase()) {
       const db = createAdminClient();
-      const { error } = await db.from("admin_users").upsert(
-        { email: OFFICIAL_ADMIN_EMAIL, auth_user_id: authUserId, role: "owner", is_active: true },
-        { onConflict: "email", ignoreDuplicates: true },
-      );
-      if (error) return NextResponse.json({ error: "The administrator registry is unavailable. Check the Supabase migrations." }, { status: 503 });
-      const { data, error: lookupError } = await db.from("admin_users").select("is_active")
-        .eq("email", OFFICIAL_ADMIN_EMAIL).maybeSingle();
-      if (lookupError || !data?.is_active) {
-        return NextResponse.json({ error: "The owner account is not active in the administrator registry." }, { status: lookupError ? 503 : 403 });
+      let registration = await findRegisteredAdmin(db, OFFICIAL_ADMIN_EMAIL);
+      if (registration.error) return registryUnavailable("lookup", registration.error);
+      if (!registration.data) {
+        const { error } = await db.from("admin_users").upsert(
+          { email: OFFICIAL_ADMIN_EMAIL, auth_user_id: authUserId, is_active: true },
+          { onConflict: "email", ignoreDuplicates: true, defaultToNull: false },
+        );
+        if (error) return registryUnavailable("enrollment", error);
+        registration = await findRegisteredAdmin(db, OFFICIAL_ADMIN_EMAIL);
+        if (registration.error) return registryUnavailable("lookup", registration.error);
+      }
+      if (!registration.data?.is_active) {
+        return NextResponse.json({ error: "The owner account is not active in the administrator registry." }, { status: 403 });
       }
     }
 

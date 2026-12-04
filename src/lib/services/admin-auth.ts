@@ -107,6 +107,10 @@ export function createAdminToken(email: string): string {
   return Buffer.from(payload).toString("base64") + "." + hmac;
 }
 
+export function findRegisteredAdmin(db: ReturnType<typeof createAdminClient>, email: string) {
+  return db.from("admin_users").select("id,email,is_active").eq("email", email).maybeSingle();
+}
+
 export async function verifyAdminRequest(_request?: Request): Promise<{
   authorized: boolean;
   user?: { id: string; email: string };
@@ -121,8 +125,7 @@ export async function verifyAdminRequest(_request?: Request): Promise<{
   }
 
   if (hasStoreDatabase()) {
-    const { data, error } = await createAdminClient().from("admin_users")
-      .select("id,email,is_active").eq("email", token.email).maybeSingle();
+    const { data, error } = await findRegisteredAdmin(createAdminClient(), token.email);
     if (error) return { authorized: false, status: 503, error: "Could not verify the administrator registry." };
     if (!data?.is_active) return { authorized: false, status: 403, error: "This account is not enrolled as an active store administrator." };
     return { authorized: true, status: 200, email: data.email, user: { id: data.id, email: data.email } };
