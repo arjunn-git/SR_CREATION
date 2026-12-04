@@ -9,8 +9,6 @@ import {
   User,
   Shield,
   LogOut,
-  Menu,
-  X,
   Compass,
   Tag,
   Info,
@@ -21,8 +19,8 @@ import {
   MapPin,
   Settings,
   Heart,
+  Shirt,
 } from "lucide-react";
-import { useMarket } from "@/lib/context/MarketContext";
 import { useCart } from "@/lib/context/CartContext";
 import { useWishlist } from "@/lib/context/WishlistContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -31,7 +29,6 @@ import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
 export function Header({ announcement = "School & college uniform enquiries" }: { announcement?: string } = {}) {
   const pathname = usePathname();
-  const { market } = useMarket();
   const { itemCount, setIsOpen } = useCart();
   const { wishlistCount } = useWishlist();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -40,6 +37,8 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
+  const mobileMenu = useRef<HTMLDivElement>(null);
 
   // Close menus on route change
   useEffect(() => {
@@ -62,15 +61,20 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
     };
   }, [profileMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileMenuOpen) return;
+    const initialOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    mobileMenu.current?.querySelector("a")?.focus({ preventScroll: true });
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = initialOverflow;
     };
   }, [mobileMenuOpen]);
 
@@ -78,6 +82,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (mobileMenuOpen) mobileMenuButton.current?.focus();
         setMobileMenuOpen(false);
         setProfileMenuOpen(false);
       }
@@ -189,33 +194,35 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
   };
 
   return (
-    <header className="atelier-header sticky top-0 z-50 w-full border-b border-[#e2d4c6] bg-[#faf7f1]/95 backdrop-blur-md">
+    <header className="atelier-header sticky top-0 z-50 w-full">
       {announcement && (
         <Link href="/#uniforms" className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
           <span aria-hidden="true">✦</span> {announcement}
         </Link>
       )}
 
-      <div className="atelier-header-row flex h-16 items-center justify-between gap-2 lg:h-20">
+      <div className="atelier-header-row">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Mobile hamburger menu toggle */}
           <button
+            ref={mobileMenuButton}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32] transition-all focus:outline-none focus:ring-2 focus:ring-[#7C1D32]"
+            aria-controls={mobileMenuOpen ? "store-mobile-navigation" : undefined}
+            className="atelier-menu-toggle lg:hidden"
           >
-            {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
+            <span aria-hidden="true" />
           </button>
 
           {/* Brand logo */}
-          <Link href="/" className="group flex items-center shrink-0" title="Shri Radha Creation Home">
+          <Link href="/" className="atelier-brand-link group flex items-center shrink-0" aria-label="Shri Radha Creation home" onClick={() => setMobileMenuOpen(false)}>
             <ShriRadhaLogo variant="primary" size="md" layout="stacked" />
           </Link>
         </div>
 
-        <nav aria-label="Main navigation" className="atelier-header-nav hidden items-center gap-5 text-sm font-medium text-[#56434a] lg:flex xl:gap-8">
+        <nav aria-label="Main navigation" className="atelier-header-nav hidden items-center lg:flex">
           {[
             { href: "/products", label: "Shop" },
             { href: "/categories", label: "Collections" },
@@ -226,8 +233,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             <Link
               key={href}
               href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              className={pathname === href ? "font-semibold text-[#711e34]" : "transition-colors hover:text-[#711e34]"}
+              aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
             >
               {label}
             </Link>
@@ -235,12 +241,12 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
         </nav>
 
         {/* Action icons */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="atelier-header-actions">
           <Link
             href="/search"
             prefetch={true}
             aria-label="Search"
-            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF] border border-transparent hover:border-[#E8E0D5] transition-all"
+            className="atelier-header-action"
           >
             <Search className="h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
@@ -251,7 +257,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             prefetch={true}
             aria-label="Wishlist"
             title="Saved Essentials"
-            className="hidden xs:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#6B5B5E] hover:text-[#1F1215] hover:bg-[#FFFFFF] border border-transparent hover:border-[#E8E0D5] transition-all"
+            className="atelier-header-action atelier-header-wishlist"
           >
             <Heart className={`h-4 w-4 sm:h-5 sm:w-5 ${wishlistCount > 0 ? "text-rose-800" : ""}`} />
             {wishlistCount > 0 && (
@@ -270,14 +276,14 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                 aria-expanded={profileMenuOpen}
                 aria-controls={profileMenuOpen ? "store-account-links" : undefined}
                 aria-label="User account menu"
-                className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-[#FFFFFF]/50 border border-transparent hover:border-[#E8E0D5]/80 text-[#1F1215] hover:text-[#7C1D32] text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-[#7C1D32]/50"
+                className="atelier-header-action atelier-header-account group"
               >
                 <User className="h-4 w-4 text-[#7C1D32] sm:hidden" />
                 <span className="hidden sm:inline max-w-[130px] sm:max-w-[160px] truncate text-sm font-medium text-[#1F1215] group-hover:text-[#7C1D32] transition-colors">
                   {isAdmin ? "Store Admin" : (userName || "My Account")}
                 </span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#6B5B5E] group-hover:text-[#7C1D32] transition-transform duration-200 shrink-0 ${
+                  className={`hidden sm:block h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#6B5B5E] group-hover:text-[#7C1D32] motion-safe:transition-transform duration-200 shrink-0 ${
                     profileMenuOpen ? "rotate-180 text-[#7C1D32]" : ""
                   }`}
                 />
@@ -377,10 +383,10 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             <Link
               href="/login"
               aria-label="Sign In"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 h-9 sm:h-10 rounded-xl bg-transparent hover:bg-white text-[#711e34] border border-transparent hover:border-[#7C1D32] text-sm font-semibold transition-all shrink-0"
+              className="atelier-header-action atelier-header-account"
             >
               <User className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#7C1D32]" />
-              <span className="hidden xs:inline sm:inline">Sign In</span>
+              <span className="hidden sm:inline">Sign In</span>
             </Link>
           )}
 
@@ -389,7 +395,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Shopping Cart"
-            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#7C1D32] border border-[#E8E0D5] hover:border-[#7C1D32] transition-all shrink-0"
+            className="atelier-header-action atelier-header-bag"
           >
             <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
             {itemCount > 0 && (
@@ -403,8 +409,8 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
       {/* Mobile Navigation Drawer / Dropdown */}
       {mobileMenuOpen && (
-        <div className="atelier-mobile-menu lg:hidden absolute top-full left-0 right-0 w-full h-[calc(100dvh-100%)] max-h-[calc(100dvh-100%)] overflow-y-auto bg-[#FAF7F2] border-t border-[#E8E0D5] shadow-2xl flex flex-col z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="flex-1 overflow-y-auto p-4 space-y-6">
+        <div ref={mobileMenu} id="store-mobile-navigation" role="navigation" aria-label="Mobile navigation" className="atelier-mobile-menu lg:hidden">
+          <div className="atelier-mobile-menu-inner">
             {/* Quick Search Bar */}
             <div>
               <Link
@@ -419,10 +425,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
 
             {/* Navigation Links */}
             <div className="space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B5B5E] px-3 mb-2">
-                Navigation
-              </div>
-
               <Link
                 href="/products"
                 onClick={() => setMobileMenuOpen(false)}
@@ -437,6 +439,15 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                   <span>All Products</span>
                 </div>
                 <ChevronRight className="h-4 w-4 text-[#6B5B5E]" />
+              </Link>
+
+              <Link
+                href="/#uniforms"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium hover:bg-white/60"
+              >
+                <Shirt className="h-4 w-4 text-[#711e34]" aria-hidden="true" />
+                Uniforms
               </Link>
 
               <Link
@@ -468,9 +479,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
                   <Tag className="h-4 w-4 text-[#7C1D32]" />
                   <span>Offers &amp; Perks</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#7C1D32] border border-[#7C1D32]/30 text-[10px] font-bold">
-                  10% OFF
-                </span>
               </Link>
 
               <Link
@@ -633,13 +641,6 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
               )}
             </div>
 
-            {/* Market & Region Info for Mobile */}
-            <div className="pt-2 border-t border-[#E8E0D5]/60 text-xs text-[#6B5B5E] flex items-center justify-between px-2">
-              <span>Active Market:</span>
-              <span className="font-semibold text-[#1F1215] flex items-center gap-1.5">
-                <span>{market === "IN" ? "🇮🇳 India (INR ₹)" : "🇬🇧 United Kingdom (GBP £)"}</span>
-              </span>
-            </div>
           </div>
         </div>
       )}

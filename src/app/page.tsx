@@ -66,8 +66,8 @@ export default async function Home() {
         <section className="atelier-hero" aria-labelledby="atelier-title">
           <div className="atelier-hero-copy">
             <p className="atelier-label atelier-hero-enter">Fashion &amp; tailoring in Agra</p>
-            <h1 id="atelier-title" className="atelier-display atelier-hero-enter">
-              {settings.heroTitle}<br />
+            <h1 id="atelier-title" className="atelier-display">
+              <span>{settings.heroTitle}</span>
               <em>{settings.heroAccent}</em>
             </h1>
             <p className="atelier-hero-description atelier-hero-enter">
@@ -75,17 +75,17 @@ export default async function Home() {
             </p>
             <div className="atelier-actions atelier-hero-enter">
               <Link href="#collections" className="atelier-button">Explore collections</Link>
-              <Link href="#uniforms" className="atelier-text-link">Uniform enquiries</Link>
+              <Link href="#uniforms" className="atelier-hero-secondary">Uniform enquiries</Link>
             </div>
           </div>
           <div className="atelier-hero-visual">
             <div className="atelier-hero-media" data-atelier-parallax>
               <Image
-                src="/images/atelier/festive-hero.webp"
-                alt="Burgundy lehenga with ornate gold embroidery"
+                src="/images/atelier/celebration-hero.webp"
+                alt="Burgundy lehenga with gold embroidery beneath a terracotta arch"
                 fill
                 preload
-                sizes="(max-width: 760px) 100vw, 54vw"
+                sizes="(max-width: 760px) 100vw, (max-width: 1600px) 52vw, 830px"
                 className="atelier-hero-image"
               />
             </div>
@@ -213,7 +213,7 @@ export default async function Home() {
           </div>
         </section>
       </AtelierMotion>
-      <Footer />
+      <Footer instagramUrl={settings.instagramUrl} />
     </>
   );
 }
