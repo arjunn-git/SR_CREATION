@@ -23,9 +23,6 @@ export const metadata: Metadata = {
     url: "/products",
     type: "website",
   },
-  icons: {
-    icon: "/favicons/products.svg",
-  },
 };
 
 interface ProductsPageProps {

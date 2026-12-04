@@ -10,14 +10,13 @@ export function productSearchTitle(value: string) {
 }
 
 export function storefrontPageMetadata({
-  path, title, description, image, imageAlt, icon,
+  path, title, description, image, imageAlt,
 }: {
   path: string;
   title: string;
   description: string;
   image: string | null;
   imageAlt: string;
-  icon: string;
 }) {
   const url = new URL(path, storeUrl).href;
   const shareTitle = `${title} | ${storeName}`;
@@ -28,7 +27,6 @@ export function storefrontPageMetadata({
     title,
     description,
     alternates: { canonical: url },
-    icons: { icon },
     openGraph: {
       title: shareTitle, description, url, type: "website" as const, siteName: storeName,
       images: [socialImage],

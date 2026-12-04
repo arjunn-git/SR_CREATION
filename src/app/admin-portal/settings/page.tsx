@@ -62,7 +62,7 @@ export default function StorefrontSettingsPage() {
             <input type="url" value={settings.faviconUrl} maxLength={500} placeholder="https://…"
               className="rounded border border-[#d9c4b5] p-2"
               onChange={(event) => setSettings({ ...settings, faviconUrl: event.target.value.trim() })} />
-            <span className="text-sm font-normal text-[#6B5B5E]">Use an HTTPS image URL, or leave this blank to use the Shri Radha Creation icons for each page.</span>
+            <span className="text-sm font-normal text-[#6B5B5E]">Use an HTTPS image URL for the storefront tab icon. Leave this blank to use the Shri Radha Creation logo.</span>
           </label>
           {settings.outlets.map((outlet, index) => (
             <fieldset key={index} className="grid gap-3 rounded border border-[#e2d4c6] p-3">

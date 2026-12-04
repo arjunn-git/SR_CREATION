@@ -34,7 +34,6 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     description: category.description?.trim() || `Shop ${category.name} from ${storeName} in Agra.`,
     image: catalogImageSource(category.image_url),
     imageAlt: category.name,
-    icon: "/favicons/collections.svg",
   });
 }
 

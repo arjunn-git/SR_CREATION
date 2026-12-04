@@ -7,9 +7,6 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "404 — Page Not Found",
   description: "The requested page could not be located in the Shri Radha Creation catalogue.",
-  icons: {
-    icon: "/favicons/error.svg",
-  },
 };
 
 export default function NotFound() {

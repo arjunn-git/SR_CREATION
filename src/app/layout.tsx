@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
-import { storeName, storeUrl, storeInstagramUrl, storePhone } from "@/lib/config/store-brand";
+import { storeName, storeUrl, storeInstagramUrl, storePhone, storeAppleIcon } from "@/lib/config/store-brand";
 import { structuredData } from "@/lib/config/storefront-seo";
 import "./globals.css";
 import "./storefront.css";
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     images: [{ url: "/images/atelier/social.jpg", width: 1200, height: 630, alt: "Gold embroidery on a burgundy lehenga" }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicons/home.svg" },
+  icons: { icon: { url: "/storefront-icon", sizes: "any" }, apple: storeAppleIcon },
 };
 
 const rootStructuredData = {

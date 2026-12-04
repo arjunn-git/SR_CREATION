@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: productSearchTitle(product.seo_title || product.name) || product.name,
       description: product.seo_description?.trim() || product.description?.trim() ||
         `Explore ${product.name} from ${storeName} in Agra.`,
-      image, imageAlt: product.name, icon: "/favicons/product-detail.svg",
+      image, imageAlt: product.name,
     }),
     ...(product.is_test_data ? { robots: { index: false, follow: false } } : {}),
   };

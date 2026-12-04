@@ -10,9 +10,6 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Order History & Real-Time Tracking",
   description: "Track your live dispatch status, delivery updates, and view invoices across India and the UK.",
-  icons: {
-    icon: "/favicons/orders.svg",
-  },
 };
 
 export default async function OrdersPage() {
