@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { adminDataError, openAdminData } from "@/lib/services/admin-data";
@@ -40,5 +41,6 @@ async function saveCategory(request: Request, id?: string) {
   const { data, error } = await (id ? table.update(values).eq("id", id) : table.insert(values)).select().maybeSingle();
   if (error) return adminDataError(error, "catalog");
   if (!data) return NextResponse.json({ error: "Collection not found." }, { status: 404 });
+  revalidatePath("/");
   return NextResponse.json({ success: true, category: data }, { status: id ? 200 : 201 });
 }

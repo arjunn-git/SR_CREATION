@@ -8,13 +8,14 @@ import { useWishlist } from "@/lib/context/WishlistContext";
 import type { Product, ProductVariant, Category } from "@/lib/types/database";
 
 interface ProductCardProps {
+  imageSizes?: string;
   product: Product & {
     variants?: ProductVariant[];
     category?: Category;
   };
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, imageSizes }: ProductCardProps) {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const saved = isInWishlist(product.id);
   const options = product.variants?.length ?? 0;
@@ -25,7 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="catalog-card">
       <div className="catalog-card-photo">
-        <ProductImage src={product.images?.[0]} alt="" className="catalog-card-image" />
+        <ProductImage src={product.images?.[0]} alt="" className="catalog-card-image" sizes={imageSizes} />
         <span className="catalog-card-stock" data-stock={stockStatus}>{stockText}</span>
         <button
           type="button"

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import {
   ShoppingBag,
@@ -23,13 +24,14 @@ import {
 } from "lucide-react";
 import { useCart } from "@/lib/context/CartContext";
 import { useWishlist } from "@/lib/context/WishlistContext";
-import { CartDrawer } from "@/components/cart/CartDrawer";
 import { signOutUser, isAdminEmail } from "@/lib/services/auth";
 import { ShriRadhaLogo } from "@/components/brand/ShriRadhaLogo";
 
+const CartDrawer = dynamic(() => import("@/components/cart/CartDrawer").then((module) => module.CartDrawer), { ssr: false });
+
 export function Header({ announcement = "School & college uniform enquiries" }: { announcement?: string } = {}) {
   const pathname = usePathname();
-  const { itemCount, setIsOpen } = useCart();
+  const { itemCount, isOpen, setIsOpen } = useCart();
   const { wishlistCount } = useWishlist();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -110,13 +112,16 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
     async function checkAuth() {
       if (typeof window === "undefined") return;
 
-      const emailCookie = document.cookie.includes("one_store_user_email");
+      const cookies = document.cookie;
+      const emailCookie = cookies.includes("one_store_user_email");
+      const hasSupabaseSession = /(?:^|;\s*)sb-[^=;]+-auth-token(?:\.\d+)?=/.test(cookies);
       const session = localStorage.getItem("one_store_session");
-      const match = document.cookie.match(/one_store_user_email=([^;]+)/);
+      if (!emailCookie && !session && !hasSupabaseSession) return;
+      const match = cookies.match(/one_store_user_email=([^;]+)/);
       const userEmail = match && match[1] ? decodeURIComponent(match[1]).toLowerCase().trim() : "";
       const hasAdmin = isAdminEmail(userEmail) || (session ? isAdminEmail(session) : false);
       const savedName = localStorage.getItem("one_store_user_name");
-      const cookieNameMatch = document.cookie.match(/one_store_user_name=([^;]+)/);
+      const cookieNameMatch = cookies.match(/one_store_user_name=([^;]+)/);
       const cookieName = cookieNameMatch ? decodeURIComponent(cookieNameMatch[1]).trim() : "";
 
       if (emailCookie || session) {
@@ -244,7 +249,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
         <div className="atelier-header-actions">
           <Link
             href="/search"
-            prefetch={true}
+            prefetch={false}
             aria-label="Search"
             className="atelier-header-action"
           >
@@ -254,7 +259,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
           {/* Wishlist Link */}
           <Link
             href="/wishlist"
-            prefetch={true}
+            prefetch={false}
             aria-label="Wishlist"
             title="Saved Essentials"
             className="atelier-header-action atelier-header-wishlist"
@@ -645,7 +650,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
         </div>
       )}
 
-      <CartDrawer />
+      {isOpen && <CartDrawer />}
     </header>
   );
 }

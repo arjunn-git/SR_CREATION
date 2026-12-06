@@ -21,14 +21,16 @@ export function StoreAnalytics() {
   if (!track || !/^GTM-[A-Z0-9]+$/.test(container)) return null;
 
   return (
-    <Script id="store-google-tag-manager" strategy="afterInteractive">
+    <Script id="store-google-tag-manager" strategy="lazyOnload">
       {`
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        var storeTag = document.createElement('script');
-        storeTag.async = true;
-        storeTag.src = 'https://www.googletagmanager.com/gtm.js?id=${container}';
-        document.head.appendChild(storeTag);
+        if (!(new RegExp(${JSON.stringify(privateRoute.source)})).test(location.pathname)) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          var storeTag = document.createElement('script');
+          storeTag.async = true;
+          storeTag.src = 'https://www.googletagmanager.com/gtm.js?id=${container}';
+          document.head.appendChild(storeTag);
+        }
       `}
     </Script>
   );

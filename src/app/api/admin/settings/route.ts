@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { openAdminData, adminDataError } from "@/lib/services/admin-data";
 import { defaultStorefrontSettings, storefrontSettingsSchema } from "@/lib/config/storefront-settings";
@@ -18,5 +19,6 @@ export async function PUT(request: Request) {
   if (!input.success) return NextResponse.json({ error: "Check the storefront text, both outlets and the HTTPS Instagram link." }, { status: 400 });
   const { error } = await access.db.from("storefront_settings").upsert({ id: 1, content: input.data, updated_at: new Date().toISOString() });
   if (error) return adminDataError(error, "settings");
+  revalidatePath("/", "layout");
   return NextResponse.json({ success: true });
 }

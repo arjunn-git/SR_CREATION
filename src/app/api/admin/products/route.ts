@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { openAdminData, adminDataError } from "@/lib/services/admin-data";
 import { catalogProductSelect, createCatalogProduct, slugify } from "@/lib/services/admin-catalog";
@@ -31,5 +32,6 @@ export async function POST(request: Request) {
     p_variants: variants || [{ name: "Standard", sku: `${product.sku}-STD`, inventory_count: 0, low_stock_threshold: 5, options: {} }],
   });
   if (error) return adminDataError(error, "catalog");
+  revalidatePath("/");
   return NextResponse.json({ success: true, product: { id: data, slug } }, { status: 201 });
 }

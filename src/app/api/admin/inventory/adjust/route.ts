@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { openAdminData, adminDataError } from "@/lib/services/admin-data";
@@ -15,5 +16,6 @@ export async function POST(request: Request) {
     p_id: input.data.variant_id, p_count: input.data.new_count, p_reason: input.data.reason, p_actor: access.email,
   });
   if (error) return adminDataError(error, "catalog");
+  revalidatePath("/");
   return NextResponse.json({ success: true, ...data });
 }

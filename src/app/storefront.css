@@ -804,20 +804,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .atelier-hero-media {
-    animation: atelier-photo-in 1050ms cubic-bezier(.22, 1, .36, 1) both;
-  }
-
   .atelier-hero-enter,
   .atelier-hero h1 :is(span, em),
   .atelier-hero-caption {
-    animation: atelier-text-in 730ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: atelier-text-in 350ms cubic-bezier(.22, 1, .36, 1) both;
   }
 
-  .atelier-hero h1 em { animation-delay: 90ms; }
-  .atelier-hero-description { animation-delay: 150ms; }
-  .atelier-hero .atelier-actions { animation-delay: 220ms; }
-  .atelier-hero-caption { animation-delay: 270ms; }
+  .atelier-hero h1 em { animation-delay: 45ms; }
+  .atelier-hero-description { animation-delay: 75ms; }
+  .atelier-hero .atelier-actions { animation-delay: 100ms; }
+  .atelier-hero-caption { animation-delay: 130ms; }
   .atelier-hero-frame { animation: atelier-frame-in 920ms 140ms cubic-bezier(.22, 1, .36, 1) both; }
 
   .atelier-mobile-menu { animation: atelier-menu-in 390ms cubic-bezier(.22, 1, .36, 1) both; }
@@ -826,22 +822,32 @@
   .atelier-mobile-menu-inner > div:nth-child(3) { animation-delay: 125ms; }
 
   @supports (animation-timeline: view()) {
+    .atelier-progress {
+      animation: atelier-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .atelier-home [data-atelier-reveal],
     .atelier-footer-heading > div {
-      animation: atelier-footer-in linear both;
+      animation: atelier-scroll-enter linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0% entry 75%;
     }
     .atelier-footer-heading > .atelier-footer-contact { animation-range: entry 15% entry 95%; }
-  }
 
-  @keyframes atelier-photo-in {
-    from { clip-path: inset(0 0 0 8%); scale: 1.065; }
-    to { clip-path: inset(0); scale: 1; }
+    @media (min-width: 761px) {
+      .atelier-hero-visual { view-timeline-name: --hero-view; }
+      .atelier-hero-media {
+        animation: atelier-hero-parallax linear both;
+        animation-timeline: --hero-view;
+        animation-range: exit 0% exit 100%;
+      }
+    }
   }
 
   @keyframes atelier-text-in {
-    from { opacity: .35; translate: 0 .95rem; }
-    to { opacity: 1; translate: 0 0; }
+    from { translate: 0 .55rem; }
+    to { translate: 0 0; }
   }
 
   @keyframes atelier-frame-in {
@@ -850,13 +856,23 @@
   }
 
   @keyframes atelier-menu-in {
-    from { opacity: .55; translate: 0 -.7rem; }
-    to { opacity: 1; translate: 0 0; }
+    from { translate: 0 -.7rem; }
+    to { translate: 0 0; }
   }
 
-  @keyframes atelier-footer-in {
-    from { opacity: .75; translate: 0 .85rem; }
-    to { opacity: 1; translate: 0 0; }
+  @keyframes atelier-scroll-enter {
+    from { translate: 0 .85rem; }
+    to { translate: 0 0; }
+  }
+
+  @keyframes atelier-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes atelier-hero-parallax {
+    from { translate: 0 0; }
+    to { translate: 0 -5%; }
   }
 }
 

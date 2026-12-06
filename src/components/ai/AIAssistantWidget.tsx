@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,7 +18,6 @@ import {
   ShieldCheck,
   ExternalLink,
   ChevronRight,
-  MessageCircle,
   User,
   Sparkles,
   ArrowRight,
@@ -34,16 +31,17 @@ import { SiriOrb, type OrbState } from "./SiriOrb";
 import { useMarket } from "@/lib/context/MarketContext";
 import { getOrCreateAnonymousSessionId } from "@/lib/services/session";
 import { AIProductCard } from "./AIProductCard";
-import { storeInstagramUrl, storeWhatsAppUrl } from "@/lib/config/store-brand";
+import { storeInstagramUrl } from "@/lib/config/store-brand";
+import { StoreContactDock } from "@/components/layout/StoreContactDock";
 import { readTextLines } from "@/lib/services/text-stream";
 import type { AIChatMessage, AIChatResponse, AIChatStreamEvent } from "@/lib/types/ai";
 
 const STORAGE_KEY = "one_store_ai_chat_history";
 
-export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instagramUrl?: string }) {
+export function AIAssistantWidget({ instagramUrl = storeInstagramUrl, initiallyOpen = false }: { instagramUrl?: string; initiallyOpen?: boolean }) {
   const { market } = useMarket();
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -715,20 +713,7 @@ export function AIAssistantWidget({ instagramUrl = storeInstagramUrl }: { instag
       `}</style>
 
       {!isOpen && (
-        <nav className="store-contact-dock" aria-label="Contact Shri Radha Creation">
-          <a href={storeWhatsAppUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
-            <Image src="/brand/whatsapp.svg" width={20} height={20} alt="" /><span>WhatsApp</span>
-          </a>
-          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="store-contact-action store-instagram" aria-label="Shri Radha Creation on Instagram" title="Instagram">
-            <Image src="/brand/instagram.svg" width={20} height={20} alt="" /><span>Instagram</span>
-          </a>
-          {sessionId && (
-            <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }}
-              aria-label="Open Shri Radha Creation AI Assistant" title="Shopping assistant" className="store-contact-action store-chat">
-              <MessageCircle className="size-5" aria-hidden="true" /><span>Shopping assistant</span>
-            </button>
-          )}
-        </nav>
+        <StoreContactDock instagramUrl={instagramUrl} openAssistant={() => { setIsOpen(true); setIsMinimized(false); }} />
       )}
 
       {/* 2. Glassmorphic Chat Window (Desktop Window & Mobile Bottom Sheet) */}

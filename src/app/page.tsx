@@ -1,13 +1,10 @@
-import { storefrontMarket } from "@/lib/config/market";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { cookies } from "next/headers";
 import { MapPin, Scissors, Shirt } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/storefront/ProductCard";
-import { AtelierMotion } from "@/components/storefront/AtelierMotion";
 import { storeName, storePhone, storeUrl } from "@/lib/config/store-brand";
 import { structuredData } from "@/lib/config/storefront-seo";
 import { getStorefrontSettings } from "@/lib/services/storefront-settings";
@@ -20,6 +17,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+export const revalidate = 60;
+
 const collections = [
   { title: "Festive wear", detail: "Lehengas & occasion wear", image: "lehengas", slug: "lehengas" },
   { title: "Everyday styles", detail: "Co-ord sets & casuals", image: "casuals", slug: "cord-sets" },
@@ -27,11 +26,9 @@ const collections = [
 ];
 
 export default async function Home() {
-  const cookieStore = await cookies();
-  const market = storefrontMarket(cookieStore.get("one_store_market")?.value);
   const [categories, featuredProducts, settings] = await Promise.all([
     getCategories(),
-    getProducts({ featuredOnly: true, market }),
+    getProducts({ featuredOnly: true }),
     getStorefrontSettings(),
   ]);
   const categorySlugs = new Set(categories.map(({ slug }) => slug));
@@ -62,7 +59,8 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(storeLocations) }} />
       <Header announcement={settings.announcement} />
-      <AtelierMotion>
+      <main id="main-content" className="atelier-home">
+        <div className="atelier-progress" aria-hidden="true" />
         <section className="atelier-hero" aria-labelledby="atelier-title">
           <div className="atelier-hero-copy">
             <p className="atelier-label atelier-hero-enter">Fashion &amp; tailoring in Agra</p>
@@ -79,13 +77,14 @@ export default async function Home() {
             </div>
           </div>
           <div className="atelier-hero-visual">
-            <div className="atelier-hero-media" data-atelier-parallax>
+            <div className="atelier-hero-media">
               <Image
                 src="/images/atelier/celebration-hero.webp"
                 alt="Burgundy lehenga with gold embroidery beneath a terracotta arch"
                 fill
-                preload
-                sizes="(max-width: 760px) 100vw, (max-width: 1600px) 52vw, 830px"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 760px) calc(100vw - 1.3rem), (max-width: 1600px) 50vw, 800px"
                 className="atelier-hero-image"
               />
             </div>
@@ -180,7 +179,9 @@ export default async function Home() {
             </div>
             <div className="atelier-product-grid">
               {featuredProducts.slice(0, 4).map((product) => (
-                <div key={product.id} data-atelier-reveal><ProductCard product={product} /></div>
+                <div key={product.id} data-atelier-reveal>
+                  <ProductCard product={product} imageSizes="(max-width: 950px) 46vw, (max-width: 1440px) 22vw, 320px" />
+                </div>
               ))}
             </div>
           </section>
@@ -212,7 +213,7 @@ export default async function Home() {
             </div>
           </div>
         </section>
-      </AtelierMotion>
+      </main>
       <Footer instagramUrl={settings.instagramUrl} />
     </>
   );

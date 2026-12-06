@@ -1,7 +1,7 @@
-import { AIAssistantWidget } from "@/components/ai/AIAssistantWidget";
+import { AssistantLauncher } from "@/components/ai/AssistantLauncher";
 import { getStorefrontSettings } from "@/lib/services/storefront-settings";
 
 export async function StorefrontSupport() {
   const settings = await getStorefrontSettings();
-  return <AIAssistantWidget instagramUrl={settings.instagramUrl} />;
+  return <AssistantLauncher instagramUrl={settings.instagramUrl} />;
 }

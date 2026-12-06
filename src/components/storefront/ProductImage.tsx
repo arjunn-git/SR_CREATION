@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, type ComponentPropsWithoutRef } from "react";
+import { getImageProps } from "next/image";
 import { ImageOff } from "lucide-react";
 import { catalogImageSource } from "@/lib/config/catalog-images";
 
@@ -16,6 +17,7 @@ export function ProductImage({
   className,
   showPlaceholderLabel = false,
   loading = "lazy",
+  sizes,
   ...imageProps
 }: ProductImageProps) {
   const source = catalogImageSource(src);
@@ -40,13 +42,19 @@ export function ProductImage({
     );
   }
 
+  const responsive = sizes && source.startsWith("/images/")
+    ? getImageProps({ src: source, alt, width: 640, height: 640, sizes, loading }).props
+    : null;
+
   return (
     // Product images can come from customer-configured catalog sources.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       key={source}
       ref={checkImage}
-      src={source}
+      src={responsive?.src ?? source}
+      srcSet={responsive?.srcSet}
+      sizes={responsive?.sizes}
       alt={alt}
       className={className}
       loading={loading}

@@ -1,5 +1,3 @@
-import { createClient } from "@/lib/supabase/client";
-
 export interface AuthResponse<T = unknown> {
   success: boolean;
   data?: T;
@@ -220,6 +218,7 @@ export async function signInWithGoogle(nextUrl?: string): Promise<AuthResponse> 
 
     // 2. Client-side PKCE initiation via Supabase SDK
     // This generates the PKCE code_verifier, sets the verifier cookie in the browser, and redirects to Google
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
     const redirectTo = `${siteUrl}/auth/callback${nextUrl ? `?next=${encodeURIComponent(nextUrl)}` : ""}`;
@@ -275,6 +274,7 @@ export async function signInWithApple(nextUrl?: string): Promise<AuthResponse> {
     }
 
     // 2. Client-side PKCE initiation via Supabase SDK
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
     const redirectTo = `${siteUrl}/auth/callback${nextUrl ? `?next=${encodeURIComponent(nextUrl)}` : ""}`;
@@ -309,6 +309,7 @@ export async function signInWithApple(nextUrl?: string): Promise<AuthResponse> {
 // Phone SMS OTP (India +91 & UK +44)
 export async function sendPhoneOtp(phone: string): Promise<AuthResponse> {
   try {
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOtp({
       phone,
@@ -351,6 +352,7 @@ export async function signOutUser(): Promise<AuthResponse> {
 
   try {
     if (isLiveSupabaseConfigured()) {
+      const { createClient } = await import("@/lib/supabase/client");
       const supabase = createClient();
       await supabase.auth.signOut();
     }
