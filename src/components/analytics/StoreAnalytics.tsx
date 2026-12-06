@@ -28,6 +28,7 @@ export function StoreAnalytics() {
           window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
           var storeTag = document.createElement('script');
           storeTag.async = true;
+          storeTag.fetchPriority = 'low';
           storeTag.src = 'https://www.googletagmanager.com/gtm.js?id=${container}';
           document.head.appendChild(storeTag);
         }

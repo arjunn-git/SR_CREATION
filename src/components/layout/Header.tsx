@@ -201,7 +201,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
   return (
     <header className="atelier-header sticky top-0 z-50 w-full">
       {announcement && (
-        <Link href="/#uniforms" className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
+        <Link href="/#uniforms" prefetch={false} className="atelier-announcement" onClick={() => setMobileMenuOpen(false)}>
           <span aria-hidden="true">✦</span> {announcement}
         </Link>
       )}
@@ -222,7 +222,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
           </button>
 
           {/* Brand logo */}
-          <Link href="/" className="atelier-brand-link group flex items-center shrink-0" aria-label="Shri Radha Creation home" onClick={() => setMobileMenuOpen(false)}>
+          <Link href="/" prefetch={pathname === "/" ? false : undefined} className="atelier-brand-link group flex items-center shrink-0" aria-label="Shri Radha Creation home" onClick={() => setMobileMenuOpen(false)}>
             <ShriRadhaLogo variant="primary" size="md" layout="stacked" />
           </Link>
         </div>
@@ -238,6 +238,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
             <Link
               key={href}
               href={href}
+              prefetch={pathname === "/" && href.startsWith("/#") ? false : undefined}
               aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
             >
               {label}
@@ -387,6 +388,7 @@ export function Header({ announcement = "School & college uniform enquiries" }: 
           ) : (
             <Link
               href="/login"
+              prefetch={false}
               aria-label="Sign In"
               className="atelier-header-action atelier-header-account"
             >

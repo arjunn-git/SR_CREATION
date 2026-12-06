@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Scissors, Shirt } from "lucide-react";
+import celebrationSmall from "@/assets/atelier/celebration-480.avif";
+import celebrationMedium from "@/assets/atelier/celebration-640.avif";
+import celebrationLarge from "@/assets/atelier/celebration-768.avif";
+import celebrationFull from "@/assets/atelier/celebration-1120.avif";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -18,6 +22,11 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 60;
+
+const heroSizes = "(max-width: 760px) calc(100vw - 1.3rem), (max-width: 1600px) 50vw, 800px";
+const heroAvifSrcSet = [celebrationSmall, celebrationMedium, celebrationLarge, celebrationFull]
+  .map(({ src, width }) => `${src} ${width}w`)
+  .join(", ");
 
 const collections = [
   { title: "Festive wear", detail: "Lehengas & occasion wear", image: "lehengas", slug: "lehengas" },
@@ -72,24 +81,27 @@ export default async function Home() {
               {settings.introduction}
             </p>
             <div className="atelier-actions atelier-hero-enter">
-              <Link href="#collections" className="atelier-button">Explore collections</Link>
-              <Link href="#uniforms" className="atelier-hero-secondary">Uniform enquiries</Link>
+              <a href="#collections" className="atelier-button">Explore collections</a>
+              <a href="#uniforms" className="atelier-hero-secondary">Uniform enquiries</a>
             </div>
           </div>
           <div className="atelier-hero-visual">
             <div className="atelier-hero-media">
-              <Image
-                src="/images/atelier/celebration-hero.webp"
-                alt="Burgundy lehenga with gold embroidery beneath a terracotta arch"
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 760px) calc(100vw - 1.3rem), (max-width: 1600px) 50vw, 800px"
-                className="atelier-hero-image"
-              />
+              <picture>
+                <source type="image/avif" srcSet={heroAvifSrcSet} sizes={heroSizes} />
+                <Image
+                  src="/images/atelier/celebration-hero.webp"
+                  alt="Burgundy lehenga with gold embroidery beneath a terracotta arch"
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes={heroSizes}
+                  className="atelier-hero-image"
+                />
+              </picture>
             </div>
             <span className="atelier-hero-frame" aria-hidden="true" />
-            <Link href={categorySlugs.has("lehengas") ? "/categories/lehengas" : "/categories"} className="atelier-hero-caption">
+            <Link href={categorySlugs.has("lehengas") ? "/categories/lehengas" : "/categories"} prefetch={false} className="atelier-hero-caption">
               <span aria-hidden="true">✦</span> Shop lehengas
             </Link>
           </div>
